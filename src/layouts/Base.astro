@@ -1,6 +1,10 @@
 ---
 import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 import { marca } from '../lib/config';
+import '../styles/tokens.css';
+import '../styles/global.css';
 
 interface Props {
   titulo: string;
@@ -21,12 +25,21 @@ const { titulo, descripcion, noindex = false } = Astro.props;
     <meta name="description" content={descripcion} />
     <meta property="og:site_name" content={marca.nombre} />
     {(noindex || !__INDEXABLE__) && <meta name="robots" content="noindex, nofollow" />}
-    <Font cssVariable="--fuente-titulo" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--fuente-titulo" preload />
     <Font cssVariable="--fuente-texto" />
     <Font cssVariable="--fuente-mono" />
     <slot name="head" />
   </head>
   <body>
-    <slot />
+    <a class="saltar" href="#contenido">
+      Saltar al contenido
+    </a>
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

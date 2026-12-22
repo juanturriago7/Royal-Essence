@@ -1,0 +1,167 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo.webp';
+import { obtenerProductos } from '../lib/catalogo';
+import { contenido, marca, tienda } from '../lib/config';
+import { marcasDe } from '../lib/productos';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import TextoConfig from './TextoConfig.astro';
+
+const marcas = marcasDe(await obtenerProductos());
+const { contacto, direccion, whatsapp } = tienda;
+const redes = [
+  { nombre: 'Instagram', url: `https://www.instagram.com/${contacto.instagram}/` },
+  { nombre: 'TikTok', url: `https://www.tiktok.com/@${contacto.tiktok}` },
+];
+---
+
+<footer>
+  <div class="contenedor">
+    <div class="llamado">
+      <p class="titulo">
+        <TextoConfig texto={contenido['footer.titulo']!} />
+      </p>
+      <div class="acciones">
+        <a class="boton" href="/perfumes/">
+          Explorar perfumes
+        </a>
+        <a
+          class="boton boton--borde"
+          href={enlaceWhatsapp(whatsapp.numero, whatsapp.saludoAsesoria)}
+          rel="noopener"
+        >
+          Hablar con un asesor
+        </a>
+      </div>
+    </div>
+
+    <div class="columnas">
+      <nav aria-labelledby="pie-marcas">
+        <h2 id="pie-marcas" class="etiqueta">
+          Marcas
+        </h2>
+        <ul class="marcas">
+          {marcas.map((m) => (
+            <li>
+              <a href={`/marcas/${m.slug}/`}>{m.nombre}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div id="visitanos">
+        <h2 class="etiqueta">Visítanos</h2>
+        <address>
+          {direccion.calle}
+          <br />
+          {direccion.ciudad}, {direccion.pais}
+        </address>
+        <p class="atencion">{contacto.atencion}</p>
+        {contacto.horario && <p class="atencion">{contacto.horario}</p>}
+        <ul class="redes">
+          <li>
+            <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+          </li>
+          {redes.map((r) => (
+            <li>
+              <a href={r.url} rel="noopener">
+                {r.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="cierre">
+      <Image src={logo} alt={marca.nombre} width={160} densities={[1, 2]} />
+      <p>Las marcas y los nombres de los perfumes pertenecen a sus titulares.</p>
+      <p>
+        © {new Date().getFullYear()} {marca.nombre}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: var(--espacio-8) var(--espacio-6);
+    border-top: 1px solid var(--color-borde);
+    background: var(--color-fondo);
+  }
+  .llamado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espacio-6);
+    padding-bottom: var(--espacio-7);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  .titulo {
+    font-family: var(--fuente-titulo);
+    font-size: var(--texto-titulo);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3);
+  }
+  .columnas {
+    display: grid;
+    gap: var(--espacio-7);
+    padding-block: var(--espacio-7);
+  }
+  @media (min-width: 900px) {
+    .columnas {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  h2 {
+    margin-bottom: var(--espacio-3);
+    font-family: var(--fuente-mono);
+  }
+  .marcas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    column-gap: var(--espacio-4);
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  li a:hover {
+    color: var(--color-acento);
+  }
+  address {
+    font-style: normal;
+  }
+  .atencion {
+    margin-top: var(--espacio-3);
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+  .redes {
+    margin-top: var(--espacio-3);
+  }
+  .cierre {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-3);
+    padding-top: var(--espacio-6);
+    border-top: 1px solid var(--color-elevado);
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+    text-align: center;
+  }
+  .cierre :global(img) {
+    width: 10rem;
+  }
+</style>

@@ -1,7 +1,52 @@
 ---
+import RejillaProductos from '../components/RejillaProductos.astro';
+import TextoConfig from '../components/TextoConfig.astro';
 import Base from '../layouts/Base.astro';
+import { obtenerProductos } from '../lib/catalogo';
+import { contenido, marca } from '../lib/config';
+import { destacados } from '../lib/productos';
+
+const seleccion = destacados(await obtenerProductos(), 8);
 ---
 
-<Base titulo="Royal Essence" descripcion="Perfumería Royal Essence.">
-  <h1>Royal Essence</h1>
+<Base titulo={marca.tituloPagina} descripcion={marca.descripcion}>
+  <div class="contenedor">
+    <section class="portada">
+      <p class="etiqueta">
+        {marca.descriptor} · {marca.pais}
+      </p>
+      <h1>
+        <TextoConfig texto={contenido['hero.lead']!} />
+      </h1>
+      <p class="intro">{marca.descripcion}</p>
+      <a class="boton" href="/perfumes/">
+        {contenido['hero.cta1']}
+      </a>
+    </section>
+    <section aria-labelledby="destacados">
+      <h2 id="destacados">Destacados</h2>
+      <RejillaProductos productos={seleccion} nivel={3} />
+    </section>
+  </div>
 </Base>
+
+<style>
+  .portada {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-5);
+    padding-block: var(--espacio-7) var(--espacio-8);
+    text-align: center;
+  }
+  h1 {
+    font-size: var(--texto-display);
+  }
+  .intro {
+    max-width: 38rem;
+    color: var(--color-secundario);
+  }
+  h2 {
+    margin-bottom: var(--espacio-5);
+    font-size: var(--texto-titulo);
+  }
+</style>

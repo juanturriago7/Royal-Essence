@@ -1,0 +1,237 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import Migas from '../../components/Migas.astro';
+import Base from '../../layouts/Base.astro';
+import { obtenerProductos, type Producto } from '../../lib/catalogo';
+import { marca as tiendaMarca, tienda } from '../../lib/config';
+import { formatearPrecio, textoPrecio } from '../../lib/precios';
+import { altProducto, estadoVariante, slugMarca } from '../../lib/productos';
+import { enlaceWhatsapp, mensajeConsulta } from '../../lib/whatsapp';
+
+export const getStaticPaths = (async () =>
+  (await obtenerProductos()).map((producto) => ({
+    params: { slug: producto.slug },
+    props: { producto },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  producto: Producto;
+}
+
+const { producto: p } = Astro.props;
+const rutaMarca = `/marcas/${slugMarca(p.marca)}/`;
+const migas = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Perfumes', ruta: '/perfumes/' },
+  { nombre: p.marca, ruta: rutaMarca },
+  { nombre: p.nombre, ruta: `/perfumes/${p.slug}/` },
+];
+const chips = [p.concentracion, p.familia, p.genero, p.categoria].filter(Boolean);
+const agotado = p.variantes.every((v) => estadoVariante(v) === 'Agotado');
+const { numero, saludoAgotado, saludoConsulta } = tienda.whatsapp;
+const consulta = enlaceWhatsapp(
+  numero,
+  mensajeConsulta(agotado ? saludoAgotado : saludoConsulta, p),
+);
+const notas = [
+  { nombre: 'Salida', valores: p.notasSalida },
+  { nombre: 'Corazón', valores: p.notasCorazon },
+  { nombre: 'Fondo', valores: p.notasFondo },
+].filter((n) => n.valores.length > 0);
+---
+
+<Base titulo={`${p.nombre} de ${p.marca} | ${tiendaMarca.nombre}`} descripcion={p.descripcion}>
+  <div class="contenedor ficha">
+    <Migas migas={migas} />
+    <div class="columnas">
+      <div class="foto">
+        <Image
+          src={p.imagenes[0]!}
+          widths={[400, 600, 800]}
+          sizes="(max-width: 900px) 92vw, 45vw"
+          alt={altProducto(p)}
+          priority
+        />
+      </div>
+
+      <div>
+        <a class="etiqueta marca" href={rutaMarca}>
+          {p.marca}
+        </a>
+        <h1>{p.nombre}</h1>
+        <ul class="chips" role="list">
+          {chips.map((chip) => (
+            <li class="etiqueta">{chip}</li>
+          ))}
+        </ul>
+        <p class="precio">{textoPrecio(p.variantes)}</p>
+        <p class="descripcion">{p.descripcion}</p>
+
+        <h2 class="etiqueta">{p.variantes.length > 1 ? 'Tamaños' : 'Tamaño'}</h2>
+        <ul class="variantes" role="list">
+          {p.variantes.map((v) => {
+            const estado = estadoVariante(v);
+            return (
+              <li>
+                <span>{v.ml} ml</span>
+                <span class:list={['estado', 'etiqueta', { activo: estado === 'Disponible' }]}>
+                  {estado}
+                </span>
+                {p.variantes.length > 1 && (
+                  <span class="valor">
+                    {v.precio === null ? 'Precio por confirmar' : formatearPrecio(v.precio)}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <a class="boton consultar" href={consulta} rel="noopener">
+          Preguntar por WhatsApp
+        </a>
+
+        {notas.length > 0 && (
+          <section>
+            <h2 class="subtitulo">Notas olfativas</h2>
+            <dl>
+              {notas.map((n) => (
+                <div>
+                  <dt class="etiqueta">{n.nombre}</dt>
+                  <dd>{n.valores.join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+        {p.ocasiones.length > 0 && (
+          <section>
+            <h2 class="subtitulo">Ocasiones</h2>
+            <p class="ocasiones">{p.ocasiones.join(', ')}</p>
+          </section>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .ficha {
+    max-width: 71rem;
+  }
+  .columnas {
+    display: grid;
+    gap: var(--espacio-6);
+    margin-top: var(--espacio-4);
+  }
+  @media (min-width: 900px) {
+    .columnas {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 7fr);
+      gap: var(--espacio-8);
+      align-items: start;
+    }
+  }
+  .foto {
+    overflow: hidden;
+    border-radius: var(--radio-tarjeta);
+  }
+  .foto :global(img) {
+    width: 100%;
+  }
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .marca:hover {
+    color: var(--color-acento);
+  }
+  h1 {
+    font-size: var(--texto-titulo);
+    overflow-wrap: anywhere;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: var(--espacio-4);
+  }
+  .chips li {
+    padding: var(--espacio-1) var(--espacio-2);
+    letter-spacing: 0.06em;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-control);
+    color: var(--color-texto);
+  }
+  .precio {
+    margin-top: var(--espacio-6);
+    font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2rem);
+    font-weight: 600;
+  }
+  .descripcion {
+    margin-top: var(--espacio-3);
+    color: var(--color-secundario);
+  }
+  h2.etiqueta {
+    margin-block: var(--espacio-6) var(--espacio-2);
+    font-family: var(--fuente-mono);
+  }
+  .variantes li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-4);
+    padding-block: var(--espacio-3);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  .estado {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    margin-left: auto;
+  }
+  .estado::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border: 1px solid var(--color-secundario);
+    border-radius: 50%;
+  }
+  .estado.activo {
+    color: var(--color-texto);
+  }
+  .estado.activo::before {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+  }
+  .valor {
+    min-width: 6.5rem;
+    font-weight: 600;
+    text-align: right;
+  }
+  .consultar {
+    width: 100%;
+    margin-top: var(--espacio-5);
+  }
+  section {
+    margin-top: var(--espacio-7);
+  }
+  .subtitulo {
+    margin-bottom: var(--espacio-3);
+    font-size: var(--texto-grande);
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: baseline;
+    gap: var(--espacio-3);
+    padding-block: var(--espacio-3);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  .ocasiones {
+    color: var(--color-secundario);
+  }
+</style>

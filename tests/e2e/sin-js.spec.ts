@@ -1,0 +1,48 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import type { ProductoFuente } from '../../src/lib/esquemas';
+import { formatearPrecio } from '../../src/lib/precios';
+import { altProducto, marcasDe } from '../../src/lib/productos';
+
+const productos = JSON.parse(
+  readFileSync('src/content/productos.json', 'utf8'),
+) as ProductoFuente[];
+
+test('todas las fichas muestran nombre, precio, descripción e imagen', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(300_000);
+  for (const p of productos) {
+    await test.step(p.slug, async () => {
+      expect((await page.goto(`/perfumes/${p.slug}/`))?.status()).toBe(200);
+      const ficha = page.locator('main');
+      await expect(ficha.getByRole('heading', { level: 1 })).toHaveText(p.nombre);
+      await expect(ficha.getByText(p.descripcion, { exact: true })).toBeVisible();
+      for (const v of p.variantes) {
+        const precio = v.precio === null ? 'Precio por confirmar' : formatearPrecio(v.precio);
+        await expect(ficha.getByText(precio).first()).toBeVisible();
+      }
+      const imagen = ficha.getByRole('img', { name: altProducto(p), exact: true });
+      await expect(imagen).toBeVisible();
+      const respuesta = await request.get((await imagen.getAttribute('src')) ?? '');
+      expect(respuesta.headers()['content-type']).toMatch(/^image\//);
+    });
+  }
+});
+
+test('el catálogo enlaza todos los productos', async ({ page }) => {
+  await page.goto('/perfumes/');
+  await expect(page.locator('[data-producto]')).toHaveCount(productos.length);
+  for (const p of productos) {
+    await expect(page.locator(`[data-producto] a[href="/perfumes/${p.slug}/"]`)).toHaveCount(1);
+  }
+});
+
+test('cada marca lista solo sus productos', async ({ page }) => {
+  for (const m of marcasDe(productos)) {
+    expect((await page.goto(`/marcas/${m.slug}/`))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(m.nombre);
+    await expect(page.locator('[data-producto]')).toHaveCount(m.total);
+  }
+});

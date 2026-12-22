@@ -1,0 +1,28 @@
+---
+import { segmentar } from '../lib/textos';
+
+interface Props {
+  texto: string;
+}
+
+const lineas = segmentar(Astro.props.texto);
+---
+
+{lineas.map((linea, i) => (
+  <>
+    {i > 0 && (
+      <>
+        {' '}
+        <br />
+      </>
+    )}
+    {linea.map((s) => (s.enfasis ? <em>{s.texto}</em> : s.texto))}
+  </>
+))}
+
+<style>
+  em {
+    color: var(--color-acento);
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Migas from '../../components/Migas.astro';
+import RejillaProductos from '../../components/RejillaProductos.astro';
+import Base from '../../layouts/Base.astro';
+import { obtenerProductos } from '../../lib/catalogo';
+import { marca as tiendaMarca } from '../../lib/config';
+import { marcasDe, slugMarca } from '../../lib/productos';
+
+export const getStaticPaths = (async () => {
+  const productos = await obtenerProductos();
+  return marcasDe(productos).map((m) => ({
+    params: { marca: m.slug },
+    props: { nombre: m.nombre, productos: productos.filter((p) => slugMarca(p.marca) === m.slug) },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { nombre, productos } = Astro.props;
+const total = productos.length === 1 ? '1 perfume' : `${productos.length} perfumes`;
+const migas = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Perfumes', ruta: '/perfumes/' },
+  { nombre, ruta: `/marcas/${Astro.params.marca}/` },
+];
+---
+
+<Base
+  titulo={`Perfumes ${nombre} | ${tiendaMarca.nombre}`}
+  descripcion={`${total} de ${nombre} en ${tiendaMarca.nombre}.`}
+>
+  <div class="contenedor">
+    <Migas migas={migas} />
+    <div class="encabezado">
+      <h1>{nombre}</h1>
+      <p class="etiqueta">{total}</p>
+    </div>
+    <RejillaProductos productos={productos} primeraVisible />
+  </div>
+</Base>
+
+<style>
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espacio-4);
+    margin-block: var(--espacio-4) var(--espacio-5);
+    padding-bottom: var(--espacio-5);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  h1 {
+    font-size: var(--texto-titulo);
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import Migas from '../../components/Migas.astro';
+import RejillaProductos from '../../components/RejillaProductos.astro';
+import TextoConfig from '../../components/TextoConfig.astro';
+import Base from '../../layouts/Base.astro';
+import { obtenerProductos } from '../../lib/catalogo';
+import { contenido, marca } from '../../lib/config';
+
+const productos = await obtenerProductos();
+const migas = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Perfumes', ruta: '/perfumes/' },
+];
+---
+
+<Base titulo={`Catálogo de perfumes | ${marca.nombre}`} descripcion={marca.descripcion}>
+  <div class="contenedor">
+    <Migas migas={migas} />
+    <div class="encabezado">
+      <div>
+        <p class="etiqueta">Catálogo</p>
+        <h1>
+          <TextoConfig texto={contenido['catalogo.titulo']!} />
+        </h1>
+      </div>
+      <p class="total">
+        <span>{productos.length}</span> perfumes
+      </p>
+    </div>
+    <RejillaProductos productos={productos} primeraVisible />
+  </div>
+</Base>
+
+<style>
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espacio-4);
+    margin-block: var(--espacio-4) var(--espacio-5);
+    padding-bottom: var(--espacio-5);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  h1 {
+    font-size: var(--texto-titulo);
+  }
+  .total {
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+  .total span {
+    color: var(--color-acento);
+    font-family: var(--fuente-titulo);
+    font-size: var(--texto-titulo);
+    line-height: 1;
+  }
+</style>
