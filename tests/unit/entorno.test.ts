@@ -16,6 +16,12 @@ describe('resolverEntorno', () => {
     expect(resolverEntorno(env)).toEqual({ sitio: 'https://ejemplo.test', indexable: false });
     expect(resolverEntorno({ ...env, PERMITIR_INDEXACION: 'true' }).indexable).toBe(true);
   });
+  it('treats empty URLs as missing', () => {
+    expect(resolverEntorno({ SITE_URL: '', CF_PAGES_URL: 'https://abc.pages.dev' }).sitio).toBe(
+      'https://abc.pages.dev',
+    );
+    expect(resolverEntorno({ SITE_URL: '', CF_PAGES_URL: '' }).sitio).toBe('http://localhost:4321');
+  });
   it('rejects indexing without an https SITE_URL', () => {
     expect(() => resolverEntorno({ PERMITIR_INDEXACION: 'true' })).toThrow(/SITE_URL/);
     expect(() =>
