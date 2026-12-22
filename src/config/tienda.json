@@ -1,0 +1,35 @@
+{
+  "moneda": "COP",
+  "protagonista": "afnan-supremacy-collector-s-edition-pour-homme",
+  "anatomia": "afnan-supremacy-collector-s-edition-pour-homme",
+  "whatsapp": {
+    "numero": "573014972811",
+    "saludo": "Hola, {marca}. Quisiera confirmar este pedido:",
+    "saludoConsulta": "Hola, Royal Essence. Quisiera más información sobre este perfume:",
+    "saludoAgotado": "Hola, Royal Essence. ¿Cuándo vuelven a tener este perfume?",
+    "saludoAsesoria": "Hola, Royal Essence. ¿Me ayudan a elegir una fragancia?",
+    "saludoBusqueda": "Hola, Royal Essence. ¿Me ayudan a encontrar esta fragancia?",
+    "cierre": "¿Me confirman disponibilidad, envío y medios de pago?"
+  },
+  "contacto": {
+    "correo": "Royalessencebog@gmail.com",
+    "instagram": "Royalessencebog",
+    "tiktok": "royalessence_4",
+    "atencion": "Tienda en línea y tienda física en Bogotá. También por WhatsApp, correo y redes.",
+    "horario": null
+  },
+  "direccion": {
+    "calle": "Calle 138 #11b-50",
+    "ciudad": "Bogotá",
+    "pais": "Colombia"
+  },
+  "envios": {
+    "tarifas": []
+  },
+  "condiciones": {
+    "pagos": null,
+    "envios": null,
+    "cambios": null,
+    "garantia": null
+  }
+}

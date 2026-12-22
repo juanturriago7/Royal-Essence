@@ -16,7 +16,7 @@ Nada de esto se inventa. Mientras falte, el sitio lo muestra como pendiente u oc
 
 ## Catálogo
 
-- [ ] Familia olfativa y ocasiones de 86 productos (la importación genera la lista)
+- [ ] Familia olfativa y ocasiones de 86 productos (lista en `docs/reporte-catalogo.md`)
 - [ ] Notas de 115 productos
 - [ ] Precio de 2 variantes
 - [ ] Foto definitiva de 4 productos: Mahd Al Dhahab y Uhud (Arabiyat Prestige), Hawas Verde y Hawas Pink (Rasasi)

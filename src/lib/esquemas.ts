@@ -1,0 +1,136 @@
+import { z } from 'astro/zod';
+
+const texto = z.string().trim().min(1);
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const fecha = z.iso.date().nullable();
+
+export const esquemaVariante = z.strictObject({
+  sku: texto,
+  ref: z.string().regex(/^RE-\d{3,}$/),
+  ml: z.number().int().positive(),
+  precio: z.number().int().positive().nullable(), // null = por confirmar
+  disponible: z.boolean().nullable(), // null = por confirmar
+});
+
+export const esquemaProducto = <T extends z.ZodType>(imagen: T) =>
+  z
+    .strictObject({
+      id: slug, // required by Astro's file() loader
+      slug,
+      marca: texto,
+      nombre: texto,
+      categoria: texto,
+      genero: z.enum(['Hombre', 'Mujer', 'Unisex']),
+      concentracion: texto,
+      familia: texto.nullable(),
+      descripcion: texto,
+      notasSalida: z.array(texto),
+      notasCorazon: z.array(texto),
+      notasFondo: z.array(texto),
+      ocasiones: z.array(texto),
+      alias: z.array(texto),
+      busqueda: texto.nullable(),
+      imagenes: z.array(imagen).min(1),
+      variantes: z.array(esquemaVariante).min(1),
+      destacado: z.boolean(),
+      ordenEditorial: z.number().int(),
+      fotoPendiente: z.boolean(),
+    })
+    .refine((p) => p.id === p.slug, 'id y slug deben coincidir');
+
+const basePromocion = {
+  id: slug,
+  muestra: z.boolean(),
+  aprobada: z.boolean(),
+  titulo: texto,
+  texto,
+  accion: texto,
+  referencias: z.array(z.strictObject({ ref: texto, perfume: texto })).min(1),
+  desde: fecha,
+  hasta: fecha,
+  cupos: z.number().int().positive().nullable(),
+  limitePorBolsa: z.number().int().positive(),
+  condiciones: texto.nullable(),
+};
+const porcentaje = z.number().positive().max(100);
+
+export const esquemaPromocion = z.discriminatedUnion('tipo', [
+  z.strictObject({
+    ...basePromocion,
+    tipo: z.literal('comboFijo'),
+    total: z.number().int().positive(),
+  }),
+  z.strictObject({
+    ...basePromocion,
+    tipo: z.literal('porcentajeMenor'),
+    cantidad: z.number().int().min(2),
+    distintas: z.boolean(),
+    porcentaje,
+  }),
+  z.strictObject({ ...basePromocion, tipo: z.literal('porcentajeUnidad'), porcentaje }),
+]);
+
+export const esquemaMarca = z.strictObject({
+  nombre: texto,
+  descriptor: texto,
+  pais: texto,
+  idioma: z.literal('es-CO'),
+  tituloPagina: texto,
+  descripcion: texto,
+});
+
+export const esquemaTienda = z.strictObject({
+  moneda: z.literal('COP'),
+  protagonista: slug,
+  anatomia: slug,
+  whatsapp: z.strictObject({
+    numero: z.string().regex(/^57\d{10}$/),
+    saludo: texto,
+    saludoConsulta: texto,
+    saludoAgotado: texto,
+    saludoAsesoria: texto,
+    saludoBusqueda: texto,
+    cierre: texto,
+  }),
+  contacto: z.strictObject({
+    correo: z.email(),
+    instagram: texto,
+    tiktok: texto,
+    atencion: texto,
+    horario: texto.nullable(),
+  }),
+  direccion: z.strictObject({ calle: texto, ciudad: texto, pais: texto }),
+  envios: z.strictObject({
+    tarifas: z.array(z.strictObject({ ciudad: texto, costo: z.number().int().nonnegative() })),
+  }),
+  condiciones: z.strictObject({
+    pagos: texto.nullable(),
+    envios: texto.nullable(),
+    cambios: texto.nullable(),
+    garantia: texto.nullable(),
+  }),
+});
+
+// Values may contain "\n" (line break) and *emphasis*.
+export const esquemaContenido = z.record(z.string(), texto);
+
+const recorte = z.strictObject({
+  tono: z.string().regex(/^#[0-9A-F]{6}$/i),
+  recorte: texto, // file name inside src/assets/recortes/
+  ancho: z.number().int().positive(),
+  alto: z.number().int().positive(),
+});
+
+export const crearEsquemaCarrusel = (slugs: ReadonlySet<string>) => {
+  const enCatalogo = slug.refine((s) => slugs.has(s), 'El carrusel cita un producto inexistente');
+  return z.strictObject({
+    portada: enCatalogo,
+    productos: z.record(enCatalogo, recorte),
+    ofertas: z.record(enCatalogo, recorte),
+  });
+};
+
+export type Variante = z.infer<typeof esquemaVariante>;
+export type ProductoFuente = z.infer<ReturnType<typeof esquemaProducto<z.ZodString>>>;
+export type Marca = z.infer<typeof esquemaMarca>;
+export type Tienda = z.infer<typeof esquemaTienda>;

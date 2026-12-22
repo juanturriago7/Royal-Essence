@@ -1,0 +1,227 @@
+# Reporte del catálogo
+
+Datos que faltan según la importación.
+
+## Sin familia olfativa ni ocasión (86)
+
+- MP Rome Pour Homme
+- Dumont Paris Nitro Red
+- Arabiyat Prestige Marwa
+- MP Rame Extradose Pour Homme
+- Bharara Rey de Reyes
+- Riffs Freeze
+- Rasasi Hawas Malibu
+- French Avenue Atlantis Extrait
+- MP Rame Melancholia Pour Homme
+- Armaf Odyssey Homme White Edition
+- Dumont Paris Nitro Red Intensely
+- Rasasi Hawas Fire
+- Rayhaan Wolf
+- Armaf Odyssey Mega Limited Edition
+- French Avenue Liquid Brun Limited Edition
+- Lattafa Khamrah Waha
+- Armaf Odyssey Spectra
+- Lattafa Emeer
+- Arabiyat Prestige Mahd Al Dhahab
+- Lattafa Badee Al Oud Noble Blush
+- MP Rame Pour Femme
+- Maison Alhambra Salvo
+- Rasasi Hawas Kobra
+- Rave Now Women
+- Stallion Stallion 53
+- Valhalla Azzure Aoud
+- Lattafa Fakhar Gold Lattafa
+- Armaf Odyssey Artisto
+- Lattafa Fakhar Silver Lattafa
+- Lattafa Shaheen Gold Lattafa
+- French Avenue Cocoa Morado
+- Lattafa Shaheen Silver Lattafa
+- Armaf Odyssey Bahamas
+- Rayhaan Divine
+- Lattafa Pride Al Qiam Gold
+- Lattafa Pride Al Qiam Silver
+- Rasasi Hawas Highness
+- Lattafa Hayaati
+- Armaf Odyssey Pink Pop
+- Dumont Paris Nitro Pour Homme Elixir
+- Lattafa Qaed Al Fursan Unlimited
+- MP Rame Paradox
+- Lattafa Pride Ishq Al Shuyukh Silver
+- Armaf Dunescape
+- Lattafa Al Noble Ameer
+- French Avenue Veneno
+- Lattafa Al Noble Safeer
+- Lattafa Musamam Black Intense
+- Rasasi Hawas Éclat
+- Armaf Éter Arabian Sky
+- Lattafa Musamam White Intense
+- Lattafa Angham
+- Al Haramain Amber Oud Dubai Night
+- Bharara Rey de Reyes Orange
+- Rayhaan Kiss
+- Riffs Freeze In Flames
+- Lattafa Victoria
+- Lattafa Pride Art of Universe
+- Afnan 9PM Pour Femme
+- MP Rame Extradose Pour Femme
+- Lattafa Atheeri
+- French Avenue Veneno Blanco
+- Lattafa Mayar Natural Intense
+- Armaf Odyssey Nexus
+- Arabiyat Prestige Uhud
+- Lattafa Haya
+- Maison Alhambra Jean Lowe Vibe
+- Rasasi Hawas Verde
+- Lattafa Badee Al Oud Amethyst Fusion
+- Lattafa Badee Al Oud Black Exposed
+- Armaf Odyssey Li'Chi Lush
+- Dumont Paris Nitro Pour Homme Gold
+- Lattafa Hayaati Florence
+- Lattafa Pride Ishq Al Shuyukh Gold
+- Rayhaan Elixir
+- Lattafa Angham Second Song
+- Armaf Odyssey French Kiss
+- Afnan 9PM Rebel
+- MP Rame Fantasmagory
+- French Avenue Veneno Scarlet
+- Lattafa Eclaire Banoffi
+- Rasasi Hawas Pink
+- Lattafa Eclaire Pistache
+- Lattafa Dynasty
+- Armaf Odyssey Black Forest
+- Lattafa Pride Afeef
+
+## Sin notas olfativas (115)
+
+- Afnan Supremacy Collector's Edition
+- Armaf Odyssey Mandarin Sky Elixir Limited Edition
+- MP Rome Pour Homme
+- Armaf Odyssey Homme
+- Armaf Odyssey Go Mango
+- Dumont Paris Nitro Red
+- Lattafa Khamrah Dukhan
+- Lattafa Asad Bourbon
+- Arabiyat Prestige Marwa
+- Lattafa Asad Elixir
+- Maison Alhambra Salvo Intense
+- Rasasi Hawas Tropical
+- Armaf Odyssey Lemon
+- Lattafa Yara Elixir
+- French Avenue Vulcan Feu
+- MP Rame Extradose Pour Homme
+- Armaf Odyssey Marshmallow
+- Al Haramain Amber Oud Aqua Dubai
+- Bharara Rey de Reyes
+- Rayhaan Aquatica
+- Riffs Freeze
+- Lattafa Fakhar Rose Lattafa
+- Armaf Odyssey Candee
+- Rasasi Hawas Malibu
+- French Avenue Atlantis Extrait
+- Lattafa Cookie Crave
+- Armaf Island Bliss
+- Lattafa Whipped Pleasure
+- Afnan 9AM Pour Femme
+- MP Rame Melancholia Pour Homme
+- Lattafa Vanilla Freak
+- Armaf Odyssey Homme White Edition
+- Dumont Paris Nitro Red Intensely
+- Lattafa Mallow Madness
+- Rasasi Hawas Fire
+- Lattafa Berry on Top
+- Lattafa The Kingdom
+- Rayhaan Wolf
+- Armaf Odyssey Mega Limited Edition
+- French Avenue Liquid Brun Limited Edition
+- Lattafa Mayar Cherry Intense
+- Lattafa Khamrah Waha
+- Armaf Odyssey Spectra
+- Lattafa Emeer
+- Afnan 9PM Elixir
+- Arabiyat Prestige Mahd Al Dhahab
+- Lattafa Badee Al Oud Noble Blush
+- MP Rame Pour Femme
+- Maison Alhambra Salvo
+- Paris Corner Marshmallow Blush
+- Rasasi Hawas Kobra
+- Rave Now Women
+- Stallion Stallion 53
+- Valhalla Azzure Aoud
+- Lattafa Fakhar Gold Lattafa
+- Armaf Odyssey Artisto
+- Lattafa Fakhar Silver Lattafa
+- Lattafa Shaheen Gold Lattafa
+- French Avenue Cocoa Morado
+- Lattafa Shaheen Silver Lattafa
+- Armaf Odyssey Bahamas
+- Rayhaan Divine
+- Lattafa Pride Al Qiam Gold
+- Lattafa Pride Al Qiam Silver
+- Rasasi Hawas Highness
+- Lattafa Hayaati
+- Armaf Odyssey Pink Pop
+- Dumont Paris Nitro Pour Homme Elixir
+- Lattafa Qaed Al Fursan Unlimited
+- MP Rame Paradox
+- Lattafa Pride Ishq Al Shuyukh Silver
+- Armaf Dunescape
+- Lattafa Al Noble Ameer
+- French Avenue Veneno
+- Lattafa Al Noble Safeer
+- Lattafa Musamam Black Intense
+- Rasasi Hawas Éclat
+- Armaf Éter Arabian Sky
+- Lattafa Musamam White Intense
+- Lattafa Angham
+- Al Haramain Amber Oud Dubai Night
+- Bharara Rey de Reyes Orange
+- Rayhaan Kiss
+- Riffs Freeze In Flames
+- Lattafa Victoria
+- Armaf Odyssey Aoud
+- Lattafa Pride Art of Universe
+- Afnan 9PM Pour Femme
+- MP Rame Extradose Pour Femme
+- Lattafa Atheeri
+- French Avenue Veneno Blanco
+- Lattafa Mayar Natural Intense
+- Armaf Odyssey Nexus
+- Arabiyat Prestige Uhud
+- Lattafa Haya
+- Maison Alhambra Jean Lowe Vibe
+- Rasasi Hawas Verde
+- Lattafa Badee Al Oud Amethyst Fusion
+- Lattafa Badee Al Oud Black Exposed
+- Armaf Odyssey Li'Chi Lush
+- Dumont Paris Nitro Pour Homme Gold
+- Lattafa Hayaati Florence
+- Lattafa Pride Ishq Al Shuyukh Gold
+- Rayhaan Elixir
+- Lattafa Angham Second Song
+- Armaf Odyssey French Kiss
+- Afnan 9PM Rebel
+- MP Rame Fantasmagory
+- French Avenue Veneno Scarlet
+- Lattafa Eclaire Banoffi
+- Rasasi Hawas Pink
+- Lattafa Eclaire Pistache
+- Lattafa Dynasty
+- Armaf Odyssey Black Forest
+- Lattafa Pride Afeef
+
+## Variantes sin precio (2)
+
+- Rayhaan Elixir (RE-112)
+- Lattafa Pride Afeef (RE-024)
+
+## Variantes no disponibles (2)
+
+- Rayhaan Elixir (RE-112)
+- Lattafa Pride Afeef (RE-024)
+
+## Foto pendiente (4)
+
+- Arabiyat Prestige Mahd Al Dhahab
+- Arabiyat Prestige Uhud
+- Rasasi Hawas Verde
+- Rasasi Hawas Pink
