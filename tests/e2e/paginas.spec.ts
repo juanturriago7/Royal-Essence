@@ -50,6 +50,7 @@ test('los controles principales miden 44 px o más', async ({ page }) => {
     if (!(await control.isVisible())) continue;
     const caja = await control.boundingBox();
     expect(caja?.height, await control.innerText()).toBeGreaterThanOrEqual(44);
+    expect(caja?.width, await control.innerText()).toBeGreaterThanOrEqual(44);
   }
 });
 
@@ -62,4 +63,33 @@ test('las notas y ocasiones se separan con comas', async ({ page }) => {
   const ficha = page.locator('main');
   await expect(ficha.getByText('Canela, Nuez moscada, Bergamota')).toBeVisible();
   await expect(ficha.getByText('Noche, Cita, Evento especial')).toBeVisible();
+});
+
+test('la cabecera fija no tapa el foco después de saltar al contenido', async ({ page }) => {
+  for (const ancho of [320, page.viewportSize()!.width]) {
+    await page.setViewportSize({ width: ancho, height: 700 });
+    await page.goto('/perfumes/');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    const foco = page.locator('main :focus');
+    await expect(foco).toHaveText('Inicio');
+    const cabecera = await page.locator('header').boundingBox();
+    const caja = await foco.boundingBox();
+    expect(caja!.y, `${ancho}px`).toBeGreaterThanOrEqual(cabecera!.y + cabecera!.height);
+  }
+});
+
+test('el separador de las migas no se lee en voz alta', async ({ page }) => {
+  await page.goto('/perfumes/');
+  const contenido = await page
+    .locator('main nav li')
+    .nth(1)
+    .evaluate((li) => getComputedStyle(li, '::before').content);
+  expect(contenido).toBe('"/" / ""');
+});
+
+test('solo precarga las variantes de Cormorant que se ven al entrar', async ({ page }) => {
+  await page.goto('/perfumes/');
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(3);
 });
