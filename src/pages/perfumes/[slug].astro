@@ -1,12 +1,14 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
+import JsonLd from '../../components/JsonLd.astro';
 import Migas from '../../components/Migas.astro';
 import Base from '../../layouts/Base.astro';
 import { obtenerProductos, type Producto } from '../../lib/catalogo';
 import { marca as tiendaMarca, tienda } from '../../lib/config';
 import { formatearPrecio, textoPrecio } from '../../lib/precios';
 import { altProducto, estadoVariante, slugMarca } from '../../lib/productos';
+import { jsonLdMigas, jsonLdProducto, metaProducto } from '../../lib/seo';
 import { enlaceWhatsapp, mensajeConsulta } from '../../lib/whatsapp';
 
 export const getStaticPaths = (async () =>
@@ -39,9 +41,21 @@ const notas = [
   { nombre: 'Corazón', valores: p.notasCorazon },
   { nombre: 'Fondo', valores: p.notasFondo },
 ].filter((n) => n.valores.length > 0);
+const { titulo, descripcion } = metaProducto(p, tiendaMarca);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+// JPEG because some link previews do not support WebP.
+const foto = await getImage({ src: p.imagenes[0]!, format: 'jpg', width: 800 });
+const imagen = {
+  url: new URL(foto.src, Astro.site).href,
+  ancho: Number(foto.attributes['width']),
+  alto: Number(foto.attributes['height']),
+  alt: altProducto(p),
+};
 ---
 
-<Base titulo={`${p.nombre} de ${p.marca} | ${tiendaMarca.nombre}`} descripcion={p.descripcion}>
+<Base titulo={titulo} descripcion={descripcion} imagen={imagen} tipo="product">
+  <JsonLd slot="head" datos={jsonLdMigas(migas, Astro.site!)} />
+  <JsonLd slot="head" datos={jsonLdProducto(p, url, imagen.url)} />
   <div class="contenedor ficha">
     <Migas migas={migas} />
     <div class="columnas">

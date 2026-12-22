@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import og from '../assets/marca/og.jpg';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { marca } from '../lib/config';
@@ -10,9 +11,23 @@ interface Props {
   titulo: string;
   descripcion: string;
   noindex?: boolean;
+  imagen?: { url: string; ancho: number; alto: number; alt: string };
+  tipo?: 'website' | 'product';
 }
 
-const { titulo, descripcion, noindex = false } = Astro.props;
+const {
+  titulo,
+  descripcion,
+  noindex = false,
+  imagen = {
+    url: new URL(og.src, Astro.site).href,
+    ancho: og.width,
+    alto: og.height,
+    alt: `${marca.nombre}, ${marca.descriptor}`,
+  },
+  tipo = 'website',
+} = Astro.props;
+const canonica = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,7 +38,19 @@ const { titulo, descripcion, noindex = false } = Astro.props;
     <meta name="theme-color" content="#080808" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {canonica && <meta property="og:url" content={canonica} />}
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content={marca.nombre} />
+    <meta property="og:image" content={imagen.url} />
+    <meta property="og:image:width" content={String(imagen.ancho)} />
+    <meta property="og:image:height" content={String(imagen.alto)} />
+    <meta property="og:image:alt" content={imagen.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     {(noindex || !__INDEXABLE__) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

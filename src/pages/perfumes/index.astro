@@ -1,19 +1,24 @@
 ---
+import JsonLd from '../../components/JsonLd.astro';
 import Migas from '../../components/Migas.astro';
 import RejillaProductos from '../../components/RejillaProductos.astro';
 import TextoConfig from '../../components/TextoConfig.astro';
 import Base from '../../layouts/Base.astro';
 import { obtenerProductos } from '../../lib/catalogo';
 import { contenido, marca } from '../../lib/config';
+import { marcasDe } from '../../lib/productos';
+import { jsonLdMigas } from '../../lib/seo';
 
 const productos = await obtenerProductos();
+const descripcion = `${productos.length} perfumes árabes de ${marcasDe(productos).length} casas, con precio y disponibilidad.`;
 const migas = [
   { nombre: 'Inicio', ruta: '/' },
   { nombre: 'Perfumes', ruta: '/perfumes/' },
 ];
 ---
 
-<Base titulo={`Catálogo de perfumes | ${marca.nombre}`} descripcion={marca.descripcion}>
+<Base titulo={`Perfumes árabes | ${marca.nombre}`} descripcion={descripcion}>
+  <JsonLd slot="head" datos={jsonLdMigas(migas, Astro.site!)} />
   <div class="contenedor">
     <Migas migas={migas} />
     <div class="encabezado">

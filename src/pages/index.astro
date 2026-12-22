@@ -1,15 +1,25 @@
 ---
+import og from '../assets/marca/og.jpg';
+import JsonLd from '../components/JsonLd.astro';
 import RejillaProductos from '../components/RejillaProductos.astro';
 import TextoConfig from '../components/TextoConfig.astro';
 import Base from '../layouts/Base.astro';
 import { obtenerProductos } from '../lib/catalogo';
-import { contenido, marca } from '../lib/config';
+import { contenido, marca, tienda } from '../lib/config';
 import { destacados } from '../lib/productos';
+import { jsonLdTienda } from '../lib/seo';
 
 const seleccion = destacados(await obtenerProductos(), 8);
+const datosTienda = jsonLdTienda(
+  marca,
+  tienda,
+  new URL('/', Astro.site).href,
+  new URL(og.src, Astro.site).href,
+);
 ---
 
 <Base titulo={marca.tituloPagina} descripcion={marca.descripcion}>
+  <JsonLd slot="head" datos={datosTienda} />
   <div class="contenedor">
     <section class="portada">
       <p class="etiqueta">

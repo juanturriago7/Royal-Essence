@@ -76,12 +76,12 @@ No usar rutas con `#/` para contenido indexable.
 ## 5. Fases
 
 ### Fase 1. Base y SEO
-- [ ] Proyecto, tokens de diseño, layout, header y footer.
-- [ ] Esquema de producto e importación del catálogo.
-- [ ] Una página HTML real por producto y por marca.
-- [ ] Title, description, canonical y Open Graph propios por página.
-- [ ] JSON-LD: `Product` con `Offer`, `BreadcrumbList` y `Store`.
-- [ ] Sitemap con todas las rutas. `noindex` solo en entornos de prueba.
+- [x] Proyecto, tokens de diseño, layout, header y footer.
+- [x] Esquema de producto e importación del catálogo.
+- [x] Una página HTML real por producto y por marca.
+- [x] Title, description, canonical y Open Graph propios por página.
+- [x] JSON-LD: `Product` con `Offer`, `BreadcrumbList` y `Store`.
+- [x] Sitemap con todas las rutas. `noindex` solo en entornos de prueba.
 
 Aceptación: con JavaScript desactivado se ven nombre, precio, descripción e imagen de cualquier producto.
 
