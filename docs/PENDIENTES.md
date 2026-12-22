@@ -31,3 +31,4 @@ Nada de esto se inventa. Mientras falte, el sitio lo muestra como pendiente u oc
 ## Infraestructura
 
 - [ ] Conectar el repositorio a Cloudflare Pages
+- [ ] Definir SITE_URL y PERMITIR_INDEXACION=true en el entorno Production de Cloudflare

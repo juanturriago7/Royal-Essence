@@ -1,12 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import type { ProductoFuente } from '../../src/lib/esquemas';
 import { formatearPrecio } from '../../src/lib/precios';
-import { altProducto, marcasDe } from '../../src/lib/productos';
-
-const productos = JSON.parse(
-  readFileSync('src/content/productos.json', 'utf8'),
-) as ProductoFuente[];
+import { altFoto, marcasDe } from '../../src/lib/productos';
+import { productos } from './catalogo';
 
 test('todas las fichas muestran nombre, precio, descripción e imagen', async ({
   page,
@@ -23,7 +18,7 @@ test('todas las fichas muestran nombre, precio, descripción e imagen', async ({
         const precio = v.precio === null ? 'Precio por confirmar' : formatearPrecio(v.precio);
         await expect(ficha.getByText(precio).first()).toBeVisible();
       }
-      const imagen = ficha.getByRole('img', { name: altProducto(p), exact: true });
+      const imagen = ficha.getByRole('img', { name: altFoto(p), exact: true });
       await expect(imagen).toBeVisible();
       const respuesta = await request.get((await imagen.getAttribute('src')) ?? '');
       expect(respuesta.headers()['content-type']).toMatch(/^image\//);

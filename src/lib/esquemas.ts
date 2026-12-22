@@ -112,7 +112,15 @@ export const esquemaTienda = z.strictObject({
 });
 
 // Values may contain "\n" (line break) and *emphasis*.
-export const esquemaContenido = z.record(z.string(), texto);
+// Every key the code reads is required.
+export const esquemaContenido = z
+  .object({
+    'hero.lead': texto,
+    'hero.cta1': texto,
+    'catalogo.titulo': texto,
+    'footer.titulo': texto,
+  })
+  .catchall(texto);
 
 const recorte = z.strictObject({
   tono: z.string().regex(/^#[0-9A-F]{6}$/i),

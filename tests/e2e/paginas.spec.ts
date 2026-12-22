@@ -1,14 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { estadoVariante, slugMarca } from '../../src/lib/productos';
+import { conPrecio, productos, sinPrecio } from './catalogo';
 
-const rutas = [
-  '/',
-  '/perfumes/',
-  '/perfumes/lattafa-khamrah/',
-  '/perfumes/al-haramain-amber-oud/', // two sizes
-  '/perfumes/lattafa-afeef/', // no price, sold out
-  '/marcas/lattafa/',
-];
+// Picked by condition, so that filling in pending data does not break the tests.
+const dosTamanos = productos.find((p) => p.variantes.length > 1);
+const conListas = productos.find((p) => p.notasSalida.length > 1 && p.ocasiones.length > 1);
+
+const fichas = [conPrecio, dosTamanos, sinPrecio].flatMap((p) =>
+  p ? [`/perfumes/${p.slug}/`] : [],
+);
+const rutas = new Set(['/', '/perfumes/', ...fichas, `/marcas/${slugMarca(productos[0]!.marca)}/`]);
 
 for (const ruta of rutas) {
   test(`${ruta} es accesible y no se desborda`, async ({ page }) => {
@@ -24,16 +26,20 @@ for (const ruta of rutas) {
   });
 }
 
-test('la home muestra 8 destacados', async ({ page }) => {
+test('la home muestra hasta 8 destacados', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-producto]')).toHaveCount(8);
+  const total = Math.min(8, productos.filter((p) => p.destacado).length);
+  await expect(page.locator('[data-producto]')).toHaveCount(total);
 });
 
 test('un producto sin precio lo dice y permite consultar', async ({ page }) => {
-  await page.goto('/perfumes/lattafa-afeef/');
+  test.skip(!sinPrecio, 'Every variant has a price');
+  await page.goto(`/perfumes/${sinPrecio!.slug}/`);
   const ficha = page.locator('main');
   await expect(ficha.getByText('Precio por confirmar').first()).toBeVisible();
-  await expect(ficha.getByText('Agotado').first()).toBeVisible();
+  for (const v of sinPrecio!.variantes) {
+    await expect(ficha.getByText(estadoVariante(v), { exact: true }).first()).toBeVisible();
+  }
   const enlace = ficha.getByRole('link', { name: 'Preguntar por WhatsApp' });
   await expect(enlace).toHaveAttribute('href', /^https:\/\/wa\.me\/57\d{10}\?text=/);
 });
@@ -45,7 +51,7 @@ test('el primer tabulador salta al contenido', async ({ page }) => {
 });
 
 test('los controles principales miden 44 px o más', async ({ page }) => {
-  await page.goto('/perfumes/lattafa-khamrah/');
+  await page.goto(fichas[0] ?? '/perfumes/');
   for (const control of await page.locator('header a, footer a, .boton').all()) {
     if (!(await control.isVisible())) continue;
     const caja = await control.boundingBox();
@@ -59,10 +65,12 @@ test('una ruta inexistente responde 404', async ({ page }) => {
 });
 
 test('las notas y ocasiones se separan con comas', async ({ page }) => {
-  await page.goto('/perfumes/lattafa-khamrah/');
+  test.skip(!conListas, 'No product has both lists');
+  await page.goto(`/perfumes/${conListas!.slug}/`);
   const ficha = page.locator('main');
-  await expect(ficha.getByText('Canela, Nuez moscada, Bergamota')).toBeVisible();
-  await expect(ficha.getByText('Noche, Cita, Evento especial')).toBeVisible();
+  for (const lista of [conListas!.notasSalida, conListas!.ocasiones]) {
+    await expect(ficha.getByText(lista.join(', '), { exact: true })).toBeVisible();
+  }
 });
 
 test('la cabecera fija no tapa el foco después de saltar al contenido', async ({ page }) => {

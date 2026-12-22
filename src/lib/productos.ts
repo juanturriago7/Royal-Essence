@@ -34,6 +34,24 @@ export function altProducto(p: DatosProducto): string {
   return `${p.marca} ${p.nombre}, ${textoTamanos(p.variantes)}`;
 }
 
+export function altFoto(p: DatosProducto): string {
+  return p.fotoPendiente ? `${altProducto(p)} (foto pendiente)` : altProducto(p);
+}
+
+// A repeated slug would silently replace a product; SKU and ref identify what is ordered.
+export function exigirUnicos(ps: Pick<DatosProducto, 'slug' | 'variantes'>[]): void {
+  const variantes = ps.flatMap((p) => p.variantes);
+  const campos = {
+    slug: ps.map((p) => p.slug),
+    SKU: variantes.map((v) => v.sku),
+    ref: variantes.map((v) => v.ref),
+  };
+  for (const [campo, valores] of Object.entries(campos)) {
+    const repetido = valores.find((v, i) => valores.indexOf(v) !== i);
+    if (repetido !== undefined) throw new Error(`productos.json: ${campo} repetido: ${repetido}`);
+  }
+}
+
 export function estadoVariante(v: Variante): Estado {
   if (v.disponible === null) return 'Disponibilidad por confirmar';
   return v.disponible ? 'Disponible' : 'Agotado';

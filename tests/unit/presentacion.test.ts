@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Variante } from '../../src/lib/esquemas';
 import { formatearPrecio, textoPrecio } from '../../src/lib/precios';
 import {
+  altFoto,
   altProducto,
   destacados,
   estadoVariante,
@@ -63,6 +64,10 @@ describe('productos', () => {
   it('describes sizes and alt text', () => {
     expect(textoTamanos(dos)).toBe('60 ml y 100 ml');
     expect(altProducto(p())).toBe('Casa Prueba, 100 ml');
+  });
+  it('says in the photo alt text that the photo is pending', () => {
+    expect(altFoto(p())).toBe('Casa Prueba, 100 ml');
+    expect(altFoto(p({ fotoPendiente: true }))).toBe('Casa Prueba, 100 ml (foto pendiente)');
   });
   it('maps availability, including unknown', () => {
     expect([true, false, null].map((d) => estadoVariante(v({ disponible: d })))).toEqual([

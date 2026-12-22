@@ -1,10 +1,17 @@
 import { existsSync } from 'node:fs';
 import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
+import contenidoJson from '../../src/config/contenido.json';
 import productosJson from '../../src/content/productos.json';
 import promocionesJson from '../../src/content/promociones.json';
 import { carrusel, tienda } from '../../src/lib/config';
-import { crearEsquemaCarrusel, esquemaProducto, esquemaPromocion } from '../../src/lib/esquemas';
+import {
+  crearEsquemaCarrusel,
+  esquemaContenido,
+  esquemaProducto,
+  esquemaPromocion,
+} from '../../src/lib/esquemas';
+import { exigirUnicos } from '../../src/lib/productos';
 
 const productos = z.array(esquemaProducto(z.string())).parse(productosJson);
 const variantes = productos.flatMap((p) => p.variantes);
@@ -15,6 +22,14 @@ describe('catálogo', () => {
     expect(repetidos(productos.map((p) => p.slug))).toEqual([]);
     expect(repetidos(variantes.map((v) => v.sku))).toEqual([]);
     expect(repetidos(variantes.map((v) => v.ref))).toEqual([]);
+  });
+  it.each(['slug', 'SKU', 'ref'])('rejects a repeated %s, naming it', (campo) => {
+    const [a, b] = structuredClone(productos.slice(0, 2));
+    if (campo === 'slug') b!.slug = a!.slug;
+    if (campo === 'SKU') b!.variantes[0]!.sku = a!.variantes[0]!.sku;
+    if (campo === 'ref') b!.variantes[0]!.ref = a!.variantes[0]!.ref;
+    const valor = { slug: a!.slug, SKU: a!.variantes[0]!.sku, ref: a!.variantes[0]!.ref }[campo];
+    expect(() => exigirUnicos([a!, b!])).toThrow(`${campo} repetido: ${valor}`);
   });
   it('has every photo on disk', () => {
     const rutas = productos.flatMap((p) => p.imagenes).map((r) => r.replace('../', 'src/'));
@@ -35,6 +50,13 @@ describe('configuración', () => {
   it('rejects a carousel slug that is not in the catalog', () => {
     expect(crearEsquemaCarrusel(new Set(['otro'])).safeParse(carrusel).success).toBe(false);
   });
+  it.each(['hero.lead', 'hero.cta1', 'catalogo.titulo', 'footer.titulo'])(
+    'rejects content without the text %s',
+    (clave) => {
+      const sin = Object.fromEntries(Object.entries(contenidoJson).filter(([k]) => k !== clave));
+      expect(esquemaContenido.safeParse(sin).error?.issues[0]?.path).toEqual([clave]);
+    },
+  );
   it('keeps unknown policies empty', () => {
     expect(tienda.whatsapp.numero).toMatch(/^57/);
     expect(Object.values(tienda.condiciones)).not.toContain('');

@@ -20,5 +20,12 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm build
+      - name: Build de producción (noindex solo en 404)
+        env:
+          SITE_URL: https://ejemplo.test
+          PERMITIR_INDEXACION: 'true'
+        run: |
+          pnpm build --outDir dist-prod
+          test "$(grep -rl --include='*.html' noindex dist-prod)" = dist-prod/404.html
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e

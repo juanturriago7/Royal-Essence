@@ -83,8 +83,15 @@ describe('jsonLdProducto', () => {
       ],
     });
   });
-  it('omits offers without a price and unknown availability', () => {
-    expect(jsonLdProducto(p([v({ precio: null })]), url, imagen)).not.toHaveProperty('offers');
+  it('emits no Product at all without any price', () => {
+    expect(jsonLdProducto(p([v({ precio: null })]), url, imagen)).toBeNull();
+  });
+  it('omits the image while the photo is pending', () => {
+    const datos = jsonLdProducto({ ...p([v()]), fotoPendiente: true }, url, imagen);
+    expect(datos).not.toHaveProperty('image');
+    expect(datos).toHaveProperty('offers');
+  });
+  it('omits unknown availability', () => {
     const datos = JSON.stringify(jsonLdProducto(p([v({ disponible: null })]), url, imagen));
     expect(datos).toContain('"offers"');
     expect(datos).not.toContain('availability');

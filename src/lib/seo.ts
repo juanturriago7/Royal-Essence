@@ -24,7 +24,8 @@ export function metaMarca(mc: MarcaCatalogo, m: Marca): Meta {
   };
 }
 
-export function jsonLdProducto(p: DatosProducto, url: string, imagen: string): object {
+// Null without any priced variant: Google requires offers in a Product.
+export function jsonLdProducto(p: DatosProducto, url: string, imagen: string): object | null {
   const offers = p.variantes.flatMap((v) =>
     v.precio === null
       ? []
@@ -41,6 +42,7 @@ export function jsonLdProducto(p: DatosProducto, url: string, imagen: string): o
           },
         ],
   );
+  if (offers.length === 0) return null;
   const unica = p.variantes.length === 1 ? p.variantes[0] : undefined;
   return {
     '@context': contexto,
@@ -48,10 +50,10 @@ export function jsonLdProducto(p: DatosProducto, url: string, imagen: string): o
     name: `${p.marca} ${p.nombre}`,
     description: p.descripcion,
     brand: { '@type': 'Brand', name: p.marca },
-    image: [imagen],
+    ...(p.fotoPendiente ? {} : { image: [imagen] }),
     url,
     ...(unica ? { sku: unica.sku } : {}),
-    ...(offers.length > 0 ? { offers } : {}),
+    offers,
   };
 }
 

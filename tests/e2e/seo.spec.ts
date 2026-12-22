@@ -1,12 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
-import type { ProductoFuente } from '../../src/lib/esquemas';
-import { marcasDe } from '../../src/lib/productos';
+import { expect, test, type Page } from '@playwright/test';
+import { altFoto, marcasDe, slugMarca } from '../../src/lib/productos';
+import { conPrecio, productos, sinPrecio } from './catalogo';
 
 const sitio = 'http://localhost:4321';
-const productos = JSON.parse(
-  readFileSync('src/content/productos.json', 'utf8'),
-) as ProductoFuente[];
 const rutas = [
   '/',
   '/perfumes/',
@@ -48,19 +44,39 @@ test('cada página tiene metadatos propios y completos', async ({ page, request 
   expect(descripciones.has('')).toBe(false);
 });
 
+async function jsonLd(page: Page) {
+  const bloques = await page.locator('script[type="application/ld+json"]').allTextContents();
+  return bloques.map((b) => JSON.parse(b) as Record<string, unknown>);
+}
+
 const tipos: [string, string[]][] = [
   ['/', ['Store']],
   ['/perfumes/', ['BreadcrumbList']],
-  ['/marcas/lattafa/', ['BreadcrumbList']],
-  ['/perfumes/lattafa-khamrah/', ['BreadcrumbList', 'Product']],
+  [`/marcas/${slugMarca(productos[0]!.marca)}/`, ['BreadcrumbList']],
 ];
+if (conPrecio) tipos.push([`/perfumes/${conPrecio.slug}/`, ['BreadcrumbList', 'Product']]);
+// Google requires offers in a Product, so an unpriced one has none.
+if (sinPrecio) tipos.push([`/perfumes/${sinPrecio.slug}/`, ['BreadcrumbList']]);
 for (const [ruta, esperados] of tipos) {
   test(`JSON-LD de ${ruta}`, async ({ page }) => {
     await page.goto(ruta);
-    const bloques = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(bloques.map((b) => JSON.parse(b)['@type'] as string).sort()).toEqual(esperados);
+    expect((await jsonLd(page)).map((b) => b['@type']).sort()).toEqual(esperados);
   });
 }
+
+test('una foto pendiente no se publica como foto del producto', async ({ page }) => {
+  const pendientes = productos.filter((p) => p.fotoPendiente);
+  test.skip(pendientes.length === 0, 'No photo is pending');
+  const og = page.locator('meta[property="og:image"]');
+  await page.goto('/');
+  const generica = await og.getAttribute('content');
+  for (const p of pendientes) {
+    await page.goto(`/perfumes/${p.slug}/`);
+    await expect(og).toHaveAttribute('content', generica!);
+    await expect(page.locator('main img')).toHaveAttribute('alt', altFoto(p));
+    for (const datos of await jsonLd(page)) expect(datos).not.toHaveProperty('image');
+  }
+});
 
 test('robots.txt permite rastrear y anuncia el sitemap', async ({ request }) => {
   const texto = await (await request.get('/robots.txt')).text();

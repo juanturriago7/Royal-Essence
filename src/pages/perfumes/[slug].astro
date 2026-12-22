@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
 import { obtenerProductos, type Producto } from '../../lib/catalogo';
 import { marca as tiendaMarca, tienda } from '../../lib/config';
 import { formatearPrecio, textoPrecio } from '../../lib/precios';
-import { altProducto, estadoVariante, slugMarca } from '../../lib/productos';
+import { altFoto, estadoVariante, slugMarca } from '../../lib/productos';
 import { jsonLdMigas, jsonLdProducto, metaProducto } from '../../lib/seo';
 import { enlaceWhatsapp, mensajeConsulta } from '../../lib/whatsapp';
 
@@ -49,13 +49,16 @@ const imagen = {
   url: new URL(foto.src, Astro.site).href,
   ancho: Number(foto.attributes['width']),
   alto: Number(foto.attributes['height']),
-  alt: altProducto(p),
+  alt: altFoto(p),
 };
+const datosProducto = jsonLdProducto(p, url, imagen.url);
+// A pending photo is a placeholder: share the default image instead.
+const compartida = p.fotoPendiente ? {} : { imagen };
 ---
 
-<Base titulo={titulo} descripcion={descripcion} imagen={imagen} tipo="product">
+<Base titulo={titulo} descripcion={descripcion} {...compartida} tipo="product">
   <JsonLd slot="head" datos={jsonLdMigas(migas, Astro.site!)} />
-  <JsonLd slot="head" datos={jsonLdProducto(p, url, imagen.url)} />
+  {datosProducto && <JsonLd slot="head" datos={datosProducto} />}
   <div class="contenedor ficha">
     <Migas migas={migas} />
     <div class="columnas">
@@ -64,7 +67,7 @@ const imagen = {
           src={p.imagenes[0]!}
           widths={[400, 600, 800]}
           sizes="(max-width: 900px) 92vw, 45vw"
-          alt={altProducto(p)}
+          alt={altFoto(p)}
           priority
         />
       </div>

@@ -5,6 +5,10 @@ import marcaJson from '../config/marca.json';
 import tiendaJson from '../config/tienda.json';
 import productosJson from '../content/productos.json';
 import { crearEsquemaCarrusel, esquemaContenido, esquemaMarca, esquemaTienda } from './esquemas';
+import { exigirUnicos } from './productos';
+
+// Checked on the raw file: the content collection has already dropped repeated ids.
+exigirUnicos(productosJson);
 
 const slugs = new Set(productosJson.map((p) => p.slug));
 

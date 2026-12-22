@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { Producto } from '../lib/catalogo';
 import { textoPrecio } from '../lib/precios';
-import { altProducto, estadoVariante, textoTamanos } from '../lib/productos';
+import { altFoto, estadoVariante, textoTamanos } from '../lib/productos';
 
 interface Props {
   producto: Producto;
@@ -32,7 +32,7 @@ const carga =
       src={producto.imagenes[0]!}
       widths={[240, 400, 600, 800]}
       sizes="(max-width: 700px) 46vw, (max-width: 1100px) 31vw, 23vw"
-      alt={altProducto(producto)}
+      alt={altFoto(producto)}
       {...carga}
     />
     {aviso && <p class="aviso">{aviso}</p>}
