@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-prod/
+.astro/
+.env*
+test-results/
+playwright-report/
+.superpowers/
