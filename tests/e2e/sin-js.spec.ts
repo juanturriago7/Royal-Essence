@@ -91,3 +91,20 @@ test('sin JavaScript el carrusel muestra el primer perfume y se desplaza solo', 
   await diapositiva.getByRole('link', { name: 'Ver detalles' }).click();
   await expect(page).toHaveURL(`/perfumes/${portada}/`);
 });
+
+test('sin JavaScript se leen las condiciones y los legales, sin avisos de cookies', async ({
+  page,
+}) => {
+  await page.goto(`/perfumes/${productos[0]!.slug}/`);
+  await expect(page.locator('[data-condiciones]')).toBeVisible();
+  for (const [ruta, titulo] of [
+    ['/privacidad/', 'Privacidad'],
+    ['/terminos/', 'Términos'],
+    ['/envios-y-cambios/', 'Envíos y cambios'],
+  ]) {
+    await page.goto(ruta!);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(titulo!);
+    await expect(page.locator('main h2').first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /cookies|Aceptar|Rechazar/i })).toHaveCount(0);
+  }
+});

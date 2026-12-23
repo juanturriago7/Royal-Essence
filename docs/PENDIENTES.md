@@ -12,7 +12,7 @@ Nada de esto se inventa. Mientras falte, el sitio lo muestra como pendiente u oc
 - [ ] Horario de la tienda
 - [ ] Razón social, NIT, correo y teléfono legales
 - [ ] Textos legales revisados (privacidad, términos, envíos y cambios)
-- [ ] ID de Google Tag Manager y de Meta Pixel
+- [ ] ID de Google Tag Manager (`src/config/medicion.json`) y de Meta Pixel (se configura dentro de GTM, no en el sitio)
 
 ## Catálogo
 
@@ -24,9 +24,9 @@ Nada de esto se inventa. Mientras falte, el sitio lo muestra como pendiente u oc
 
 ## Comercial
 
-- [ ] Aprobar promociones (las tres del demo están marcadas como muestra)
+- [ ] Aprobar promociones (las tres del demo están marcadas como muestra). Una promoción aprobada no puede tener `cupos`: un sitio estático no puede contar usos
 - [ ] Reseñas reales
-- [ ] Proveedor de boletín
+- [ ] Proveedor de boletín (el boletín se retiró del sitio hasta tener uno)
 
 ## Infraestructura
 

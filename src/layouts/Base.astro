@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import og from '../assets/marca/og.jpg';
+import Consentimiento from '../components/Consentimiento.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Bolsa from '../islands/Bolsa';
@@ -78,6 +79,7 @@ const canonica = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
     <a class="saltar" href="#contenido">
       Saltar al contenido
     </a>
+    <Consentimiento />
     <Header />
     <main id="contenido" tabindex="-1">
       <slot />

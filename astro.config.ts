@@ -1,15 +1,21 @@
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import legal from './src/config/legal.json';
 import { resolverEntorno } from './src/lib/entorno';
 
 const entorno = resolverEntorno(process.env);
+// Drafts are noindex, so the sitemap leaves them out until they are approved.
+const borradores = legal.aprobado ? [] : ['/privacidad/', '/terminos/', '/envios-y-cambios/'];
 
 export default defineConfig({
   site: entorno.sitio,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [preact(), sitemap()],
+  integrations: [
+    preact(),
+    sitemap({ filter: (pagina) => !borradores.includes(new URL(pagina).pathname) }),
+  ],
   vite: { define: { __INDEXABLE__: JSON.stringify(entorno.indexable) } },
   fonts: [
     {

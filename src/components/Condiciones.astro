@@ -1,0 +1,51 @@
+---
+import { tienda } from '../lib/config';
+
+const { envios, cambios, garantia, pagos } = tienda.condiciones;
+const filas = [
+  { nombre: 'Envío', valor: envios },
+  { nombre: 'Cambios', valor: cambios },
+  { nombre: 'Garantía', valor: garantia },
+  { nombre: 'Medios de pago', valor: pagos },
+];
+---
+
+<div class="condiciones" data-condiciones>
+  <dl>
+    {filas.map((f) => (
+      <div>
+        <dt class="etiqueta">{f.nombre}</dt>
+        <dd>{f.valor ?? 'Por confirmar con el asesor'}</dd>
+      </div>
+    ))}
+  </dl>
+  <a href="/envios-y-cambios/">Ver envíos y cambios</a>
+</div>
+
+<style>
+  .condiciones {
+    margin-top: var(--espacio-6);
+    font-size: var(--texto-pequeno);
+  }
+  dl {
+    border-top: 1px solid var(--color-elevado);
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--espacio-3);
+    padding-block: var(--espacio-3);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  dd {
+    color: var(--color-secundario);
+    white-space: pre-line;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-acento);
+  }
+</style>

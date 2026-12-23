@@ -2,6 +2,7 @@ import { useStore } from '@nanostores/preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { resolverBolsa, subtotal, unidades, type Linea } from '../lib/bolsa';
 import { costoEnvio, limpiarCiudad } from '../lib/envio';
+import { articulo, medir } from '../lib/medicion';
 import { formatearPrecio } from '../lib/precios';
 import { fechaBogota, mejorDescuento } from '../lib/promociones';
 import { enlaceWhatsapp, mensajePedido } from '../lib/whatsapp';
@@ -351,7 +352,13 @@ export default function Bolsa(props: Props) {
         </p>
 
         {lista ? (
-          <a class="boton" href={enlace} target="_blank" rel="noopener">
+          <a
+            class="boton"
+            href={enlace}
+            target="_blank"
+            rel="noopener"
+            onClick={() => medir('begin_checkout', lineas.map(articulo), descuento?.valor)}
+          >
             Finalizar por WhatsApp
           </a>
         ) : (

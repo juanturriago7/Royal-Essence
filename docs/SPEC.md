@@ -104,11 +104,11 @@ Aceptación: del catálogo al mensaje de WhatsApp en 3 toques o menos, a 390 px 
 - [x] El carrusel solo muestra productos que existen en el catálogo.
 
 ### Fase 4. Confianza, medición y legal
-- [ ] Precio, envío, cambios y garantía visibles en la ficha.
-- [ ] Reseñas: ocultar la sección mientras no haya reseñas reales.
-- [ ] Eventos: `view_item`, `add_to_cart`, `begin_checkout` (clic en WhatsApp), con Google Analytics y Meta Pixel vía GTM.
-- [ ] Consentimiento de cookies antes de cargar etiquetas de marketing.
-- [ ] Boletín conectado a un proveedor real, o retirado.
+- [x] Precio, envío, cambios y garantía visibles en la ficha.
+- [x] Reseñas: ocultar la sección mientras no haya reseñas reales.
+- [x] Eventos: `view_item`, `add_to_cart`, `begin_checkout` (clic en WhatsApp), con Google Analytics y Meta Pixel vía GTM.
+- [x] Consentimiento de cookies antes de cargar etiquetas de marketing.
+- [x] Boletín conectado a un proveedor real, o retirado.
 - [ ] Textos legales revisados por el cliente o su abogado.
 
 ## 6. Criterios de calidad

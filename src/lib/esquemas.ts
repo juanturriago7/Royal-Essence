@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { ID_GTM } from './medicion';
 
 const texto = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -175,6 +176,38 @@ export const esquemaContenido = z
 export const esquemaPreguntas = z
   .array(z.strictObject({ pregunta: texto, respuesta: texto }))
   .min(1);
+
+export const esquemaMedicion = z.strictObject({
+  gtmId: z.string().regex(ID_GTM).nullable(),
+});
+
+// The legal pages stop being drafts only with every field and policy they show.
+export const crearEsquemaLegal = (condiciones: { envios: string | null; cambios: string | null }) =>
+  z
+    .strictObject({
+      aprobado: z.boolean(),
+      razonSocial: texto.nullable(),
+      nit: texto.nullable(),
+      correo: z.email().nullable(),
+      telefono: texto.nullable(),
+      direccion: texto.nullable(),
+      actualizado: fecha,
+    })
+    .superRefine((legal, ctx) => {
+      if (!legal.aprobado) return;
+      const exigidos = [
+        ...Object.entries(legal),
+        ['condiciones.envios', condiciones.envios],
+        ['condiciones.cambios', condiciones.cambios],
+      ] as const;
+      for (const [campo, valor] of exigidos) {
+        if (valor !== null) continue;
+        ctx.addIssue({
+          code: 'custom',
+          message: `legal.json: no se puede aprobar sin ${campo}`,
+        });
+      }
+    });
 
 const recorte = z.strictObject({
   tono: z.string().regex(/^#[0-9A-F]{6}$/i),

@@ -8,7 +8,9 @@ import promocionesJson from '../../src/content/promociones.json';
 import { carrusel, preguntas, tienda } from '../../src/lib/config';
 import {
   crearEsquemaCarrusel,
+  crearEsquemaLegal,
   esquemaContenido,
+  esquemaMedicion,
   esquemaPreguntas,
   esquemaProducto,
   esquemaPromocion,
@@ -112,5 +114,50 @@ describe('configuración', () => {
   it('keeps unknown policies empty', () => {
     expect(tienda.whatsapp.numero).toMatch(/^57/);
     expect(Object.values(tienda.condiciones)).not.toContain('');
+  });
+});
+
+describe('legales y medición', () => {
+  const completo = {
+    aprobado: true,
+    razonSocial: 'X',
+    nit: 'X',
+    correo: 'x@ejemplo.test',
+    telefono: 'X',
+    direccion: 'X',
+    actualizado: '2026-12-23',
+  };
+  const politicas = { pagos: null, envios: 'X', cambios: 'X', garantia: null };
+  const fallos = (legal: object, condiciones = politicas) =>
+    crearEsquemaLegal(condiciones)
+      .safeParse(legal)
+      .error?.issues.map((i) => i.message);
+
+  it('accepts a draft with nothing filled in', () => {
+    const vacio = Object.fromEntries(Object.keys(completo).map((k) => [k, null]));
+    expect(fallos({ ...vacio, aprobado: false })).toBeUndefined();
+    expect(fallos(completo)).toBeUndefined();
+  });
+  it.each(['razonSocial', 'nit', 'correo', 'telefono', 'direccion', 'actualizado'])(
+    'rejects approval without %s, naming it',
+    (campo) => {
+      expect(fallos({ ...completo, [campo]: null })).toEqual([expect.stringContaining(campo)]);
+    },
+  );
+  it.each(['envios', 'cambios'] as const)(
+    'rejects approval without condiciones.%s, naming it',
+    (campo) => {
+      expect(fallos(completo, { ...politicas, [campo]: null })).toEqual([
+        expect.stringContaining(`condiciones.${campo}`),
+      ]);
+    },
+  );
+  it('accepts only a GTM container ID or nothing', () => {
+    for (const gtmId of [null, 'GTM-AB12CD3']) {
+      expect(esquemaMedicion.safeParse({ gtmId }).success, String(gtmId)).toBe(true);
+    }
+    for (const gtmId of ['', 'GTM-', 'gtm-abc', 'G-ABC123', 'GTM-AB"><script>']) {
+      expect(esquemaMedicion.safeParse({ gtmId }).success, gtmId).toBe(false);
+    }
   });
 });

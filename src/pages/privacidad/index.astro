@@ -1,0 +1,32 @@
+---
+import DatosVendedor from '../../components/DatosVendedor.astro';
+import DocumentoLegal from '../../components/DocumentoLegal.astro';
+import { marca, medicion } from '../../lib/config';
+---
+
+<DocumentoLegal
+  titulo="Privacidad"
+  descripcion={`Qué guarda el sitio de ${marca.nombre} en tu navegador y qué se comparte al hacer un pedido.`}
+  ruta="/privacidad/"
+>
+  <h2>Responsable</h2>
+  <DatosVendedor />
+
+  <h2>Qué guarda este sitio</h2>
+  <p>
+    Tu bolsa, tus favoritos, tu ciudad, el aviso de entrada y tu decisión sobre las cookies se
+    guardan solo en tu navegador. No hay cuentas ni formularios.
+  </p>
+
+  <h2>Qué se comparte por WhatsApp</h2>
+  <p>El pedido y la ciudad, cuando envías el mensaje.</p>
+
+  <h2>Cookies y medición</h2>
+  <p>Las herramientas de medición y publicidad no se cargan si no las aceptas.</p>
+  {medicion.gtmId && (
+    <p>Puedes cambiar tu decisión con «Preferencias de cookies», al final de cualquier página.</p>
+  )}
+
+  <h2>Finalidades, derechos y cómo ejercerlos</h2>
+  <p>Por confirmar.</p>
+</DocumentoLegal>

@@ -75,6 +75,22 @@ const redes = [
 
     <div class="cierre">
       <Image src={logo} alt={marca.nombre} width={160} densities={[1, 2]} />
+      <ul class="legales">
+        <li>
+          <a href="/privacidad/">Privacidad</a>
+        </li>
+        <li>
+          <a href="/terminos/">Términos</a>
+        </li>
+        <li>
+          <a href="/envios-y-cambios/">Envíos y cambios</a>
+        </li>
+        <li data-js>
+          <button type="button" data-preferencias hidden>
+            Preferencias de cookies
+          </button>
+        </li>
+      </ul>
       <p>Las marcas y los nombres de los perfumes pertenecen a sus titulares.</p>
       <p>
         © {new Date().getFullYear()} {marca.nombre}
@@ -128,7 +144,8 @@ const redes = [
     grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
     column-gap: var(--espacio-4);
   }
-  li a {
+  li a,
+  li button {
     display: inline-flex;
     align-items: center;
     min-width: 2.75rem;
@@ -138,8 +155,26 @@ const redes = [
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  li a:hover {
+  li a:hover,
+  li button:hover {
     color: var(--color-acento);
+  }
+  li button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--texto-pequeno);
+    cursor: pointer;
+  }
+  .legales li:has([hidden]) {
+    display: none;
+  }
+  .legales {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--espacio-5);
   }
   address {
     font-style: normal;

@@ -1,0 +1,37 @@
+---
+import DatosVendedor from '../../components/DatosVendedor.astro';
+import DocumentoLegal from '../../components/DocumentoLegal.astro';
+import { marca, tienda } from '../../lib/config';
+
+const { pagos, garantia } = tienda.condiciones;
+---
+
+<DocumentoLegal
+  titulo="Términos"
+  descripcion={`Cómo se hace un pedido en ${marca.nombre} y en qué moneda están los precios.`}
+  ruta="/terminos/"
+>
+  <h2>Identificación del vendedor</h2>
+  <DatosVendedor />
+
+  <h2>Cómo se hace un pedido</h2>
+  <p>
+    Agregas los productos a la bolsa, indicas tu ciudad y envías el mensaje por WhatsApp. El pedido
+    queda sujeto a confirmación del asesor.
+  </p>
+
+  <h2>Precios</h2>
+  <p>Los precios están en pesos colombianos (COP) y salen del catálogo de este sitio.</p>
+
+  <h2>Medios de pago</h2>
+  <p data-campo="pagos">{pagos ?? 'Por confirmar'}</p>
+
+  <h2>Garantía</h2>
+  <p data-campo="garantia">{garantia ?? 'Por confirmar'}</p>
+
+  <h2>Ley aplicable</h2>
+  <p>Por confirmar.</p>
+
+  <h2>Marcas de terceros</h2>
+  <p>Las marcas y los nombres de los perfumes pertenecen a sus titulares.</p>
+</DocumentoLegal>

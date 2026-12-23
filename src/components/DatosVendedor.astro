@@ -1,0 +1,20 @@
+---
+import { legal } from '../lib/config';
+
+const filas = [
+  { campo: 'razonSocial', nombre: 'Razón social', valor: legal.razonSocial },
+  { campo: 'nit', nombre: 'NIT', valor: legal.nit },
+  { campo: 'direccion', nombre: 'Dirección', valor: legal.direccion },
+  { campo: 'correo', nombre: 'Correo', valor: legal.correo },
+  { campo: 'telefono', nombre: 'Teléfono', valor: legal.telefono },
+];
+---
+
+<dl>
+  {filas.map((f) => (
+    <div data-campo={f.campo}>
+      <dt class="etiqueta">{f.nombre}</dt>
+      <dd>{f.valor ?? 'Por confirmar'}</dd>
+    </div>
+  ))}
+</dl>
