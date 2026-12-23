@@ -279,12 +279,12 @@ test.describe('primera visita con la entrada', () => {
   // Slows the entrance down, so that a loaded machine can still tap during it.
   const frenar = (page: Page) =>
     page.addInitScript(() => {
-      addEventListener('DOMContentLoaded', () => {
-        const estilo = document.createElement('style');
-        estilo.textContent =
-          '[data-entrada], [data-consentimiento] { animation-duration: 60s !important; }';
-        document.head.append(estilo);
-      });
+      // Applied before the first paint: an entrance can end before DOMContentLoaded.
+      const hoja = new CSSStyleSheet();
+      hoja.replaceSync(
+        '[data-entrada], [data-consentimiento] { animation-duration: 60s !important; }',
+      );
+      document.adoptedStyleSheets = [hoja];
     });
 
   for (const sitio of ['sobre Aceptar', 'en el centro']) {

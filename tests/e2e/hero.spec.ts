@@ -464,11 +464,10 @@ test.describe('entrada', () => {
   test('un clic mientras está encima solo la quita', async ({ page }) => {
     // Slowed down so that a loaded machine can still click during it.
     await page.addInitScript(() => {
-      addEventListener('DOMContentLoaded', () => {
-        const estilo = document.createElement('style');
-        estilo.textContent = '[data-entrada] { animation-duration: 60s !important; }';
-        document.head.append(estilo);
-      });
+      // Applied before the first paint: an entrance can end before DOMContentLoaded.
+      const hoja = new CSSStyleSheet();
+      hoja.replaceSync('[data-entrada] { animation-duration: 60s !important; }');
+      document.adoptedStyleSheets = [hoja];
     });
     await page.goto('/');
     await expect.poll(() => inicio(page)).not.toBeNull();
