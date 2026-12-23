@@ -134,7 +134,6 @@ test('confianza y contacto dicen solo lo que se sabe', async ({ page }) => {
   expect(url.hostname + url.pathname).toBe(`wa.me/${tienda.whatsapp.numero}`);
   expect(url.searchParams.get('text')).toBe(tienda.whatsapp.saludoAsesoria);
   for (const href of [
-    `tel:+${tienda.whatsapp.numero}`,
     `mailto:${tienda.contacto.correo}`,
     `https://www.instagram.com/${tienda.contacto.instagram}/`,
     `https://www.tiktok.com/@${tienda.contacto.tiktok}`,
@@ -206,4 +205,21 @@ test('el primer frasco declara el ancho con que se ve', async ({ page }) => {
     .first()
     .evaluate((img: HTMLImageElement) => [img.naturalWidth, img.offsetWidth]);
   expect(Math.abs(declarado! - visto!)).toBeLessThanOrEqual(2);
+});
+
+test('la fila WhatsApp del contacto abre el chat de asesoría', async ({ page }) => {
+  await page.goto('/');
+  const fila = page.locator('#contacto dl div', {
+    has: page.getByText('WhatsApp', { exact: true }),
+  });
+  const url = new URL((await fila.getByRole('link').getAttribute('href'))!);
+  expect(url.origin + url.pathname).toBe(`https://wa.me/${tienda.whatsapp.numero}`);
+  expect(url.searchParams.get('text')).toBe(tienda.whatsapp.saludoAsesoria);
+});
+
+test('no hay boletín ni su formulario', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('body')).not.toContainText(/bolet[ií]n|newsletter/i);
+  await expect(page.locator('input[type="email"]')).toHaveCount(0);
+  await expect(page.locator('main form, footer form')).toHaveCount(0);
 });

@@ -5,8 +5,9 @@ import TextoConfig from './TextoConfig.astro';
 
 const { contacto, whatsapp } = tienda;
 const telefono = whatsapp.numero.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '+$1 $2 $3 $4');
+const asesoria = enlaceWhatsapp(whatsapp.numero, whatsapp.saludoAsesoria);
 const datos = [
-  { nombre: 'WhatsApp', texto: telefono, url: `tel:+${whatsapp.numero}` },
+  { nombre: 'WhatsApp', texto: telefono, url: asesoria },
   { nombre: 'Correo', texto: contacto.correo, url: `mailto:${contacto.correo}` },
   {
     nombre: 'Instagram',
@@ -28,7 +29,7 @@ const datos = [
       <TextoConfig texto={contenido['asesoria.titulo']} />
     </h2>
     <p class="texto">{contenido['asesoria.texto']}</p>
-    <a class="boton" href={enlaceWhatsapp(whatsapp.numero, whatsapp.saludoAsesoria)} rel="noopener">
+    <a class="boton" href={asesoria} rel="noopener">
       Hablar con un asesor
     </a>
   </div>
