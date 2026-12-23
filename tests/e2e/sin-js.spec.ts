@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { formatearPrecio } from '../../src/lib/precios';
+import { readFileSync } from 'node:fs';
+import { formatearPrecio, textoPrecio } from '../../src/lib/precios';
 import { altFoto, marcasDe } from '../../src/lib/productos';
 import { productos } from './catalogo';
 
@@ -62,4 +63,31 @@ test('sin JavaScript no hay bolsa ni favoritos, y el menú funciona', async ({ p
     .getByRole('link', { name: 'Catálogo' })
     .click();
   await expect(page).toHaveURL('/perfumes/');
+});
+
+test('sin JavaScript el carrusel muestra el primer perfume y se desplaza solo', async ({
+  page,
+}) => {
+  const { portada } = JSON.parse(readFileSync('src/config/carrusel.json', 'utf8'));
+  const primero = productos.find((p) => p.slug === portada)!;
+  await page.goto('/');
+  const diapositiva = page.locator(`[data-diapositiva="${portada}"]`);
+  await expect(diapositiva.getByText(primero.nombre, { exact: true })).toBeInViewport();
+  await expect(
+    diapositiva.getByText(textoPrecio(primero.variantes), { exact: true }),
+  ).toBeInViewport();
+  await expect(page.locator('[data-entrada]')).toBeHidden();
+  await expect(page.getByRole('button', { name: /Perfume (siguiente|anterior)/ })).toHaveCount(0);
+
+  const lista = page.locator('[data-hero] [data-lista]');
+  const segunda = page.locator('[data-diapositiva]').nth(1);
+  await expect(segunda.locator('[data-nombre]')).not.toBeInViewport();
+  await lista.hover();
+  await page.mouse.wheel(390, 0);
+  await expect(segunda.locator('[data-nombre]')).toBeInViewport();
+  await lista.evaluate((el) => (el.scrollLeft = 0));
+
+  // A real click: nothing covers the page.
+  await diapositiva.getByRole('link', { name: 'Ver detalles' }).click();
+  await expect(page).toHaveURL(`/perfumes/${portada}/`);
 });

@@ -1,0 +1,467 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { comprable } from '../lib/bolsa';
+import { obtenerProductos } from '../lib/catalogo';
+import { carrusel, contenido, marca } from '../lib/config';
+import { textoPrecio } from '../lib/precios';
+import { altFoto, textoTamanos } from '../lib/productos';
+import BotonAgregar from './BotonAgregar.astro';
+import TextoConfig from './TextoConfig.astro';
+
+const recortes = import.meta.glob<ImageMetadata>('../assets/recortes/*.webp', {
+  eager: true,
+  import: 'default',
+});
+const porSlug = new Map((await obtenerProductos()).map((p) => [p.slug, p]));
+const slugs = [
+  carrusel.portada,
+  ...Object.keys(carrusel.productos).filter((s) => s !== carrusel.portada),
+];
+const piezas = slugs.map((slug) => {
+  const { recorte, tono } = carrusel.productos[slug]!;
+  const imagen = recortes[`../assets/recortes/${recorte}`];
+  if (!imagen) throw new Error(`carrusel.json: falta el recorte ${recorte}`);
+  return { producto: porSlug.get(slug)!, imagen, tono };
+});
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+
+<section
+  class="hero"
+  data-hero
+  aria-roledescription="carrusel"
+  aria-label="Perfumes destacados"
+  style={`--tono: ${piezas[0]!.tono}`}
+>
+  <p class="nombre-marca" aria-hidden="true">
+    {marca.nombre}
+  </p>
+  <div class="arco" aria-hidden="true"></div>
+
+  <div class="pedestal" aria-hidden="true"></div>
+
+  <ul class="lista" data-lista tabindex="0" aria-label="Perfumes">
+    {piezas.map(({ producto, imagen, tono }, i) => {
+      const aLaVenta = producto.variantes.filter(comprable);
+      const ruta = `/perfumes/${producto.slug}/`;
+      return (
+        <li
+          class="diapositiva"
+          data-diapositiva={producto.slug}
+          data-tono={tono}
+          aria-current={i === 0 ? 'true' : undefined}
+        >
+          <a class="frasco" data-foto href={ruta} tabindex="-1" aria-hidden="true">
+            <Image
+              src={imagen}
+              widths={[240, 360, 480, imagen.width]}
+              sizes="(max-width: 700px) 56vw, 18rem"
+              alt={altFoto(producto)}
+              {...(i === 0 ? { priority: true } : { loading: 'lazy' as const })}
+            />
+          </a>
+          <div class="ficha">
+            <p class="etiqueta casa">{producto.marca}</p>
+            <p class="perfume" data-nombre>
+              {producto.nombre}
+            </p>
+            <p class="detalle">
+              <span>
+                {producto.concentracion} · {textoTamanos(producto.variantes)}
+              </span>
+              <span class="precio">{textoPrecio(producto.variantes)}</span>
+            </p>
+            <div class="acciones">
+              {aLaVenta.length > 0 &&
+                (producto.variantes.length === 1 ? (
+                  <div class="agregar-hero">
+                    <BotonAgregar
+                      sku={aLaVenta[0]!.sku}
+                      nombre={producto.nombre}
+                      etiqueta="Agregar a la bolsa"
+                    />
+                  </div>
+                ) : (
+                  <a class="boton agregar-hero" href={ruta}>
+                    Elegir tamaño
+                  </a>
+                ))}
+              <a class="enlace detalles" href={ruta}>
+                {contenido['hero.cta2']}
+              </a>
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="controles" data-js>
+    <button type="button" data-anterior aria-label="Perfume anterior" disabled>
+      ←
+    </button>
+    <p class="cuenta" data-contador-carrusel aria-hidden="true">
+      <strong>01</strong> / {dos(piezas.length)}
+    </p>
+    <button type="button" data-siguiente aria-label="Perfume siguiente">
+      →
+    </button>
+    <p class="solo-lectores" data-anuncio aria-live="polite"></p>
+  </div>
+
+  <div class="lema">
+    <p class="etiqueta">
+      {marca.descriptor} · {marca.pais}
+    </p>
+    <h1>
+      <TextoConfig texto={contenido['hero.lead']} />
+    </h1>
+    <p class="enlaces">
+      <a class="enlace" href="/perfumes/">
+        {contenido['hero.cta1']}
+      </a>
+      <a class="enlace suave" href="/encuentra-tu-aroma/">
+        {contenido['hero.cta3']}
+      </a>
+    </p>
+  </div>
+</section>
+<script is:inline>
+  // Before paint, so the slides do not move when the carousel script arrives.
+  document.querySelector('[data-hero]').dataset.mejorado = '';
+</script>
+<script>
+  import '../scripts/carrusel';
+</script>
+
+<style>
+  .hero {
+    /* Width of one slide, and height of its bottle. */
+    --ancho: 100%;
+    --alto: clamp(15rem, 42svh, 22rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: calc(-1 * clamp(var(--espacio-3), 3vw, var(--espacio-6)));
+    margin-bottom: var(--espacio-7);
+    padding-block: var(--espacio-3) var(--espacio-6);
+    background: radial-gradient(60% 45% at 50% 30%, var(--color-superficie), var(--color-fondo));
+    text-align: center;
+  }
+  .hero[data-mejorado] {
+    --ancho: 56vw;
+  }
+  .nombre-marca {
+    background: linear-gradient(var(--color-marfil), var(--color-acento) 45%, var(--color-ambar));
+    background-clip: text;
+    color: transparent;
+    font-family: var(--fuente-titulo);
+    font-size: min(14.2vw, 13rem);
+    font-variant: small-caps;
+    font-weight: 500;
+    line-height: 1.05;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .arco {
+    position: absolute;
+    z-index: -1;
+    top: 3.5rem;
+    left: 50%;
+    width: min(82vw, 34rem);
+    aspect-ratio: 1;
+    border: 2px solid color-mix(in srgb, var(--color-acento) 75%, var(--tono));
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--tono) 45%, transparent),
+      transparent
+    );
+    box-shadow:
+      0 0 24px color-mix(in srgb, var(--tono) 70%, transparent),
+      inset 0 0 24px color-mix(in srgb, var(--tono) 45%, transparent);
+    mask-image: linear-gradient(#000 40%, transparent 78%);
+    transform: translateX(-50%);
+  }
+  /* Where the active bottle stands: the brand block plus the bottle height. */
+  .pedestal {
+    position: absolute;
+    z-index: -1;
+    top: calc(min(14.2vw, 13rem) * 1.05 + var(--espacio-3) - var(--espacio-2) + var(--alto));
+    left: 50%;
+    width: min(92vw, 44rem);
+    height: 3rem;
+    border: 1px solid color-mix(in srgb, var(--color-acento) 30%, transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -70%);
+  }
+  .pedestal::before {
+    content: '';
+    position: absolute;
+    inset: 18% 20%;
+    border: 1px solid color-mix(in srgb, var(--color-acento) 45%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--tono) 55%, transparent),
+      transparent
+    );
+  }
+  .pedestal::after {
+    content: '';
+    position: absolute;
+    bottom: -0.3rem;
+    left: calc(50% - 0.3rem);
+    width: 0.6rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-marfil);
+    box-shadow: 0 0 10px var(--color-acento);
+  }
+  .lista {
+    display: flex;
+    margin-top: calc(-1 * var(--espacio-2));
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .lista:focus-visible {
+    outline-offset: -3px;
+  }
+  .hero[data-mejorado] .lista {
+    /* Lets the first and last slides reach the centre. */
+    padding-inline: calc(50% - var(--ancho) / 2);
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .lista:global(.arrastrando) {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+  .diapositiva {
+    display: flex;
+    flex: 0 0 var(--ancho);
+    /* The text under the bottle must not widen the slide. */
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    scroll-snap-align: center;
+  }
+  .frasco {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: var(--alto);
+    transform-origin: 50% 100%;
+  }
+  .frasco :global(img) {
+    width: auto;
+    max-width: 115%;
+    height: 100%;
+    flex: none;
+    object-fit: contain;
+    object-position: bottom;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 18px 14px rgb(0 0 0 / 0.55));
+  }
+  .hero[data-mejorado] .frasco {
+    opacity: 0.55;
+    transform: translateY(2%) scale(0.62);
+    transition:
+      transform 0.45s ease,
+      opacity 0.45s ease;
+  }
+  .hero[data-mejorado] .diapositiva:global([aria-current]) .frasco {
+    opacity: 1;
+    transform: none;
+  }
+  /* Bottles further from the centre sit lower, as on an arc. */
+  .hero[data-mejorado] .diapositiva:global([aria-current] + * + *) .frasco,
+  .hero[data-mejorado] .diapositiva:global(:has(+ * + [aria-current])) .frasco {
+    transform: translateY(8%) scale(0.52);
+  }
+
+  .ficha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espacio-1);
+    /* The same height for every slide: one or two lines of name. */
+    min-height: 13.5rem;
+    width: min(100vw - 2 * var(--margen), 28rem);
+    padding-top: var(--espacio-4);
+  }
+  /* Wider than its slide, centred on it. */
+  .hero[data-mejorado] .ficha {
+    position: relative;
+    left: 50%;
+    flex-shrink: 0;
+    align-self: flex-start;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+  .hero[data-mejorado] .diapositiva:global([aria-current]) .ficha {
+    opacity: 1;
+    visibility: visible;
+  }
+  .casa {
+    color: var(--color-acento);
+  }
+  .perfume {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .detalle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: var(--espacio-4);
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+  .precio {
+    color: var(--color-texto);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-5);
+    width: 100%;
+    margin-top: var(--espacio-3);
+  }
+  .agregar-hero {
+    width: 100%;
+  }
+  .agregar-hero :global(button),
+  a.agregar-hero {
+    font-size: var(--texto-etiqueta);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--texto-etiqueta);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-decoration: underline;
+    text-decoration-color: var(--color-borde);
+    text-transform: uppercase;
+  }
+  .enlace:hover {
+    color: var(--color-acento);
+  }
+  .suave {
+    color: var(--color-secundario);
+    text-decoration: none;
+  }
+
+  .controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--espacio-4);
+    margin-top: var(--espacio-2);
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-pequeno);
+    color: var(--color-secundario);
+  }
+  .controles button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .controles button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .cuenta :global(strong) {
+    color: var(--color-texto);
+    font-weight: 500;
+  }
+
+  .lema {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-3);
+    margin-top: var(--espacio-5);
+    padding-inline: var(--margen);
+  }
+  h1 {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  }
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--espacio-6);
+  }
+
+  @media (min-width: 701px) {
+    .hero {
+      --alto: clamp(17rem, 44svh, 28rem);
+    }
+    .hero[data-mejorado] {
+      --ancho: clamp(14rem, 18vw, 17rem);
+    }
+    .lista {
+      margin-top: calc(-1 * min(5vw, 4.5rem));
+    }
+    .pedestal {
+      top: calc(min(14.2vw, 13rem) * 1.05 + var(--espacio-3) - min(5vw, 4.5rem) + var(--alto));
+    }
+    .acciones {
+      flex-wrap: nowrap;
+    }
+    .agregar-hero {
+      width: auto;
+      min-width: 14rem;
+    }
+  }
+
+  /* Text and controls take the lower corners, beside the centred product. */
+  @media (min-width: 1100px) {
+    .hero {
+      padding-bottom: var(--espacio-4);
+    }
+    .lema {
+      position: absolute;
+      bottom: var(--espacio-6);
+      left: var(--margen);
+      justify-items: start;
+      max-width: 27rem;
+      padding: 0;
+      text-align: left;
+    }
+    .enlaces {
+      justify-content: start;
+    }
+    .controles {
+      position: absolute;
+      right: var(--margen);
+      bottom: var(--espacio-8);
+      margin: 0;
+    }
+  }
+</style>

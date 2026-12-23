@@ -1,11 +1,12 @@
 ---
 import og from '../assets/marca/og.jpg';
+import Entrada from '../components/Entrada.astro';
+import Hero from '../components/Hero.astro';
 import JsonLd from '../components/JsonLd.astro';
 import RejillaProductos from '../components/RejillaProductos.astro';
-import TextoConfig from '../components/TextoConfig.astro';
 import Base from '../layouts/Base.astro';
 import { obtenerProductos } from '../lib/catalogo';
-import { contenido, marca, tienda } from '../lib/config';
+import { marca, tienda } from '../lib/config';
 import { destacados } from '../lib/productos';
 import { jsonLdTienda } from '../lib/seo';
 
@@ -20,19 +21,10 @@ const datosTienda = jsonLdTienda(
 
 <Base titulo={marca.tituloPagina} descripcion={marca.descripcion}>
   <JsonLd slot="head" datos={datosTienda} />
+  <Entrada parte="guion" slot="head" />
+  <Entrada parte="capa" />
+  <Hero />
   <div class="contenedor">
-    <section class="portada">
-      <p class="etiqueta">
-        {marca.descriptor} · {marca.pais}
-      </p>
-      <h1>
-        <TextoConfig texto={contenido['hero.lead']} />
-      </h1>
-      <p class="intro">{marca.descripcion}</p>
-      <a class="boton" href="/perfumes/">
-        {contenido['hero.cta1']}
-      </a>
-    </section>
     <section aria-labelledby="destacados">
       <h2 id="destacados">Destacados</h2>
       <RejillaProductos productos={seleccion} nivel={3} />
@@ -41,20 +33,6 @@ const datosTienda = jsonLdTienda(
 </Base>
 
 <style>
-  .portada {
-    display: grid;
-    justify-items: center;
-    gap: var(--espacio-5);
-    padding-block: var(--espacio-7) var(--espacio-8);
-    text-align: center;
-  }
-  h1 {
-    font-size: var(--texto-display);
-  }
-  .intro {
-    max-width: 38rem;
-    color: var(--color-secundario);
-  }
   h2 {
     margin-bottom: var(--espacio-5);
     font-size: var(--texto-titulo);

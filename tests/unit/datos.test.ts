@@ -74,9 +74,17 @@ describe('configuración', () => {
   it('rejects a carousel slug that is not in the catalog', () => {
     expect(crearEsquemaCarrusel(new Set(['otro'])).safeParse(carrusel).success).toBe(false);
   });
+  it('rejects a cover that is not one of the carousel products, saying why', () => {
+    const slugs = new Set(productos.map((p) => p.slug));
+    const portada = productos.find((p) => !(p.slug in carrusel.productos))!.slug;
+    const mal = crearEsquemaCarrusel(slugs).safeParse({ ...carrusel, portada });
+    expect(mal.error?.issues.map((i) => i.message)).toEqual([expect.stringContaining('portada')]);
+  });
   it.each([
     'hero.lead',
     'hero.cta1',
+    'hero.cta2',
+    'hero.cta3',
     'catalogo.titulo',
     'recomendador.titulo',
     'recomendador.subtitulo',

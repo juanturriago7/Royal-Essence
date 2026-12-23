@@ -141,6 +141,8 @@ export const esquemaContenido = z
   .object({
     'hero.lead': texto,
     'hero.cta1': texto,
+    'hero.cta2': texto,
+    'hero.cta3': texto,
     'catalogo.titulo': texto,
     'recomendador.titulo': texto,
     'recomendador.subtitulo': texto,
@@ -157,11 +159,16 @@ const recorte = z.strictObject({
 
 export const crearEsquemaCarrusel = (slugs: ReadonlySet<string>) => {
   const enCatalogo = slug.refine((s) => slugs.has(s), 'El carrusel cita un producto inexistente');
-  return z.strictObject({
-    portada: enCatalogo,
-    productos: z.record(enCatalogo, recorte),
-    ofertas: z.record(enCatalogo, recorte),
-  });
+  return z
+    .strictObject({
+      portada: enCatalogo,
+      productos: z.record(enCatalogo, recorte),
+      ofertas: z.record(enCatalogo, recorte),
+    })
+    .refine((c) => c.portada in c.productos, {
+      path: ['portada'],
+      message: 'La portada del carrusel no está entre sus productos',
+    });
 };
 
 export type Variante = z.infer<typeof esquemaVariante>;
