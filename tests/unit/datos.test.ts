@@ -43,6 +43,23 @@ describe('configuración', () => {
     const promos = z.array(esquemaPromocion).parse(promocionesJson);
     expect(promos.flatMap((p) => p.referencias).filter((r) => !refs.has(r.ref))).toEqual([]);
   });
+  const rechazo = (id: string, cambios: object) => {
+    const promo = { ...promocionesJson.find((p) => p.id === id)!, ...cambios };
+    return esquemaPromocion.safeParse(promo).error?.issues.map((i) => i.message);
+  };
+  it('rejects an approved promotion with a limited number of uses, saying why', () => {
+    expect(rechazo('dia-noche', { aprobada: true, cupos: 10 })).toEqual([
+      expect.stringContaining('un sitio estático no puede contar usos'),
+    ]);
+    expect(rechazo('dia-noche', { cupos: 10 })).toBeUndefined();
+    expect(rechazo('dia-noche', { aprobada: true })).toBeUndefined();
+  });
+  it('rejects repeating a group of different perfumes, saying why', () => {
+    expect(rechazo('arma-duo', { limitePorBolsa: 2 })).toEqual([
+      expect.stringContaining('no se calcula la mejor agrupación'),
+    ]);
+    expect(rechazo('arma-duo', { limitePorBolsa: 2, distintas: false })).toBeUndefined();
+  });
   it('has every carousel cut-out on disk', () => {
     const piezas = [...Object.values(carrusel.productos), ...Object.values(carrusel.ofertas)];
     expect(piezas.filter((p) => !existsSync(`src/assets/recortes/${p.recorte}`))).toEqual([]);

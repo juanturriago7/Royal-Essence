@@ -54,7 +54,7 @@ const basePromocion = {
 };
 const porcentaje = z.number().positive().max(100);
 
-export const esquemaPromocion = z.discriminatedUnion('tipo', [
+const porTipo = z.discriminatedUnion('tipo', [
   z.strictObject({
     ...basePromocion,
     tipo: z.literal('comboFijo'),
@@ -69,6 +69,23 @@ export const esquemaPromocion = z.discriminatedUnion('tipo', [
   }),
   z.strictObject({ ...basePromocion, tipo: z.literal('porcentajeUnidad'), porcentaje }),
 ]);
+
+export const esquemaPromocion = porTipo.superRefine((p, ctx) => {
+  if (p.aprobada && p.cupos !== null) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['cupos'],
+      message: `${p.id}: una promoción aprobada no puede tener cupos, un sitio estático no puede contar usos`,
+    });
+  }
+  if (p.tipo === 'porcentajeMenor' && p.distintas && p.limitePorBolsa > 1) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['limitePorBolsa'],
+      message: `${p.id}: con "distintas" el límite es 1, no se calcula la mejor agrupación de varias veces`,
+    });
+  }
+});
 
 export const esquemaMarca = z.strictObject({
   nombre: texto,
@@ -142,3 +159,4 @@ export type Variante = z.infer<typeof esquemaVariante>;
 export type ProductoFuente = z.infer<ReturnType<typeof esquemaProducto<z.ZodString>>>;
 export type Marca = z.infer<typeof esquemaMarca>;
 export type Tienda = z.infer<typeof esquemaTienda>;
+export type Promocion = z.infer<typeof esquemaPromocion>;
