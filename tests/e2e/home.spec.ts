@@ -52,8 +52,9 @@ test('cada oferta aprobada dice qué ofrece', async ({ page }) => {
   await page.goto('/');
   const tarjetas = page.locator('#ofertas [data-promo]');
   await expect(tarjetas).toHaveCount(aprobadas.length);
-  for (const [i, p] of aprobadas.entries()) {
-    await expect(tarjetas.nth(i)).toContainText(beneficio(p));
+  for (const p of aprobadas) {
+    const tarjeta = tarjetas.filter({ has: page.locator('h3', { hasText: p.titulo }) });
+    await expect(tarjeta).toContainText(beneficio(p));
   }
 });
 
