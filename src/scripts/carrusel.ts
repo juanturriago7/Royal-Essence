@@ -70,19 +70,27 @@ if (hero) {
     lista.classList.remove('arrastrando');
     lista.style.removeProperty('--arrastre');
   };
+  // No click follows, so nothing is left to swallow.
+  const cancelar = () => {
+    terminar();
+    arrastrado = false;
+  };
 
   lista.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     arrastrado = false;
+    // A press on a text link or button is a click, however much it shakes.
+    if ((e.target as Element).closest('.ficha a, .ficha button')) return;
     inicio = { x: e.clientX, id: e.pointerId };
   });
   lista.addEventListener('pointermove', (e) => {
     if (!inicio || e.pointerId !== inicio.id) return;
     // Released outside before the pointer was captured: no pointerup arrived.
-    if (!(e.buttons & 1)) return terminar();
+    if (!(e.buttons & 1)) return cancelar();
     const dx = e.clientX - inicio.x;
     if (!arrastrado) {
-      if (Math.abs(dx) < 6) return;
+      // Fingers and pens wobble more than a mouse.
+      if (Math.abs(dx) < (e.pointerType === 'mouse' ? 6 : 15)) return;
       arrastrado = true;
       lista.classList.add('arrastrando');
       lista.setPointerCapture(e.pointerId);
@@ -109,8 +117,33 @@ if (hero) {
     if (pasos) ir(activa + Math.min(Math.max(pasos, -3), 3));
   });
   // The browser took the gesture to scroll the page.
-  lista.addEventListener('pointercancel', terminar);
+  lista.addEventListener('pointercancel', cancelar);
   lista.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Horizontal wheel or trackpad: one slide per gesture, momentum included.
+  let recorrido = 0;
+  let pasado = false;
+  let pausa: ReturnType<typeof setTimeout>;
+  lista.addEventListener(
+    'wheel',
+    (e) => {
+      // Mostly vertical wheels and pinch zoom are left to the browser.
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(pausa);
+      pausa = setTimeout(() => {
+        recorrido = 0;
+        pasado = false;
+      }, 200);
+      if (pasado) return;
+      // Some browsers report lines instead of pixels.
+      recorrido += e.deltaX * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
+      if (Math.abs(recorrido) < 30) return;
+      pasado = true;
+      ir(activa + Math.sign(recorrido));
+    },
+    { passive: false },
+  );
 
   lista.addEventListener(
     'click',

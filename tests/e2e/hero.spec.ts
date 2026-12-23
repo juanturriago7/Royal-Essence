@@ -260,6 +260,79 @@ test.describe('con pantalla táctil', () => {
     expect(await page.evaluate(() => scrollY)).toBe(0);
     await expect(page).toHaveURL('/');
   });
+
+  // A finger rarely stays still: 8 px of jitter is still a tap.
+  async function tocar(page: Page, destino: Locator) {
+    const caja = (await destino.boundingBox())!;
+    const x = caja.x + caja.width / 2;
+    const y = caja.y + caja.height / 2;
+    const sesion = await page.context().newCDPSession(page);
+    const evento = (type: 'touchStart' | 'touchMove' | 'touchEnd', dx?: number) =>
+      sesion.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: dx === undefined ? [] : [{ x: x + dx, y }],
+      });
+    await evento('touchStart', 0);
+    await evento('touchMove', 4);
+    await evento('touchMove', 8);
+    await evento('touchEnd');
+  }
+
+  test('un toque con temblor en «Ver detalles» abre la ficha', async ({ page }) => {
+    await page.goto('/');
+    await esActiva(page, 0);
+    await tocar(page, diapositiva(page, 0).getByRole('link', { name: 'Ver detalles' }));
+    await expect(page).toHaveURL(`/perfumes/${orden[0]}/`);
+  });
+
+  test('un toque con temblor en «Agregar a la bolsa» agrega', async ({ page }) => {
+    await page.goto('/');
+    await esActiva(page, 0);
+    await tocar(page, diapositiva(page, 0).getByRole('button', { name: 'Agregar a la bolsa' }));
+    await expect(page.getByRole('button', { name: 'Bolsa, 1 producto' })).toBeVisible();
+  });
+
+  test('un gesto cancelado no se traga el siguiente clic de teclado', async ({ page }) => {
+    await page.goto('/');
+    await esActiva(page, 0);
+    const caja = (await diapositiva(page, 0).locator('[data-foto]').boundingBox())!;
+    const y = caja.y + caja.height / 2;
+    const sesion = await page.context().newCDPSession(page);
+    const en = (x: number) => [{ x, y }];
+    const x = caja.x + caja.width / 2;
+    await sesion.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: en(x) });
+    for (const dx of [20, 40, 60]) {
+      await sesion.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: en(x - dx) });
+    }
+    await expect(lista(page)).toHaveClass(/arrastrando/);
+    await sesion.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    await expect(lista(page)).not.toHaveClass(/arrastrando/);
+    await diapositiva(page, 0).getByRole('link', { name: 'Ver detalles' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(`/perfumes/${orden[0]}/`);
+  });
+});
+
+test('la rueda horizontal cambia un perfume por gesto', async ({ page }) => {
+  await page.goto('/');
+  await esActiva(page, 0);
+  await lista(page).hover();
+  for (let i = 0; i < 5; i++) await page.mouse.wheel(60, 0);
+  await esActiva(page, 1);
+  expect(await page.evaluate(() => scrollX)).toBe(0);
+  // A pause ends the gesture.
+  await page.waitForTimeout(400);
+  await page.mouse.wheel(-60, 0);
+  await esActiva(page, 0);
+});
+
+test('la rueda vertical sobre el carrusel desplaza la página', async ({ page }) => {
+  await page.goto('/');
+  await esActiva(page, 0);
+  await lista(page).hover();
+  await page.mouse.wheel(20, 300);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+  await esActiva(page, 0);
 });
 
 test('solo la diapositiva activa se alcanza con Tab', async ({ page }) => {
