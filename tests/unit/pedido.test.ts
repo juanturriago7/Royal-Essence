@@ -95,6 +95,18 @@ describe('envío', () => {
     expect(costoEnvio('', tarifas)).toBeNull();
     expect(costoEnvio('bogota', [])).toBeNull();
   });
+  it('never cuts an emoji in half, so the WhatsApp URL can be built', () => {
+    for (const texto of [
+      `${'a'.repeat(59)}\u{1F334}`,
+      `${'a'.repeat(59)}\u{1F334}b`,
+      'Cali\uD83C',
+    ]) {
+      const ciudad = limpiarCiudad(texto);
+      expect(() => enlaceWhatsapp('573000000000', ciudad)).not.toThrow();
+    }
+    expect(limpiarCiudad(`${'a'.repeat(59)}\u{1F334}b`)).toBe(`${'a'.repeat(59)}\u{1F334}`);
+    expect(limpiarCiudad('Cali \uD83C')).toBe('Cali');
+  });
   it('cleans the city', () => {
     expect(limpiarCiudad('  San \t José\n del   Guaviare ')).toBe('San José del Guaviare');
     expect(limpiarCiudad('a'.repeat(80))).toHaveLength(60);

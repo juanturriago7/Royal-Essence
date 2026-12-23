@@ -1,7 +1,12 @@
 import { normalizar } from './normalizar';
 
 export function limpiarCiudad(texto: string): string {
-  return texto.replace(/\s+/g, ' ').trim().slice(0, 60).trimEnd();
+  // Lone surrogates break encodeURIComponent; cutting by code points never creates one.
+  const limpio = texto
+    .replace(/\p{Cs}/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return Array.from(limpio).slice(0, 60).join('').trimEnd();
 }
 
 export function costoEnvio(

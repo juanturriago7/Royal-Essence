@@ -60,6 +60,13 @@ describe('configuración', () => {
     ]);
     expect(rechazo('arma-duo', { limitePorBolsa: 2, distintas: false })).toBeUndefined();
   });
+  it('rejects a promotion that ends before it starts, saying why', () => {
+    expect(rechazo('dia-noche', { desde: '2026-12-24', hasta: '2026-12-23' })).toEqual([
+      expect.stringContaining('"desde" es posterior a "hasta"'),
+    ]);
+    expect(rechazo('dia-noche', { desde: '2026-12-23', hasta: '2026-12-23' })).toBeUndefined();
+    expect(rechazo('dia-noche', { desde: '2026-12-23', hasta: null })).toBeUndefined();
+  });
   it('has every carousel cut-out on disk', () => {
     const piezas = [...Object.values(carrusel.productos), ...Object.values(carrusel.ofertas)];
     expect(piezas.filter((p) => !existsSync(`src/assets/recortes/${p.recorte}`))).toEqual([]);

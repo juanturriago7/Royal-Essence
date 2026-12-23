@@ -71,6 +71,13 @@ const porTipo = z.discriminatedUnion('tipo', [
 ]);
 
 export const esquemaPromocion = porTipo.superRefine((p, ctx) => {
+  if (p.desde !== null && p.hasta !== null && p.desde > p.hasta) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['hasta'],
+      message: `${p.id}: "desde" es posterior a "hasta", la promoción nunca estaría vigente`,
+    });
+  }
   if (p.aprobada && p.cupos !== null) {
     ctx.addIssue({
       code: 'custom',

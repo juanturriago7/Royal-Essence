@@ -9,7 +9,7 @@ export interface Descuento {
 
 type Tipo<T extends Promocion['tipo']> = Extract<Promocion, { tipo: T }>;
 
-const formatoBogota = new Intl.DateTimeFormat('en-CA', {
+const formatoBogota = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Bogota',
   year: 'numeric',
   month: '2-digit',
@@ -17,7 +17,9 @@ const formatoBogota = new Intl.DateTimeFormat('en-CA', {
 });
 
 export function fechaBogota(d: Date): string {
-  return formatoBogota.format(d);
+  // Built from parts: the order and separators of a locale's format are not guaranteed.
+  const partes = new Map(formatoBogota.formatToParts(d).map((p) => [p.type, p.value]));
+  return `${partes.get('year')}-${partes.get('month')}-${partes.get('day')}`;
 }
 
 // ISO dates compare correctly as text; both ends are inclusive.
