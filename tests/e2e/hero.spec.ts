@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { comprable } from '../../src/lib/bolsa';
 import { textoPrecio } from '../../src/lib/precios';
@@ -73,30 +73,123 @@ test('las diapositivas son las del carrusel, con la portada primero', async ({ p
   );
 });
 
-test('el frasco vecino se asoma junto al activo', async ({ page }) => {
+test('hay frascos vecinos a ambos lados', async ({ page }) => {
   await page.goto('/');
   await esActiva(page, 0);
-  await expect(diapositiva(page, 1).locator('img')).toBeInViewport();
-  if (page.viewportSize()!.width > 700) {
-    await expect(diapositiva(page, 2).locator('img')).toBeInViewport({ ratio: 1 });
+  const visibles = page.viewportSize()!.width > 700 ? 3 : 1;
+  for (let d = 1; d <= visibles; d++) {
+    await expect(diapositiva(page, d).locator('img')).toBeInViewport();
+    await expect(diapositiva(page, total - d).locator('img')).toBeInViewport();
   }
+  const centro = async (i: number) => {
+    const caja = (await diapositiva(page, i).locator('[data-foto]').boundingBox())!;
+    return caja.x + caja.width / 2;
+  };
+  expect(await centro(total - 1)).toBeLessThan(await centro(0));
+  expect(await centro(1)).toBeGreaterThan(await centro(0));
 });
 
-test('las flechas cambian el perfume y se detienen en los extremos', async ({ page }) => {
+test('las flechas cambian el perfume y dan la vuelta', async ({ page }) => {
   await page.goto('/');
   await esActiva(page, 0);
-  await expect(anterior(page)).toBeDisabled();
+  await anterior(page).click();
+  await esActiva(page, total - 1);
+  await expect(anterior(page)).toBeFocused();
+  await siguiente(page).click();
+  await esActiva(page, 0);
   await siguiente(page).click();
   await esActiva(page, 1);
   await siguiente(page).click();
   await esActiva(page, 2);
   await anterior(page).click();
   await esActiva(page, 1);
-  for (let i = 2; i < total; i++) await siguiente(page).click();
-  await esActiva(page, total - 1);
-  await expect(siguiente(page)).toBeDisabled();
-  await expect(anterior(page)).toBeFocused();
+  for (let i = 2; i <= total; i++) await siguiente(page).click();
+  await esActiva(page, 0);
 });
+
+test('un clic en un frasco vecino lo selecciona sin abrirlo', async ({ page }) => {
+  await page.goto('/');
+  await esActiva(page, 0);
+  // The part of the neighbour that shows inside the window.
+  const pulsar = async (i: number) => {
+    const caja = (await diapositiva(page, i).locator('img').boundingBox())!;
+    const izquierda = Math.max(caja.x, 0);
+    const derecha = Math.min(caja.x + caja.width, page.viewportSize()!.width);
+    const x = caja.x > page.viewportSize()!.width / 2 ? derecha - 6 : izquierda + 6;
+    await page.mouse.click(x, caja.y + caja.height * 0.7);
+  };
+  await pulsar(1);
+  await esActiva(page, 1);
+  await pulsar(0);
+  await esActiva(page, 0);
+  await expect(page).toHaveURL('/');
+});
+
+test('un botón soltado fuera no deja el carrusel arrastrándose', async ({ page }) => {
+  await page.goto('/');
+  await esActiva(page, 0);
+  const caja = (await lista(page).boundingBox())!;
+  const x = caja.x + 20;
+  await page.mouse.move(x, caja.y + caja.height - 4);
+  await page.mouse.down();
+  await page.mouse.move(x + 2, caja.y + caja.height + 40);
+  await page.mouse.up();
+  await page.mouse.move(x + 150, caja.y + caja.height - 4, { steps: 6 });
+  await expect(lista(page)).not.toHaveClass(/arrastrando/);
+  await esActiva(page, 0);
+});
+
+test('las flechas del teclado solo actúan desde el carrusel y sus controles', async ({ page }) => {
+  await page.goto('/');
+  await esActiva(page, 0);
+  await siguiente(page).focus();
+  await page.keyboard.press('ArrowRight');
+  await esActiva(page, 1);
+  await hero(page).getByRole('link', { name: 'Explorar perfumes' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await esActiva(page, 1);
+});
+
+for (const [ancho, alto] of [
+  [1100, 700],
+  [1100, 800],
+  [1280, 720],
+  [1440, 900],
+] as const) {
+  test(`a ${ancho} × ${alto} el texto, el producto y los controles no se pisan`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto('/');
+    await esActiva(page, 0);
+    const activa = diapositiva(page, 0);
+    const cajas = async (partes: Locator[]) =>
+      Promise.all(partes.map(async (p) => (await p.boundingBox())!));
+    const ficha = await cajas([
+      activa.getByText('Agregar a la bolsa'),
+      activa.getByRole('button', { name: 'Agregar a la bolsa' }),
+      activa.getByRole('link', { name: 'Ver detalles' }),
+      activa.locator('[data-nombre]'),
+    ]);
+    const lados = await cajas([
+      hero(page).locator('h1'),
+      hero(page).getByRole('link', { name: 'Explorar perfumes' }),
+      hero(page).getByRole('link', { name: 'Encontrar mi fragancia' }),
+      anterior(page),
+      siguiente(page),
+    ]);
+    for (const a of ficha) {
+      for (const b of lados) {
+        const separadas =
+          a.x + a.width <= b.x ||
+          b.x + b.width <= a.x ||
+          a.y + a.height <= b.y ||
+          b.y + b.height <= a.y;
+        expect(separadas, JSON.stringify({ a, b })).toBe(true);
+      }
+    }
+  });
+}
 
 test('las teclas de flecha cambian el perfume sin perder el foco', async ({ page }) => {
   await page.goto('/');
@@ -243,13 +336,15 @@ test('con movimiento reducido no hay entrada y el cambio es instantáneo', async
   await esActiva(page, 0);
   await expect(page.locator('[data-entrada]')).toBeHidden();
   expect(await page.locator('html').getAttribute('class')).not.toMatch(/\bentrada\b/);
-  // Measured in the same task as the click: a smooth scroll would still be at the start.
-  const movido = await siguiente(page).evaluate((boton: HTMLElement) => {
+  // Measured in the same task as the click: an animation would still be at the start.
+  const descentrada = await siguiente(page).evaluate((boton: HTMLElement, slug) => {
     const riel = document.querySelector('[data-hero] [data-lista]')!;
     boton.click();
-    return riel.scrollLeft;
-  });
-  expect(movido).toBeGreaterThan(50);
+    const caja = riel.querySelector(`[data-diapositiva="${slug}"]`)!.getBoundingClientRect();
+    const marco = riel.getBoundingClientRect();
+    return Math.abs(caja.left + caja.width / 2 - (marco.left + marco.width / 2));
+  }, orden[1]!);
+  expect(descentrada).toBeLessThan(2);
   await esActiva(page, 1);
 });
 
@@ -297,8 +392,13 @@ test.describe('entrada', () => {
     await page.goto('/');
     await expect.poll(() => inicio(page)).not.toBeNull();
     await expect(entrada(page)).toHaveCSS('pointer-events', 'none');
-    await hero(page).getByRole('link', { name: 'Explorar perfumes' }).click({ timeout: 1000 });
-    await expect(page).toHaveURL('/perfumes/');
+    // A raw click does not wait: if the overlay took it, nothing would navigate.
+    // The link has to be on the first screen, where the mouse can reach it.
+    const enlace = diapositiva(page, 0).getByRole('link', { name: 'Ver detalles' });
+    await expect(enlace).toBeInViewport({ ratio: 1 });
+    const caja = (await enlace.boundingBox())!;
+    await page.mouse.click(caja.x + caja.width / 2, caja.y + caja.height / 2);
+    await expect(page).toHaveURL(`/perfumes/${orden[0]}/`);
   });
 
   test('una tecla la quita', async ({ page }) => {
