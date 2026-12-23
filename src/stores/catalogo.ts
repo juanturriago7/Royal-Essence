@@ -19,7 +19,10 @@ async function pedir() {
   estado.set({ estado: 'cargando' });
   try {
     // Without a limit a stalled request would leave the bag loading for good.
-    const respuesta = await fetch('/datos/catalogo.json', { signal: AbortSignal.timeout(10_000) });
+    // Safari before 16 has no AbortSignal.timeout: there the request simply has no limit.
+    const respuesta = await fetch('/datos/catalogo.json', {
+      signal: AbortSignal.timeout?.(10_000) ?? null,
+    });
     if (!respuesta.ok) throw new Error(`catalogo.json: ${respuesta.status}`);
     const datos = (await respuesta.json()) as CatalogoCliente;
     if (!Array.isArray(datos.productos) || !Array.isArray(datos.promociones)) {
