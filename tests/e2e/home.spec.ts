@@ -1,14 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import type { Promocion } from '../../src/lib/esquemas';
 import { normalizar } from '../../src/lib/normalizar';
+import { beneficio } from '../../src/lib/promociones';
 import { productos } from './catalogo';
 
 const leer = (ruta: string) => JSON.parse(readFileSync(ruta, 'utf8'));
 const tienda = leer('src/config/tienda.json');
 const contenido = leer('src/config/contenido.json');
 const preguntas = leer('src/config/preguntas.json') as { pregunta: string; respuesta: string }[];
-const promociones = leer('src/content/promociones.json') as { aprobada: boolean }[];
+const promociones = leer('src/content/promociones.json') as Promocion[];
 const AROMA = '/encuentra-tu-aroma/';
 const MOMENTOS = [
   ['salida', 'notasSalida'],
@@ -42,6 +44,17 @@ test('las secciones van en orden y no hay ofertas ni reseñas sin aprobar', asyn
     'contacto',
   ]);
   await expect(page.locator('main')).not.toContainText(/reseñas|opiniones/i);
+});
+
+test('cada oferta aprobada dice qué ofrece', async ({ page }) => {
+  const aprobadas = promociones.filter((p) => p.aprobada);
+  test.skip(aprobadas.length === 0, 'No promotion is approved');
+  await page.goto('/');
+  const tarjetas = page.locator('#ofertas [data-promo]');
+  await expect(tarjetas).toHaveCount(aprobadas.length);
+  for (const [i, p] of aprobadas.entries()) {
+    await expect(tarjetas.nth(i)).toContainText(beneficio(p));
+  }
 });
 
 test('ocho destacados y enlace a todo el catálogo', async ({ page }) => {

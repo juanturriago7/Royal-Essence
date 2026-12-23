@@ -100,7 +100,10 @@ describe('catálogo', () => {
     expect($catalogo.get()).toEqual({ estado: 'listo', datos });
     await cargarCatalogo();
     expect(fetch).toHaveBeenCalledTimes(2);
-    expect(fetch).toHaveBeenCalledWith('/datos/catalogo.json');
+    // A request that never answers has to end in the retry state.
+    expect(fetch).toHaveBeenCalledWith('/datos/catalogo.json', {
+      signal: expect.any(AbortSignal),
+    });
     vi.unstubAllGlobals();
   });
 });

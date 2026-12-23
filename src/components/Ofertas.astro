@@ -2,6 +2,7 @@
 import { obtenerProductos } from '../lib/catalogo';
 import { contenido } from '../lib/config';
 import type { Promocion } from '../lib/esquemas';
+import { beneficio } from '../lib/promociones';
 import TextoConfig from './TextoConfig.astro';
 
 interface Props {
@@ -31,6 +32,7 @@ const fecha = (iso: string) => enPalabras.format(new Date(iso));
           <p>
             {'porcentaje' in p ? p.texto.replace('{porcentaje}', String(p.porcentaje)) : p.texto}
           </p>
+          <p class="beneficio">{beneficio(p)}</p>
           <ul role="list">
             {p.referencias.map(({ ref }) => {
               const producto = porRef.get(ref)!;
@@ -98,6 +100,9 @@ const fecha = (iso: string) => enPalabras.format(new Date(iso));
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+  .beneficio {
+    color: var(--color-acento);
   }
   .letra {
     color: var(--color-secundario);

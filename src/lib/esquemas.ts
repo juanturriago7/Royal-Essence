@@ -79,6 +79,13 @@ export const esquemaPromocion = porTipo.superRefine((p, ctx) => {
       message: `${p.id}: "desde" es posterior a "hasta", la promoción nunca estaría vigente`,
     });
   }
+  if (p.aprobada && p.muestra) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['muestra'],
+      message: `${p.id}: no se puede aprobar una promoción marcada como muestra, cambie "muestra" a false`,
+    });
+  }
   if (p.aprobada && p.cupos !== null) {
     ctx.addIssue({
       code: 'custom',
@@ -182,7 +189,7 @@ export const esquemaMedicion = z.strictObject({
 });
 
 // The legal pages stop being drafts only with every field and policy they show.
-export const crearEsquemaLegal = (condiciones: { envios: string | null; cambios: string | null }) =>
+export const crearEsquemaLegal = (condiciones: Tienda['condiciones']) =>
   z
     .strictObject({
       aprobado: z.boolean(),
@@ -192,13 +199,15 @@ export const crearEsquemaLegal = (condiciones: { envios: string | null; cambios:
       telefono: texto.nullable(),
       direccion: texto.nullable(),
       actualizado: fecha,
+      finalidades: texto.nullable(),
+      derechos: texto.nullable(),
+      leyAplicable: texto.nullable(),
     })
     .superRefine((legal, ctx) => {
       if (!legal.aprobado) return;
       const exigidos = [
         ...Object.entries(legal),
-        ['condiciones.envios', condiciones.envios],
-        ['condiciones.cambios', condiciones.cambios],
+        ...Object.entries(condiciones).map(([k, v]) => [`condiciones.${k}`, v] as const),
       ] as const;
       for (const [campo, valor] of exigidos) {
         if (valor !== null) continue;

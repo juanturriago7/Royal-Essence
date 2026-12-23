@@ -1,9 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { altFoto, marcasDe, slugMarca } from '../../src/lib/productos';
 import { conPrecio, productos, sinPrecio } from './catalogo';
 
 const sitio = 'http://localhost:4321';
+const legal = JSON.parse(readFileSync('src/config/legal.json', 'utf8'));
 const rutas = [
+  ...(legal.aprobado ? ['/privacidad/', '/terminos/', '/envios-y-cambios/'] : []),
   '/',
   '/perfumes/',
   '/encuentra-tu-aroma/',

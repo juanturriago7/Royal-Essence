@@ -1,7 +1,7 @@
 ---
 import DatosVendedor from '../../components/DatosVendedor.astro';
 import DocumentoLegal from '../../components/DocumentoLegal.astro';
-import { marca, tienda } from '../../lib/config';
+import { legal, marca, tienda } from '../../lib/config';
 
 const { pagos, garantia } = tienda.condiciones;
 ---
@@ -30,7 +30,7 @@ const { pagos, garantia } = tienda.condiciones;
   <p data-campo="garantia">{garantia ?? 'Por confirmar'}</p>
 
   <h2>Ley aplicable</h2>
-  <p>Por confirmar.</p>
+  <p data-campo="leyAplicable">{legal.leyAplicable ?? 'Por confirmar'}</p>
 
   <h2>Marcas de terceros</h2>
   <p>Las marcas y los nombres de los perfumes pertenecen a sus titulares.</p>

@@ -1,15 +1,53 @@
 import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
-import promocionesJson from '../../src/content/promociones.json';
 import type { Linea } from '../../src/lib/bolsa';
 import { esquemaPromocion, type Promocion } from '../../src/lib/esquemas';
-import { fechaBogota, mejorDescuento, vigentes } from '../../src/lib/promociones';
+import { beneficio, fechaBogota, mejorDescuento, vigentes } from '../../src/lib/promociones';
 
 const hoy = '2026-12-23';
-const reales = z.array(esquemaPromocion).parse(promocionesJson);
-// Test copies only: the source file stays unapproved.
+// The rules are tested on fixed promotions, so the client can edit the real file freely.
+const base = {
+  muestra: false,
+  aprobada: true,
+  texto: 'Texto.',
+  accion: 'Ver',
+  desde: null,
+  hasta: null,
+  cupos: null,
+  limitePorBolsa: 1,
+  condiciones: null,
+};
+const refs = (...lista: string[]) => lista.map((ref) => ({ ref, perfume: ref }));
+const fijas = z.array(esquemaPromocion).parse([
+  {
+    ...base,
+    id: 'dia-noche',
+    titulo: 'Día y noche',
+    referencias: refs('RE-078', 'RE-077'),
+    tipo: 'comboFijo',
+    total: 339000,
+  },
+  {
+    ...base,
+    id: 'arma-duo',
+    titulo: 'Arma tu dúo',
+    referencias: refs('RE-019', 'RE-081', 'RE-084'),
+    tipo: 'porcentajeMenor',
+    cantidad: 2,
+    distintas: true,
+    porcentaje: 15,
+  },
+  {
+    ...base,
+    id: 'seleccion',
+    titulo: 'Selección de la casa',
+    referencias: refs('RE-020'),
+    tipo: 'porcentajeUnidad',
+    porcentaje: 10,
+  },
+]);
 const aprobada = (id: string, cambios: object = {}) =>
-  ({ ...reales.find((p) => p.id === id)!, aprobada: true, ...cambios }) as Promocion;
+  ({ ...fijas.find((p) => p.id === id)!, ...cambios }) as Promocion;
 const combo = aprobada('dia-noche');
 const duo = aprobada('arma-duo');
 const unidad = aprobada('seleccion');
@@ -40,9 +78,10 @@ const valor = (lineas: Linea[], promos: Promocion[]) =>
 const pareja = (n = 1) => [linea('RE-078', n), linea('RE-077', n)];
 
 describe('mejorDescuento', () => {
-  it('gives nothing while the real promotions are unapproved', () => {
+  it('gives nothing while the promotions are unapproved', () => {
     const todo = Object.keys(precios).map((ref) => linea(ref, 2));
-    expect(mejorDescuento(todo, reales, hoy)).toBeNull();
+    const sinAprobar = fijas.map((p) => ({ ...p, aprobada: false }));
+    expect(mejorDescuento(todo, sinAprobar, hoy)).toBeNull();
   });
 
   it('discounts a fixed combo down to its total', () => {
@@ -117,5 +156,21 @@ describe('vigentes', () => {
   it('dates the day in Bogotá, not in UTC', () => {
     expect(fechaBogota(new Date('2026-12-24T03:00:00Z'))).toBe('2026-12-23');
     expect(fechaBogota(new Date('2026-12-24T05:00:00Z'))).toBe('2026-12-24');
+  });
+});
+
+describe('beneficio', () => {
+  it('states the offer from the data, with its limit', () => {
+    expect(beneficio(combo)).toBe('El conjunto por $339.000. Máximo 1 por pedido.');
+    expect(beneficio(unidad)).toBe('10 % de descuento. Máximo 1 unidad por pedido.');
+    expect(beneficio(aprobada('seleccion', { porcentaje: 12.5, limitePorBolsa: 3 }))).toBe(
+      '12,5 % de descuento. Máximo 3 unidades por pedido.',
+    );
+    expect(beneficio(duo)).toBe(
+      '15 % de descuento en el de menor precio de cada 2 perfumes distintos. Máximo 1 vez por pedido.',
+    );
+    expect(beneficio(aprobada('arma-duo', { distintas: false, limitePorBolsa: 2 }))).toBe(
+      '15 % de descuento en el de menor precio de cada 2 perfumes. Máximo 2 veces por pedido.',
+    );
   });
 });

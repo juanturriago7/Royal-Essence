@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articulo, datosEvento } from '../../src/lib/medicion';
+import { articulo, caducarCookies, datosEvento } from '../../src/lib/medicion';
 
 const linea = {
   sku: 'A-100',
@@ -34,5 +34,21 @@ describe('medición', () => {
     for (const evento of ['view_item', 'add_to_cart', 'begin_checkout'] as const) {
       expect(JSON.stringify(datosEvento(evento, [articulo(linea)]))).not.toMatch(/medell|ciudad/i);
     }
+  });
+  it('expires only the tag cookies, on the host and its parent domains', () => {
+    const cookie = '_ga=1; _ga_AB12=2; _gid=3; _gcl_au=4; _fbp=5; _fbc=6; sesion=7; _gato=8';
+    const ordenes = caducarCookies(cookie.replace('; _gato=8', '; otra_ga=8'), 'www.tienda.test');
+    const de = (nombre: string) => ordenes.filter((o) => o.startsWith(`${nombre}=;`));
+    for (const nombre of ['_ga', '_ga_AB12', '_gid', '_gcl_au', '_fbp', '_fbc']) {
+      expect(de(nombre).map((o) => o.split('; domain=')[1])).toEqual([
+        undefined,
+        'www.tienda.test',
+        'tienda.test',
+      ]);
+    }
+    expect(ordenes).toHaveLength(18);
+    for (const orden of ordenes) expect(orden).toContain('max-age=0; path=/');
+    expect(caducarCookies('_ga=1', 'localhost')).toEqual(['_ga=; max-age=0; path=/']);
+    expect(caducarCookies('', 'tienda.test')).toEqual([]);
   });
 });

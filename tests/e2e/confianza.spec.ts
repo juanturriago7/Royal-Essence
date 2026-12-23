@@ -17,8 +17,18 @@ const FICHA = [
 
 const VENDEDOR = ['razonSocial', 'nit', 'direccion', 'correo', 'telefono'];
 const LEGALES = [
-  { ruta: '/privacidad/', titulo: 'Privacidad', campos: VENDEDOR, politicas: [] },
-  { ruta: '/terminos/', titulo: 'Términos', campos: VENDEDOR, politicas: ['pagos', 'garantia'] },
+  {
+    ruta: '/privacidad/',
+    titulo: 'Privacidad',
+    campos: [...VENDEDOR, 'finalidades', 'derechos'],
+    politicas: [],
+  },
+  {
+    ruta: '/terminos/',
+    titulo: 'Términos',
+    campos: [...VENDEDOR, 'leyAplicable'],
+    politicas: ['pagos', 'garantia'],
+  },
   {
     ruta: '/envios-y-cambios/',
     titulo: 'Envíos y cambios',
@@ -84,6 +94,8 @@ for (const { ruta, titulo, campos, politicas } of LEGALES) {
         await expect(main.locator(`[data-campo="${nombre}"]`)).toContainText(valor ?? PENDIENTE);
       }
     }
+    // An approved page may not leave anything to be confirmed.
+    if (legal.aprobado) await expect(main).not.toContainText(PENDIENTE);
     if (!legal.aprobado) {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
@@ -106,3 +118,8 @@ for (const { ruta, titulo, campos, politicas } of LEGALES) {
     expect(graves.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
   });
 }
+
+test('privacidad dice que el pedido viaja al abrir el enlace', async ({ page }) => {
+  await page.goto('/privacidad/');
+  await expect(page.locator('main')).toContainText('aunque no envíes el mensaje');
+});

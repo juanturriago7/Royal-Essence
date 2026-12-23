@@ -4,8 +4,13 @@ import { readFileSync } from 'node:fs';
 import { comprable } from '../../src/lib/bolsa';
 import { articulo } from '../../src/lib/medicion';
 import { ordenar } from '../../src/lib/productos';
+import { fechaBogota, mejorDescuento } from '../../src/lib/promociones';
 import { productos } from './catalogo';
 
+// No stored decision: these tests are the ones that meet the banner.
+test.use({ storageState: { cookies: [], origins: [] } });
+
+const promociones = JSON.parse(readFileSync('src/content/promociones.json', 'utf8'));
 const tienda = JSON.parse(readFileSync('src/config/tienda.json', 'utf8'));
 const ID = 'GTM-TEST123';
 const simples = ordenar(productos).filter(
@@ -20,6 +25,15 @@ const item = articulo({
   precio: uno.variantes[0]!.precio!,
   cantidad: 1,
 });
+
+// The checkout value for two units, with whatever promotion is running.
+const linea = { ...uno, ...uno.variantes[0]!, precio: item.price, cantidad: 2, alt: '' };
+const descuento =
+  mejorDescuento(
+    [{ ...linea, imagen: { src: '', ancho: 0, alto: 0 } }],
+    promociones,
+    fechaBogota(new Date()),
+  )?.valor ?? 0;
 
 // Serves every page with the given container ID. Google is answered here with an empty
 // script, and any other request that leaves localhost is aborted: nothing is contacted.
@@ -185,7 +199,11 @@ test('view_item, add_to_cart y begin_checkout', async ({ page }) => {
   expect(await eventos(page, 'begin_checkout')).toEqual([
     {
       event: 'begin_checkout',
-      ecommerce: { currency: 'COP', value: item.price * 2, items: [{ ...item, quantity: 2 }] },
+      ecommerce: {
+        currency: 'COP',
+        value: item.price * 2 - descuento,
+        items: [{ ...item, quantity: 2 }],
+      },
     },
   ]);
   expect(await eventos(page, 'view_item')).toHaveLength(1);
@@ -215,6 +233,16 @@ test('se puede cambiar la decisión desde el pie', async ({ page }) => {
   await preferencias(page).click();
   await expect(banner(page)).toBeVisible();
   await expect(banner(page)).toBeFocused();
+  // What the page did right before reloading, kept for after it.
+  await page.evaluate(() => {
+    document.cookie = '_ga=1; path=/';
+    document.cookie = '_gcl_au=1; path=/';
+    document.cookie = 'propia=1; path=/';
+    addEventListener('pagehide', () => {
+      const capa = (window as unknown as { dataLayer: ArrayLike<unknown>[] }).dataLayer;
+      sessionStorage.setItem('capa', JSON.stringify(Array.from(capa.at(-1)!)));
+    });
+  });
   const recarga = page.waitForEvent('load');
   await rechazar(page).click();
   await recarga;
@@ -222,6 +250,76 @@ test('se puede cambiar la decisión desde el pie', async ({ page }) => {
   await expect(banner(page)).toBeHidden();
   expect(await hayCapa(page)).toBe(false);
   expect(registro.gtm).toHaveLength(1);
+  expect(JSON.parse((await page.evaluate(() => sessionStorage.getItem('capa')))!)).toEqual([
+    'consent',
+    'update',
+    {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+    },
+  ]);
+  expect(await page.evaluate(() => document.cookie)).toBe('propia=1');
+});
+
+for (const decision of [aceptar, rechazar]) {
+  test(`decidir con ${decision.name} deja el foco en el contenido`, async ({ page }) => {
+    registro = await conGtm(page);
+    await page.goto(FICHA);
+    await decision(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#contenido')).toBeFocused();
+  });
+}
+
+test.describe('primera visita con la entrada', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' }, hasTouch: true });
+
+  // Slows the entrance down, so that a loaded machine can still tap during it.
+  const frenar = (page: Page) =>
+    page.addInitScript(() => {
+      addEventListener('DOMContentLoaded', () => {
+        const estilo = document.createElement('style');
+        estilo.textContent =
+          '[data-entrada], [data-consentimiento] { animation-duration: 60s !important; }';
+        document.head.append(estilo);
+      });
+    });
+
+  for (const sitio of ['sobre Aceptar', 'en el centro']) {
+    test(`un toque ${sitio} solo quita la entrada`, async ({ page }) => {
+      registro = await conGtm(page);
+      await frenar(page);
+      await page.goto('/');
+      await expect(page.locator('[data-consentimiento]')).not.toHaveAttribute('hidden');
+      await expect(page.locator('[data-entrada]')).toBeVisible();
+      await expect(banner(page)).toBeHidden();
+      const boton = (await page.locator('[data-decidir="aceptado"]').boundingBox())!;
+      const { width, height } = page.viewportSize()!;
+      const punto =
+        sitio === 'en el centro'
+          ? { x: width / 2, y: height / 2 }
+          : { x: boton.x + boton.width / 2, y: boton.y + boton.height / 2 };
+      await page.touchscreen.tap(punto.x, punto.y);
+      await expect(page.locator('[data-entrada]')).toBeHidden();
+      await expect(banner(page)).toBeVisible();
+      // Long enough for a click that went through to have acted.
+      await page.waitForTimeout(500);
+      await expect(page).toHaveURL('/');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      expect(await page.evaluate(() => localStorage.getItem('re:consentimiento'))).toBeNull();
+      expect(registro.gtm).toEqual([]);
+    });
+  }
+
+  test('sin tocar nada, el aviso aparece cuando la entrada termina', async ({ page }) => {
+    registro = await conGtm(page);
+    await page.goto('/');
+    await expect(banner(page)).toBeVisible();
+    await expect(page.locator('[data-entrada]')).toBeHidden();
+    await expect(page.locator('html')).not.toHaveClass(/\bentrada\b/);
+  });
 });
 
 test('a 390 px el aviso no estorba la compra', async ({ page }) => {

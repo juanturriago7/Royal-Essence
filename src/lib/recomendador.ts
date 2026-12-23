@@ -39,17 +39,25 @@ export const TOPES = [180000, 200000, 230000];
 
 const minusculas = (texto: string) => texto.toLocaleLowerCase('es');
 
+const PARA: Record<string, string> = {
+  Diario: 'para el diario',
+  Noche: 'para la noche',
+  Cita: 'para una cita',
+  'Evento especial': 'para un evento especial',
+  Oficina: 'para la oficina',
+};
+
 function explicar(p: ProductoCliente, familia: string, r: Respuestas): string {
   const esFamilia = `es de la familia ${minusculas(familia)}`;
-  const ocasion = r.ocasion === null ? null : minusculas(r.ocasion);
+  const para = r.ocasion === null ? null : (PARA[r.ocasion] ?? `para ${minusculas(r.ocasion)}`);
   const sirve = r.ocasion !== null && p.ocasiones.includes(r.ocasion);
   if (sirve && r.familia !== null && r.familia !== familia) {
-    return `Funciona para ${ocasion}, pero ${esFamilia}.`;
+    return `Funciona ${para}, pero ${esFamilia}.`;
   }
-  if (sirve && r.familia === null) return `Funciona para ${ocasion}.`;
+  if (sirve && r.familia === null) return `Funciona ${para}.`;
   const inicio = `E${esFamilia.slice(1)}`;
-  if (sirve) return `${inicio} y funciona para ${ocasion}.`;
-  return ocasion === null ? `${inicio}.` : `${inicio}, pero no está clasificado para ${ocasion}.`;
+  if (sirve) return `${inicio} y funciona ${para}.`;
+  return para === null ? `${inicio}.` : `${inicio}, pero no está clasificado ${para}.`;
 }
 
 export function recomendar(

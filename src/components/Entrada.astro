@@ -23,13 +23,24 @@ const { parte } = Astro.props;
         }
         const clases = document.documentElement.classList;
         clases.add('entrada');
-        const eventos = ['keydown', 'pointerdown', 'wheel', 'touchstart', 'scroll'];
-        const quitar = () => {
-          clases.remove('entrada');
-          for (const e of eventos) removeEventListener(e, quitar);
+        const enCapa = (e) => e.target instanceof Element && e.target.closest('[data-entrada]');
+        const oyentes = {
+          keydown: () => quitar(),
+          wheel: () => quitar(),
+          scroll: () => quitar(),
+          // A press on the veil waits for its click: hiding the veil now would hand
+          // that click to whatever is underneath.
+          pointerdown: (e) => enCapa(e) || quitar(),
+          click: () => quitar(),
+          pointercancel: () => quitar(),
+          animationend: (e) => e.target.matches('[data-entrada]') && quitar(),
         };
+        function quitar() {
+          clases.remove('entrada');
+          for (const tipo in oyentes) removeEventListener(tipo, oyentes[tipo]);
+        }
         // No capture: the carousel's own scroll must not count.
-        for (const e of eventos) addEventListener(e, quitar, { passive: true });
+        for (const tipo in oyentes) addEventListener(tipo, oyentes[tipo], { passive: true });
       } catch {
         // The page works without the entrance.
       }
@@ -51,7 +62,9 @@ const { parte } = Astro.props;
     place-items: center;
     overflow: hidden;
     background: var(--color-fondo);
-    pointer-events: none;
+    /* It takes taps only while its animation shows it: a hidden box gets none,
+       so the page is never blocked, with or without the script. */
+    cursor: pointer;
     visibility: hidden;
   }
   .capa > :global(*) {

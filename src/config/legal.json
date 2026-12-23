@@ -5,5 +5,8 @@
   "correo": null,
   "telefono": null,
   "direccion": null,
-  "actualizado": null
+  "actualizado": null,
+  "finalidades": null,
+  "derechos": null,
+  "leyAplicable": null
 }

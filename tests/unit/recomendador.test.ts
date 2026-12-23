@@ -92,17 +92,28 @@ describe('recomendar', () => {
       expect(recomendar(ps, respuestas).sinClasificar).toBe(1);
     }
   });
+  it.each([
+    ['Diario', 'para el diario'],
+    ['Noche', 'para la noche'],
+    ['Cita', 'para una cita'],
+    ['Evento especial', 'para un evento especial'],
+    ['Oficina', 'para la oficina'],
+  ])('words the occasion %s naturally', (ocasion, frase) => {
+    expect(motivo(p('a', { ocasiones: [ocasion] }), r({ familia: null, ocasion }))).toBe(
+      `Funciona ${frase}. 100 ml por $170.000.`,
+    );
+  });
   it('states only what is true about each match', () => {
     const fin = '100 ml por $170.000.';
-    expect(motivo(p('a'))).toBe(`Es de la familia gourmand y funciona para noche. ${fin}`);
+    expect(motivo(p('a'))).toBe(`Es de la familia gourmand y funciona para la noche. ${fin}`);
     expect(motivo(p('a'), r({ ocasion: 'Oficina' }))).toBe(
-      `Es de la familia gourmand, pero no está clasificado para oficina. ${fin}`,
+      `Es de la familia gourmand, pero no está clasificado para la oficina. ${fin}`,
     );
     expect(motivo(p('a', { familia: 'Ambarada' }))).toBe(
-      `Funciona para noche, pero es de la familia ambarada. ${fin}`,
+      `Funciona para la noche, pero es de la familia ambarada. ${fin}`,
     );
     expect(motivo(p('a'), r({ ocasion: null }))).toBe(`Es de la familia gourmand. ${fin}`);
-    expect(motivo(p('a'), r({ familia: null }))).toBe(`Funciona para noche. ${fin}`);
+    expect(motivo(p('a'), r({ familia: null }))).toBe(`Funciona para la noche. ${fin}`);
     expect(motivo(p('a'), r({ familia: null, ocasion: null }))).toBe(
       `Es de la familia gourmand. ${fin}`,
     );

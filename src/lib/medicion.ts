@@ -57,21 +57,52 @@ export function alActivar(accion: () => void): void {
   else alActivarse.push(accion);
 }
 
+const permisos = (valor: 'denied' | 'granted') => ({
+  ad_storage: valor,
+  ad_user_data: valor,
+  ad_personalization: valor,
+  analytics_storage: valor,
+});
+
+// GTM ignores consent commands sent as arrays: it needs the `arguments` object.
+const gtag: (...orden: unknown[]) => void = function () {
+  // eslint-disable-next-line prefer-rest-params
+  capa().push(arguments);
+};
+
+const COOKIE_DE_ETIQUETA = /^(_ga.*|_gid|_gcl.*|_fbp|_fbc)$/;
+
+// The assignments to document.cookie that expire the tag cookies. Tags set them on the
+// host or on a parent domain, and each one only expires with the same domain.
+export function caducarCookies(cookie: string, host: string): string[] {
+  const partes = host.split('.');
+  const dominios = [
+    '',
+    ...partes.slice(0, -1).map((_, i) => `; domain=${partes.slice(i).join('.')}`),
+  ];
+  return cookie
+    .split(';')
+    .map((par) => par.split('=')[0]!.trim())
+    .filter((nombre) => COOKIE_DE_ETIQUETA.test(nombre))
+    .flatMap((nombre) => dominios.map((d) => `${nombre}=; max-age=0; path=/${d}`));
+}
+
+// For a page where the tags are already running and consent has just been withdrawn.
+export function retirarMedicion(): void {
+  try {
+    gtag('consent', 'update', permisos('denied'));
+    for (const orden of caducarCookies(document.cookie, location.hostname)) {
+      document.cookie = orden;
+    }
+  } catch {
+    // The reload that follows still leaves the tags out.
+  }
+}
+
 export function activarMedicion(gtmId: string): void {
   if (activa || !ID_GTM.test(gtmId)) return;
   const ventana = window as { dataLayer?: unknown[] };
   ventana.dataLayer ??= [];
-  // GTM ignores consent commands sent as arrays: it needs the `arguments` object.
-  const gtag: (...orden: unknown[]) => void = function () {
-    // eslint-disable-next-line prefer-rest-params
-    capa().push(arguments);
-  };
-  const permisos = (valor: 'denied' | 'granted') => ({
-    ad_storage: valor,
-    ad_user_data: valor,
-    ad_personalization: valor,
-    analytics_storage: valor,
-  });
   gtag('consent', 'default', permisos('denied'));
   gtag('consent', 'update', permisos('granted'));
   capa().push({ 'gtm.start': Date.now(), event: 'gtm.js' });

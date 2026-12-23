@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { comprable, type Linea } from '../../src/lib/bolsa';
 import type { ProductoFuente, Promocion } from '../../src/lib/esquemas';
 import { formatearPrecio } from '../../src/lib/precios';
+import { costoEnvio } from '../../src/lib/envio';
 import { altFoto, ordenar } from '../../src/lib/productos';
+import { fechaBogota, mejorDescuento, vigentes } from '../../src/lib/promociones';
 import { mensajePedido } from '../../src/lib/whatsapp';
 import { productos } from './catalogo';
 
@@ -28,6 +30,10 @@ const test = base.extend<{ sinWhatsapp: void }>({
     { auto: true },
   ],
 });
+
+const hoy = fechaBogota(new Date());
+const envio = costoEnvio(tienda.direccion.ciudad, tienda.envios.tarifas);
+const descuentoDe = (lineas: Linea[]) => mejorDescuento(lineas, promociones, hoy);
 
 const ordenados = ordenar(productos);
 const simples = ordenados.filter((p) => p.variantes.length === 1 && comprable(p.variantes[0]!));
@@ -119,12 +125,18 @@ test('compra en tres toques a 390 px', async ({ page }) => {
       cierre: tienda.whatsapp.cierre,
       marca: marca.nombre,
       lineas: [linea(uno)],
-      descuento: null,
+      descuento: descuentoDe([linea(uno)]),
       ciudad: tienda.direccion.ciudad,
-      envio: null,
+      envio,
     }),
   );
-  await expect(bolsa(page).getByText('Envío: por confirmar con el asesor')).toBeVisible();
+  await expect(
+    bolsa(page).getByText(
+      envio === null
+        ? 'Envío: por confirmar con el asesor'
+        : `Envío: ${formatearPrecio(envio)} · Total:`,
+    ),
+  ).toBeVisible();
 
   // The third tap, without opening anything.
   await page.evaluate(() =>
@@ -373,29 +385,40 @@ test('un favorito se guarda y filtra el catálogo', async ({ page }) => {
 
 test('las promociones sin aprobar no aparecen en ninguna parte', async ({ page }) => {
   const ocultas = promociones.filter((p) => !p.aprobada);
-  const refs = new Set(ocultas.flatMap((p) => p.referencias.map((r) => r.ref)));
-  const citado = productos.find((p) => p.variantes.some((v) => refs.has(v.ref)));
-  const sinRastro = async () => {
+  const activas = vigentes(promociones, hoy);
+  const refs = new Set(promociones.flatMap((p) => p.referencias.map((r) => r.ref)));
+  const citados = ordenados.filter((p) => p.variantes.some((v) => refs.has(v.ref)));
+  const enBolsa = citados.flatMap((p) =>
+    p.variantes.filter((v) => refs.has(v.ref) && comprable(v)).map((v) => [p, v] as const),
+  );
+  const lineas = enBolsa.map(([p, v]) => ({
+    ...linea(p),
+    sku: v.sku,
+    ref: v.ref,
+    ml: v.ml,
+    precio: v.precio!,
+  }));
+  const sinRastro = async (conDescuento = false) => {
     const texto = (await page.locator('body').innerText()).toLowerCase();
     for (const p of ocultas) expect(texto).not.toContain(p.titulo.toLowerCase());
-    expect(texto).not.toContain('descuento');
+    // The word may only show up where an approved promotion is running.
+    if (!conDescuento) expect(texto).not.toContain('descuento');
   };
+  const citado = citados[0];
   for (const ruta of ['/', '/perfumes/', ...(citado ? [`/perfumes/${citado.slug}/`] : [])]) {
     await page.goto(ruta);
-    await sinRastro();
+    await sinRastro(ruta === '/' && activas.length > 0);
   }
 
-  const duo = productos
-    .flatMap((p) => p.variantes)
-    .filter((v) => ['RE-078', 'RE-077'].includes(v.ref));
   await guardar(page, {
-    're:bolsa': Object.fromEntries(duo.map((v) => [v.sku, 1])),
+    're:bolsa': Object.fromEntries(lineas.map((l) => [l.sku, 1])),
     're:ciudad': tienda.direccion.ciudad,
   });
   await abrirBolsa(page);
-  await expect(bolsa(page).locator('[data-linea]')).toHaveCount(duo.length);
-  await sinRastro();
-  expect((await mensaje(finalizar(page)))!.toLowerCase()).not.toContain('descuento');
+  await expect(bolsa(page).locator('[data-linea]')).toHaveCount(lineas.length);
+  const conDescuento = descuentoDe(lineas) !== null;
+  await sinRastro(conDescuento || activas.length > 0);
+  expect((await mensaje(finalizar(page)))!.toLowerCase().includes('descuento')).toBe(conDescuento);
 });
 
 test('la bolsa abierta es accesible y no se desborda', async ({ page }) => {

@@ -1,7 +1,7 @@
 ---
 import DatosVendedor from '../../components/DatosVendedor.astro';
 import DocumentoLegal from '../../components/DocumentoLegal.astro';
-import { marca, medicion } from '../../lib/config';
+import { legal, marca, medicion } from '../../lib/config';
 ---
 
 <DocumentoLegal
@@ -19,7 +19,10 @@ import { marca, medicion } from '../../lib/config';
   </p>
 
   <h2>Qué se comparte por WhatsApp</h2>
-  <p>El pedido y la ciudad, cuando envías el mensaje.</p>
+  <p>
+    El pedido y la ciudad van dentro del enlace de WhatsApp: al abrirlo, WhatsApp los recibe aunque
+    no envíes el mensaje.
+  </p>
 
   <h2>Cookies y medición</h2>
   <p>Las herramientas de medición y publicidad no se cargan si no las aceptas.</p>
@@ -27,6 +30,9 @@ import { marca, medicion } from '../../lib/config';
     <p>Puedes cambiar tu decisión con «Preferencias de cookies», al final de cualquier página.</p>
   )}
 
-  <h2>Finalidades, derechos y cómo ejercerlos</h2>
-  <p>Por confirmar.</p>
+  <h2>Finalidades</h2>
+  <p data-campo="finalidades">{legal.finalidades ?? 'Por confirmar'}</p>
+
+  <h2>Derechos y cómo ejercerlos</h2>
+  <p data-campo="derechos">{legal.derechos ?? 'Por confirmar'}</p>
 </DocumentoLegal>

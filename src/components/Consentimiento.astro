@@ -27,7 +27,7 @@ import { medicion } from '../lib/config';
 </section>
 
 <script>
-  import { activarMedicion, ID_GTM, medicionActiva } from '../lib/medicion';
+  import { activarMedicion, ID_GTM, medicionActiva, retirarMedicion } from '../lib/medicion';
   import { $consentimiento } from '../stores/consentimiento';
 
   const aviso = document.querySelector<HTMLElement>('[data-consentimiento]')!;
@@ -52,7 +52,10 @@ import { medicion } from '../lib/config';
     $consentimiento.subscribe((decision) => {
       if (decision === 'aceptado') activarMedicion(id);
       // A loaded tag cannot be unloaded: start over without it.
-      else if (medicionActiva()) location.reload();
+      else if (medicionActiva()) {
+        retirarMedicion();
+        location.reload();
+      }
       mostrar(decision === '');
     });
     new ResizeObserver(reservar).observe(aviso);
@@ -65,7 +68,8 @@ import { medicion } from '../lib/config';
     for (const boton of aviso.querySelectorAll<HTMLElement>('[data-decidir]')) {
       boton.addEventListener('click', () => {
         mostrar(false);
-        abiertoDesde?.focus({ preventScroll: true });
+        // The button that had the focus is gone: do not drop it on the body.
+        (abiertoDesde ?? document.getElementById('contenido'))?.focus({ preventScroll: true });
         abiertoDesde = null;
         $consentimiento.set(boton.dataset['decidir'] as 'aceptado' | 'rechazado');
       });
@@ -97,6 +101,16 @@ import { medicion } from '../lib/config';
     border-top: 1px solid var(--color-acento);
     background: var(--color-superficie);
     font-size: var(--texto-pequeno);
+  }
+  /* Never decided on unseen: it waits while the home entrance covers it. */
+  :global(html.entrada) .consentimiento {
+    animation: espera 1.8s;
+  }
+  @keyframes espera {
+    from,
+    to {
+      visibility: hidden;
+    }
   }
   .contenedor {
     display: flex;

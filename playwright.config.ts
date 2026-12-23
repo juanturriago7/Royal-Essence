@@ -12,6 +12,17 @@ export default defineConfig({
     // Motion tests opt out with test.use({ contextOptions: { reducedMotion: 'no-preference' } }).
     contextOptions: { reducedMotion: 'reduce' },
     ...(process.env['CI'] ? {} : { channel: 'chrome' }),
+    // With a real GTM ID configured, no test may meet the banner or load Google by chance.
+    // The consent tests start from empty storage instead.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: 'http://localhost:4321',
+          localStorage: [{ name: 're:consentimiento', value: 'rechazado' }],
+        },
+      ],
+    },
   },
   webServer: {
     command: 'pnpm preview',

@@ -47,8 +47,17 @@ describe('configuración', () => {
     const promos = z.array(esquemaPromocion).parse(promocionesJson);
     expect(promos.flatMap((p) => p.referencias).filter((r) => !refs.has(r.ref))).toEqual([]);
   });
+  // Whatever the client has set in the file, each case starts from the same flags.
+  const neutra = {
+    muestra: false,
+    aprobada: false,
+    cupos: null,
+    desde: null,
+    hasta: null,
+    limitePorBolsa: 1,
+  };
   const rechazo = (id: string, cambios: object) => {
-    const promo = { ...promocionesJson.find((p) => p.id === id)!, ...cambios };
+    const promo = { ...promocionesJson.find((p) => p.id === id)!, ...neutra, ...cambios };
     return esquemaPromocion.safeParse(promo).error?.issues.map((i) => i.message);
   };
   it('rejects an approved promotion with a limited number of uses, saying why', () => {
@@ -58,8 +67,14 @@ describe('configuración', () => {
     expect(rechazo('dia-noche', { cupos: 10 })).toBeUndefined();
     expect(rechazo('dia-noche', { aprobada: true })).toBeUndefined();
   });
+  it('rejects an approved promotion still marked as a sample, saying why', () => {
+    expect(rechazo('dia-noche', { aprobada: true, muestra: true })).toEqual([
+      expect.stringContaining('muestra'),
+    ]);
+    expect(rechazo('dia-noche', { muestra: true })).toBeUndefined();
+  });
   it('rejects repeating a group of different perfumes, saying why', () => {
-    expect(rechazo('arma-duo', { limitePorBolsa: 2 })).toEqual([
+    expect(rechazo('arma-duo', { limitePorBolsa: 2, distintas: true })).toEqual([
       expect.stringContaining('no se calcula la mejor agrupación'),
     ]);
     expect(rechazo('arma-duo', { limitePorBolsa: 2, distintas: false })).toBeUndefined();
@@ -126,8 +141,11 @@ describe('legales y medición', () => {
     telefono: 'X',
     direccion: 'X',
     actualizado: '2026-12-23',
+    finalidades: 'X',
+    derechos: 'X',
+    leyAplicable: 'X',
   };
-  const politicas = { pagos: null, envios: 'X', cambios: 'X', garantia: null };
+  const politicas = { pagos: 'X', envios: 'X', cambios: 'X', garantia: 'X' };
   const fallos = (legal: object, condiciones = politicas) =>
     crearEsquemaLegal(condiciones)
       .safeParse(legal)
@@ -138,13 +156,13 @@ describe('legales y medición', () => {
     expect(fallos({ ...vacio, aprobado: false })).toBeUndefined();
     expect(fallos(completo)).toBeUndefined();
   });
-  it.each(['razonSocial', 'nit', 'correo', 'telefono', 'direccion', 'actualizado'])(
+  it.each(Object.keys(completo).filter((k) => k !== 'aprobado'))(
     'rejects approval without %s, naming it',
     (campo) => {
       expect(fallos({ ...completo, [campo]: null })).toEqual([expect.stringContaining(campo)]);
     },
   );
-  it.each(['envios', 'cambios'] as const)(
+  it.each(['envios', 'cambios', 'pagos', 'garantia'] as const)(
     'rejects approval without condiciones.%s, naming it',
     (campo) => {
       expect(fallos(completo, { ...politicas, [campo]: null })).toEqual([

@@ -461,17 +461,40 @@ test.describe('entrada', () => {
     expect(await inicio(page)).toBeNull();
   });
 
-  test('la página acepta clics mientras la entrada está encima', async ({ page }) => {
+  test('un clic mientras está encima solo la quita', async ({ page }) => {
+    // Slowed down so that a loaded machine can still click during it.
+    await page.addInitScript(() => {
+      addEventListener('DOMContentLoaded', () => {
+        const estilo = document.createElement('style');
+        estilo.textContent = '[data-entrada] { animation-duration: 60s !important; }';
+        document.head.append(estilo);
+      });
+    });
     await page.goto('/');
     await expect.poll(() => inicio(page)).not.toBeNull();
-    await expect(entrada(page)).toHaveCSS('pointer-events', 'none');
-    // A raw click does not wait: if the overlay took it, nothing would navigate.
-    // The link has to be on the first screen, where the mouse can reach it.
     const enlace = diapositiva(page, 0).getByRole('link', { name: 'Ver detalles' });
     await expect(enlace).toBeInViewport({ ratio: 1 });
     const caja = (await enlace.boundingBox())!;
-    await page.mouse.click(caja.x + caja.width / 2, caja.y + caja.height / 2);
+    const pulsar = () => page.mouse.click(caja.x + caja.width / 2, caja.y + caja.height / 2);
+    await pulsar();
+    await expect(entrada(page)).toBeHidden();
+    await expect(page).toHaveURL('/');
+    await pulsar();
     await expect(page).toHaveURL(`/perfumes/${orden[0]}/`);
+  });
+
+  test('si su script falla a medias, no bloquea la página', async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = window.addEventListener.bind(window);
+      window.addEventListener = ((tipo: string, ...resto: [EventListener]) => {
+        if (tipo === 'keydown') throw new Error('blocked');
+        original(tipo, ...resto);
+      }) as typeof window.addEventListener;
+    });
+    await page.goto('/');
+    await seMuestraYSeVa(page);
+    await hero(page).getByRole('link', { name: 'Explorar perfumes' }).click();
+    await expect(page).toHaveURL('/perfumes/');
   });
 
   test('una tecla la quita', async ({ page }) => {

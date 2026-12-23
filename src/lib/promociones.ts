@@ -1,5 +1,6 @@
 import type { Linea } from './bolsa';
 import type { Promocion } from './esquemas';
+import { formatearPrecio } from './precios';
 
 export interface Descuento {
   id: string;
@@ -28,6 +29,20 @@ export function vigentes(ps: Promocion[], hoy: string): Promocion[] {
     (p) =>
       p.aprobada && (p.desde === null || p.desde <= hoy) && (p.hasta === null || hoy <= p.hasta),
   );
+}
+
+// The offer in words, taken from the same numbers the bag calculates with.
+export function beneficio(p: Promocion): string {
+  const veces = p.limitePorBolsa;
+  if (p.tipo === 'comboFijo') {
+    return `El conjunto por ${formatearPrecio(p.total)}. Máximo ${veces} por pedido.`;
+  }
+  const descuento = `${p.porcentaje.toLocaleString('es-CO')} % de descuento`;
+  if (p.tipo === 'porcentajeUnidad') {
+    return `${descuento}. Máximo ${veces} ${veces === 1 ? 'unidad' : 'unidades'} por pedido.`;
+  }
+  const grupo = `${p.cantidad} perfumes${p.distintas ? ' distintos' : ''}`;
+  return `${descuento} en el de menor precio de cada ${grupo}. Máximo ${veces} ${veces === 1 ? 'vez' : 'veces'} por pedido.`;
 }
 
 export function mejorDescuento(lineas: Linea[], ps: Promocion[], hoy: string): Descuento | null {

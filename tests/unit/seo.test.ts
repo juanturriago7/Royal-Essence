@@ -118,7 +118,8 @@ describe('other structured data', () => {
     });
   });
   it('describes the store and hides unknown hours', () => {
-    const datos = jsonLdTienda(marca, tienda, 'https://ejemplo.test/', imagen);
+    const sinHorario = { ...tienda, contacto: { ...tienda.contacto, horario: null } };
+    const datos = jsonLdTienda(marca, sinHorario, 'https://ejemplo.test/', imagen);
     expect(datos).toMatchObject({
       '@type': 'Store',
       name: 'Royal Essence',
