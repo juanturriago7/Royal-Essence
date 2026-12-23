@@ -147,8 +147,34 @@ export const esquemaContenido = z
     'recomendador.titulo': texto,
     'recomendador.subtitulo': texto,
     'footer.titulo': texto,
+    'ofertas.titulo': texto,
+    'ofertas.subtitulo': texto,
+    'anatomia.titulo': texto,
+    'anatomia.tapa.nombre': texto,
+    'anatomia.tapa.texto': texto,
+    'anatomia.escudo.nombre': texto,
+    'anatomia.escudo.texto': texto,
+    'anatomia.frasco.nombre': texto,
+    'anatomia.frasco.texto': texto,
+    'notas.titulo': texto,
+    'notas.salida.nombre': texto,
+    'notas.salida.texto': texto,
+    'notas.corazon.nombre': texto,
+    'notas.corazon.texto': texto,
+    'notas.fondo.nombre': texto,
+    'notas.fondo.texto': texto,
+    'nosotros.titulo': texto,
+    'nosotros.texto': texto,
+    'visita.titulo': texto,
+    'visita.texto': texto,
+    'asesoria.titulo': texto,
+    'asesoria.texto': texto,
   })
   .catchall(texto);
+
+export const esquemaPreguntas = z
+  .array(z.strictObject({ pregunta: texto, respuesta: texto }))
+  .min(1);
 
 const recorte = z.strictObject({
   tono: z.string().regex(/^#[0-9A-F]{6}$/i),

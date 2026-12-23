@@ -1,0 +1,65 @@
+---
+import { preguntas } from '../lib/config';
+---
+
+<section id="preguntas" class="seccion contenedor" aria-labelledby="preguntas-titulo">
+  <div>
+    <p class="etiqueta">Preguntas frecuentes</p>
+    <h2 id="preguntas-titulo" class="titulo-seccion">
+      Antes de comprar.
+    </h2>
+  </div>
+  <div class="lista">
+    {preguntas.map(({ pregunta, respuesta }) => (
+      <details>
+        <summary>{pregunta}</summary>
+        <p>{respuesta}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--espacio-5);
+  }
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: 2fr 3fr;
+      gap: var(--espacio-8);
+      align-items: start;
+    }
+  }
+  .lista {
+    border-top: 1px solid var(--color-elevado);
+  }
+  details {
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+    min-height: 3.25rem;
+    padding-block: var(--espacio-3);
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    color: var(--color-acento);
+    font-size: var(--texto-grande);
+  }
+  [open] summary::after {
+    content: '−';
+  }
+  details p {
+    padding-bottom: var(--espacio-4);
+    color: var(--color-secundario);
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { carrusel, contenido, tienda } from '../lib/config';
+import TextoConfig from './TextoConfig.astro';
+
+const recortes = import.meta.glob<ImageMetadata>('../assets/recortes/*.webp', {
+  eager: true,
+  import: 'default',
+});
+const archivo = carrusel.productos[tienda.anatomia]?.recorte;
+const imagen = archivo ? recortes[`../assets/recortes/${archivo}`] : undefined;
+if (!imagen) throw new Error(`Anatomía: ${tienda.anatomia} no tiene recorte en carrusel.json`);
+const partes = (['tapa', 'escudo', 'frasco'] as const).map((parte) => ({
+  parte,
+  nombre: contenido[`anatomia.${parte}.nombre`],
+  texto: contenido[`anatomia.${parte}.texto`],
+}));
+---
+
+<section class="anatomia" data-anatomia aria-labelledby="anatomia-titulo">
+  <h2 id="anatomia-titulo" class="titulo-seccion">
+    <TextoConfig texto={contenido['anatomia.titulo']} />
+  </h2>
+  {/* Decorative: the list says everything the markers point at. */}
+  <div class="figura" aria-hidden="true">
+    <div class="pieza">
+      <Image src={imagen} alt="" widths={[220, 440]} sizes="220px" />
+      {partes.map(({ parte }, i) => (
+        <span class={`marca ${parte}`}>{i + 1}</span>
+      ))}
+    </div>
+  </div>
+  <ol role="list">
+    {partes.map(({ nombre, texto }, i) => (
+      <li>
+        <span class="numero" aria-hidden="true">
+          {i + 1}
+        </span>
+        <h3>{nombre}</h3>
+        <p>{texto}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .anatomia {
+    display: grid;
+    gap: var(--espacio-5);
+    margin-top: var(--espacio-8);
+    padding-top: var(--espacio-7);
+    border-top: 1px solid var(--color-borde);
+  }
+  @media (min-width: 900px) {
+    .anatomia {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--espacio-8);
+      align-items: center;
+    }
+    h2 {
+      align-self: end;
+    }
+    .figura {
+      grid-row: span 2;
+    }
+    ol {
+      align-self: start;
+    }
+  }
+  .figura {
+    display: grid;
+    justify-items: center;
+  }
+  .pieza {
+    position: relative;
+    width: min(100%, 220px);
+  }
+  .pieza :global(img) {
+    width: 100%;
+  }
+  .marca,
+  .numero {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--color-acento);
+    border-radius: 50%;
+    background: var(--color-fondo);
+    color: var(--color-acento);
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-etiqueta);
+  }
+  .marca {
+    position: absolute;
+    translate: -50% -50%;
+  }
+  /* Positions on the cut-out, as shares of its size. */
+  .tapa {
+    top: 10%;
+    left: 82%;
+  }
+  .escudo {
+    top: 45%;
+    left: 92%;
+  }
+  .frasco {
+    top: 70%;
+    left: 8%;
+  }
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--espacio-1) var(--espacio-3);
+    align-items: center;
+    padding-block: var(--espacio-4);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  h3 {
+    font-size: var(--texto-grande);
+  }
+  li p {
+    grid-column: 2;
+    color: var(--color-secundario);
+  }
+</style>

@@ -25,6 +25,13 @@ const piezas = slugs.map((slug) => {
   if (!imagen) throw new Error(`carrusel.json: falta el recorte ${recorte}`);
   return { producto: porSlug.get(slug)!, imagen, tono };
 });
+// The bottle's height sets its width, so "sizes" follows the --alto rules below.
+const tamanos = ({ width, height }: ImageMetadata) => {
+  const ancho = (rem: number) => `${+((rem * width) / height).toFixed(2)}rem`;
+  const alto = (min: number, vh: number, max: number) =>
+    `clamp(${ancho(min)}, ${+((vh * width) / height).toFixed(2)}vh, ${ancho(max)})`;
+  return `(max-width: 700px) ${alto(15, 42, 22)}, ${alto(17, 44, 28)}`;
+};
 const dos = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -60,7 +67,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
             <Image
               src={imagen}
               widths={[240, 360, 480, imagen.width]}
-              sizes="(max-width: 700px) 56vw, 18rem"
+              sizes={tamanos(imagen)}
               alt={altFoto(producto)}
               {...(i === 0 ? { priority: true } : { loading: 'lazy' as const })}
             />

@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getImage, Image } from 'astro:assets';
+import Anatomia from '../../components/Anatomia.astro';
 import BotonAgregar from '../../components/BotonAgregar.astro';
 import BotonFavorito from '../../components/BotonFavorito.astro';
 import JsonLd from '../../components/JsonLd.astro';
@@ -169,6 +170,7 @@ const compartida = p.fotoPendiente ? {} : { imagen };
         )}
       </div>
     </div>
+    {p.slug === tienda.anatomia && <Anatomia />}
   </div>
 </Base>
 

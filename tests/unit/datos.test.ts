@@ -2,12 +2,14 @@ import { existsSync } from 'node:fs';
 import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
 import contenidoJson from '../../src/config/contenido.json';
+import preguntasJson from '../../src/config/preguntas.json';
 import productosJson from '../../src/content/productos.json';
 import promocionesJson from '../../src/content/promociones.json';
-import { carrusel, tienda } from '../../src/lib/config';
+import { carrusel, preguntas, tienda } from '../../src/lib/config';
 import {
   crearEsquemaCarrusel,
   esquemaContenido,
+  esquemaPreguntas,
   esquemaProducto,
   esquemaPromocion,
 } from '../../src/lib/esquemas';
@@ -89,9 +91,23 @@ describe('configuración', () => {
     'recomendador.titulo',
     'recomendador.subtitulo',
     'footer.titulo',
+    'ofertas.titulo',
+    'nosotros.texto',
+    'visita.titulo',
+    'asesoria.texto',
+    'notas.salida.nombre',
+    'anatomia.tapa.nombre',
+    'anatomia.frasco.texto',
   ])('rejects content without the text %s', (clave) => {
     const sin = Object.fromEntries(Object.entries(contenidoJson).filter(([k]) => k !== clave));
     expect(esquemaContenido.safeParse(sin).error?.issues[0]?.path).toEqual([clave]);
+  });
+  it('has valid questions, none without an answer', () => {
+    expect(esquemaPreguntas.parse(preguntasJson).length).toBeGreaterThan(0);
+    const vacia = [{ pregunta: '¿Algo?', respuesta: ' ' }];
+    expect(esquemaPreguntas.safeParse(vacia).success).toBe(false);
+    expect(preguntas.map((q) => q.respuesta).join(' ')).not.toContain('{');
+    expect(preguntas.some((q) => q.respuesta.includes(tienda.direccion.calle))).toBe(true);
   });
   it('keeps unknown policies empty', () => {
     expect(tienda.whatsapp.numero).toMatch(/^57/);

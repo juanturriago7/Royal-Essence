@@ -63,6 +63,15 @@ export function destacados<T extends DatosProducto>(ps: T[], maximo: number): T[
   return ordenar(ps.filter((p) => p.destacado)).slice(0, maximo);
 }
 
+export function conNota<T extends DatosProducto>(
+  ps: T[],
+  momento: 'notasSalida' | 'notasCorazon' | 'notasFondo',
+  nota: string,
+): T[] {
+  const buscada = normalizar(nota);
+  return ps.filter((p) => p[momento].some((n) => normalizar(n) === buscada));
+}
+
 export function marcasDe(ps: DatosProducto[]): MarcaCatalogo[] {
   const porSlug = new Map<string, MarcaCatalogo>();
   for (const { marca } of ps) {

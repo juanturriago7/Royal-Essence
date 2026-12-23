@@ -72,6 +72,18 @@ a {
   margin-inline: auto;
 }
 
+.seccion {
+  margin-top: var(--espacio-8);
+}
+
+.titulo-seccion {
+  font-size: var(--texto-titulo);
+}
+
+.titulo-seccion em {
+  color: var(--color-acento);
+}
+
 .etiqueta {
   color: var(--color-secundario);
   font-family: var(--fuente-mono);

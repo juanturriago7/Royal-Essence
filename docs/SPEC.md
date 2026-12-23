@@ -95,13 +95,13 @@ Aceptación: con JavaScript desactivado se ven nombre, precio, descripción e im
 Aceptación: del catálogo al mensaje de WhatsApp en 3 toques o menos, a 390 px de ancho.
 
 ### Fase 3. Home y movimiento
-- [ ] Orden: hero, destacados, recomendador, ofertas, confianza (tienda física, envíos, reseñas reales), preguntas, contacto.
-- [ ] La home muestra 8 destacados y enlaza al catálogo.
-- [ ] Animación de entrada de 2 s como máximo, una vez por visitante, sin bloquear el contenido.
-- [ ] Mover "Anatomía" a la ficha de ese producto.
-- [ ] Resumir "Notas olfativas" a una pantalla.
-- [ ] Respetar `prefers-reduced-motion`.
-- [ ] El carrusel solo muestra productos que existen en el catálogo.
+- [x] Orden: hero, destacados, recomendador, ofertas, confianza (tienda física, envíos, reseñas reales), preguntas, contacto.
+- [x] La home muestra 8 destacados y enlaza al catálogo.
+- [x] Animación de entrada de 2 s como máximo, una vez por visitante, sin bloquear el contenido.
+- [x] Mover "Anatomía" a la ficha de ese producto.
+- [x] Resumir "Notas olfativas" a una pantalla.
+- [x] Respetar `prefers-reduced-motion`.
+- [x] El carrusel solo muestra productos que existen en el catálogo.
 
 ### Fase 4. Confianza, medición y legal
 - [ ] Precio, envío, cambios y garantía visibles en la ficha.

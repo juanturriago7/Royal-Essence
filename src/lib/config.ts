@@ -2,9 +2,16 @@
 import carruselJson from '../config/carrusel.json';
 import contenidoJson from '../config/contenido.json';
 import marcaJson from '../config/marca.json';
+import preguntasJson from '../config/preguntas.json';
 import tiendaJson from '../config/tienda.json';
 import productosJson from '../content/productos.json';
-import { crearEsquemaCarrusel, esquemaContenido, esquemaMarca, esquemaTienda } from './esquemas';
+import {
+  crearEsquemaCarrusel,
+  esquemaContenido,
+  esquemaMarca,
+  esquemaPreguntas,
+  esquemaTienda,
+} from './esquemas';
 import { exigirUnicos } from './productos';
 
 // Checked on the raw file: the content collection has already dropped repeated ids.
@@ -16,6 +23,12 @@ export const marca = esquemaMarca.parse(marcaJson);
 export const tienda = esquemaTienda.parse(tiendaJson);
 export const contenido = esquemaContenido.parse(contenidoJson);
 export const carrusel = crearEsquemaCarrusel(slugs).parse(carruselJson);
+
+const { calle, ciudad } = tienda.direccion;
+export const preguntas = esquemaPreguntas.parse(preguntasJson).map((p) => ({
+  ...p,
+  respuesta: p.respuesta.replaceAll('{direccion}', () => `${calle}, ${ciudad}`),
+}));
 
 for (const clave of ['protagonista', 'anatomia'] as const) {
   if (!slugs.has(tienda[clave])) {

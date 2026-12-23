@@ -4,6 +4,7 @@ import { formatearPrecio, textoPrecio } from '../../src/lib/precios';
 import {
   altFoto,
   altProducto,
+  conNota,
   destacados,
   estadoVariante,
   marcasDe,
@@ -84,6 +85,16 @@ describe('productos', () => {
       { nombre: 'Zeta', slug: 'zeta', total: 2 },
     ]);
     expect(() => marcasDe([p({ marca: 'Rave' }), p({ marca: 'RAVE' })])).toThrow(/rave/);
+  });
+  it('finds a note ignoring accents and case, only in the given moment', () => {
+    const lista = [
+      p({ slug: 'a', notasSalida: ['BERGAMOTA'] }),
+      p({ slug: 'b', notasFondo: ['Bergamota'] }),
+      p({ slug: 'c', notasSalida: ['Limón', 'Bergamóta'] }),
+      p({ slug: 'd', notasSalida: ['Bergamota confitada'] }),
+    ];
+    expect(conNota(lista, 'notasSalida', 'bergamota').map((x) => x.slug)).toEqual(['a', 'c']);
+    expect(conNota(lista, 'notasCorazon', 'bergamota')).toEqual([]);
   });
   it('picks featured products in editorial order without mutating the input', () => {
     const lista = [3, 1, 2].map((n) => p({ destacado: n !== 2, ordenEditorial: n }));

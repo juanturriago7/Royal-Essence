@@ -1,0 +1,82 @@
+---
+import { contenido, tienda } from '../lib/config';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import TextoConfig from './TextoConfig.astro';
+
+const { contacto, whatsapp } = tienda;
+const telefono = whatsapp.numero.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '+$1 $2 $3 $4');
+const datos = [
+  { nombre: 'WhatsApp', texto: telefono, url: `tel:+${whatsapp.numero}` },
+  { nombre: 'Correo', texto: contacto.correo, url: `mailto:${contacto.correo}` },
+  {
+    nombre: 'Instagram',
+    texto: `@${contacto.instagram}`,
+    url: `https://www.instagram.com/${contacto.instagram}/`,
+  },
+  {
+    nombre: 'TikTok',
+    texto: `@${contacto.tiktok}`,
+    url: `https://www.tiktok.com/@${contacto.tiktok}`,
+  },
+];
+---
+
+<section id="contacto" class="seccion contenedor" aria-labelledby="contacto-titulo">
+  <div>
+    <p class="etiqueta">Asesoría personalizada</p>
+    <h2 id="contacto-titulo" class="titulo-seccion">
+      <TextoConfig texto={contenido['asesoria.titulo']} />
+    </h2>
+    <p class="texto">{contenido['asesoria.texto']}</p>
+    <a class="boton" href={enlaceWhatsapp(whatsapp.numero, whatsapp.saludoAsesoria)} rel="noopener">
+      Hablar con un asesor
+    </a>
+  </div>
+  <dl>
+    {datos.map((d) => (
+      <div>
+        <dt class="etiqueta">{d.nombre}</dt>
+        <dd>
+          <a href={d.url} rel="noopener">
+            {d.texto}
+          </a>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--espacio-6);
+  }
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--espacio-8);
+      align-items: center;
+    }
+  }
+  .texto {
+    max-width: 34rem;
+    margin-block: var(--espacio-4) var(--espacio-5);
+    color: var(--color-secundario);
+  }
+  dl {
+    border-top: 1px solid var(--color-elevado);
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--espacio-3);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    overflow-wrap: anywhere;
+  }
+</style>

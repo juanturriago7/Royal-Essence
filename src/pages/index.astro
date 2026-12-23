@@ -1,16 +1,27 @@
 ---
+import { getCollection } from 'astro:content';
 import og from '../assets/marca/og.jpg';
+import Confianza from '../components/Confianza.astro';
+import Contacto from '../components/Contacto.astro';
 import Entrada from '../components/Entrada.astro';
 import Hero from '../components/Hero.astro';
 import JsonLd from '../components/JsonLd.astro';
+import Ofertas from '../components/Ofertas.astro';
+import Preguntas from '../components/Preguntas.astro';
 import RejillaProductos from '../components/RejillaProductos.astro';
+import TextoConfig from '../components/TextoConfig.astro';
+import Recomendador from '../islands/Recomendador';
 import Base from '../layouts/Base.astro';
 import { obtenerProductos } from '../lib/catalogo';
-import { marca, tienda } from '../lib/config';
+import { contenido, marca, tienda } from '../lib/config';
 import { destacados } from '../lib/productos';
 import { jsonLdTienda } from '../lib/seo';
 
-const seleccion = destacados(await obtenerProductos(), 8);
+const productos = await obtenerProductos();
+const seleccion = destacados(productos, 8);
+const promociones = (await getCollection('promociones'))
+  .map((e) => e.data)
+  .filter((p) => p.aprobada);
 const datosTienda = jsonLdTienda(
   marca,
   tienda,
@@ -24,17 +35,56 @@ const datosTienda = jsonLdTienda(
   <Entrada parte="guion" slot="head" />
   <Entrada parte="capa" />
   <Hero />
-  <div class="contenedor">
-    <section aria-labelledby="destacados">
-      <h2 id="destacados">Destacados</h2>
-      <RejillaProductos productos={seleccion} nivel={3} />
-    </section>
-  </div>
+  <section id="destacados" class="contenedor destacados" aria-labelledby="destacados-titulo">
+    <h2 id="destacados-titulo" class="titulo-seccion">
+      Destacados
+    </h2>
+    <RejillaProductos productos={seleccion} nivel={3} />
+    <a class="boton boton--borde" href="/perfumes/">
+      Ver los {productos.length} perfumes
+    </a>
+  </section>
+  <section id="recomendador" class="seccion contenedor" aria-labelledby="recomendador-titulo">
+    <h2 id="recomendador-titulo" class="titulo-seccion">
+      <TextoConfig texto={contenido['recomendador.titulo']} />
+    </h2>
+    <p class="subtitulo">
+      <TextoConfig texto={contenido['recomendador.subtitulo']} />
+    </p>
+    <noscript>
+      <p>
+        El recomendador necesita JavaScript. Puedes ver todos los perfumes en el
+        <a href="/perfumes/">catálogo</a>.
+      </p>
+    </noscript>
+    <div data-js>
+      <Recomendador
+        client:visible={{ rootMargin: '200px' }}
+        numero={tienda.whatsapp.numero}
+        saludoAsesoria={tienda.whatsapp.saludoAsesoria}
+      />
+    </div>
+  </section>
+  <Ofertas promociones={promociones} />
+  <Confianza />
+  <Preguntas />
+  <Contacto />
 </Base>
 
 <style>
-  h2 {
-    margin-bottom: var(--espacio-5);
-    font-size: var(--texto-titulo);
+  .destacados {
+    display: grid;
+    gap: var(--espacio-5);
+  }
+  .destacados > .boton {
+    justify-self: center;
+  }
+  .subtitulo {
+    margin-block: var(--espacio-3) var(--espacio-5);
+    color: var(--color-secundario);
+  }
+  /* Below the section title in the hierarchy. */
+  #recomendador :global(.Recomendador h2) {
+    font-size: var(--texto-grande);
   }
 </style>
