@@ -13,7 +13,7 @@ const enCatalogo = Astro.url.pathname === '/perfumes/';
       <span>{marca.nombre}</span>
     </a>
     <nav aria-label="Principal">
-      <ul>
+      <ul id="menu-principal" popover>
         <li>
           <a href="/perfumes/" aria-current={enCatalogo ? 'page' : undefined}>
             Catálogo
@@ -24,6 +24,26 @@ const enCatalogo = Astro.url.pathname === '/perfumes/';
         </li>
       </ul>
     </nav>
+    <div class="iconos">
+      <a class="icono" href="/perfumes/?favoritos=1" aria-label="Favoritos" data-js>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20Z"></path>
+        </svg>
+      </a>
+      <button type="button" class="icono" data-js data-abrir-bolsa aria-label="Bolsa, 0 productos">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5.500 8h13l-1 12h-11ZM9 10V7a3 3 0 0 1 6 0v3"></path>
+        </svg>
+        <span class="contador" data-contador-bolsa hidden>
+          0
+        </span>
+      </button>
+      <button type="button" class="icono menu" popovertarget="menu-principal" aria-label="Menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h16M4 15h16"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -62,9 +82,94 @@ const enCatalogo = Astro.url.pathname === '/perfumes/';
   .logo :global(img) {
     width: clamp(2rem, 1.5rem + 2vw, 2.75rem);
   }
-  ul {
+  .iconos {
     display: flex;
-    gap: clamp(0.75rem, 3vw, 2.5rem);
+  }
+  .icono {
+    position: relative;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    cursor: pointer;
+  }
+  .icono:hover {
+    color: var(--color-acento);
+  }
+  button.icono {
+    display: inline-flex;
+    align-items: center;
+  }
+  svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+  }
+  .contador {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.1rem;
+    min-width: 1.15rem;
+    padding-inline: 0.2rem;
+    border-radius: 1rem;
+    background: var(--color-acento);
+    color: var(--color-fondo);
+    font-family: var(--fuente-mono);
+    font-size: 0.7rem;
+    line-height: 1.15rem;
+    text-align: center;
+  }
+  .contador[hidden] {
+    display: none;
+  }
+  @media (max-width: 900.98px) {
+    ul[popover] {
+      position: fixed;
+      inset: 4.75rem 0 auto;
+      width: 100%;
+      margin: 0;
+      padding: var(--espacio-2) var(--margen) var(--espacio-4);
+      border: 0;
+      border-bottom: 1px solid var(--color-borde);
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+    nav a {
+      width: 100%;
+    }
+  }
+  @media (min-width: 901px) {
+    ul[popover] {
+      position: static;
+      display: flex;
+      gap: clamp(0.75rem, 3vw, 2.5rem);
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      color: inherit;
+    }
+    .menu,
+    button.menu {
+      display: none;
+    }
+  }
+  @media (max-width: 420px) {
+    .logo {
+      gap: var(--espacio-2);
+      white-space: normal;
+    }
+    .logo span {
+      width: min-content;
+    }
   }
   nav a {
     font-size: var(--texto-pequeno);

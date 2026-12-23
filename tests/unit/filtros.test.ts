@@ -104,6 +104,7 @@ describe('estado en la URL', () => {
       precio: '180-200',
       disponibles: true,
       destacados: true,
+      favoritos: true,
     };
     expect(leerEstado(new URLSearchParams(escribirEstado(e)), opciones)).toEqual(e);
     const sin = estado({ familia: SIN_CLASIFICAR });
@@ -202,5 +203,29 @@ describe('filtrar', () => {
     const copia = structuredClone(indice);
     filtrar(indice, estado({ orden: 'precio-asc' }));
     expect(indice).toEqual(copia);
+  });
+});
+
+describe('favoritos', () => {
+  const ps = [p('a'), p('b', { familia: 'Ámbar' }), p('c')];
+  const opciones = opcionesDe(ps);
+
+  it('survives a URL round trip', () => {
+    const e = estado({ favoritos: true });
+    expect(escribirEstado(e)).toBe('?favoritos=1');
+    expect(leerEstado(new URLSearchParams('favoritos=1'), opciones)).toEqual(e);
+    expect(leerEstado(new URLSearchParams('favoritos=si'), opciones)).toEqual(ESTADO_INICIAL);
+  });
+  it('keeps only the favorites, and none without any', () => {
+    const indice = crearIndice(ps);
+    const filtrados = (favoritos?: Set<string>) =>
+      filtrar(indice, estado({ favoritos: true }), favoritos).map((x) => x.slug);
+    expect(filtrados(new Set(['c', 'a', 'no-existe']))).toEqual(['a', 'c']);
+    expect(filtrados(new Set())).toEqual([]);
+    expect(filtrados()).toEqual([]);
+  });
+  it('counts hidden family-less products among the favorites only', () => {
+    const e = estado({ favoritos: true, familia: 'ambar' });
+    expect(sinFamiliaOcultos(crearIndice(ps), e, new Set(['a', 'b']))).toBe(1);
   });
 });

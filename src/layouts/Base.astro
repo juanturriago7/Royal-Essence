@@ -3,7 +3,8 @@ import { Font } from 'astro:assets';
 import og from '../assets/marca/og.jpg';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { marca } from '../lib/config';
+import Bolsa from '../islands/Bolsa';
+import { marca, tienda } from '../lib/config';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -82,5 +83,19 @@ const canonica = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
       <slot />
     </main>
     <Footer />
+    <div data-js>
+      <Bolsa
+        client:idle
+        numero={tienda.whatsapp.numero}
+        saludo={tienda.whatsapp.saludo}
+        cierre={tienda.whatsapp.cierre}
+        marca={marca.nombre}
+        ciudadPrincipal={tienda.direccion.ciudad}
+        tarifas={tienda.envios.tarifas}
+      />
+    </div>
+    <script>
+      import '../scripts/tienda';
+    </script>
   </body>
 </html>

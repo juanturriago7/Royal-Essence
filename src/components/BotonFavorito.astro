@@ -1,0 +1,50 @@
+---
+interface Props {
+  slug: string;
+  nombre: string;
+}
+
+const { slug, nombre } = Astro.props;
+---
+
+<button
+  type="button"
+  class="favorito"
+  data-js
+  data-favorito={slug}
+  aria-pressed="false"
+  aria-label={`Favorito: ${nombre}`}
+>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"></path>
+  </svg>
+</button>
+
+<style>
+  .favorito {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(8 8 8 / 0.55);
+    color: var(--color-texto);
+    cursor: pointer;
+  }
+  svg {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+  }
+  .favorito:hover,
+  .favorito[aria-pressed='true'] {
+    color: var(--color-acento);
+  }
+  .favorito[aria-pressed='true'] svg {
+    fill: currentcolor;
+  }
+</style>

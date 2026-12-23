@@ -48,3 +48,18 @@ test('el catálogo no muestra controles que necesitan JavaScript', async ({ page
   for (const control of await page.locator('[data-js]').all()) await expect(control).toBeHidden();
   await expect(page.locator('[data-producto]:visible')).toHaveCount(productos.length);
 });
+
+test('sin JavaScript no hay bolsa ni favoritos, y el menú funciona', async ({ page }) => {
+  for (const ruta of ['/perfumes/', `/perfumes/${productos[0]!.slug}/`]) {
+    await page.goto(ruta);
+    await expect(page.getByRole('button', { name: /Agregar|Favorito|Bolsa/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Favoritos' })).toHaveCount(0);
+    await expect(page.locator('dialog')).toBeHidden();
+  }
+  await page.getByRole('button', { name: 'Menú' }).click();
+  await page
+    .getByRole('navigation', { name: 'Principal' })
+    .getByRole('link', { name: 'Catálogo' })
+    .click();
+  await expect(page).toHaveURL('/perfumes/');
+});

@@ -28,6 +28,7 @@ export interface EstadoFiltros {
   precio: TramoPrecio | null;
   disponibles: boolean;
   destacados: boolean;
+  favoritos: boolean;
 }
 
 export interface IndiceProducto {
@@ -65,6 +66,7 @@ export const ESTADO_INICIAL: EstadoFiltros = {
   precio: null,
   disponibles: false,
   destacados: false,
+  favoritos: false,
 };
 
 export function crearIndice(ps: DatosProducto[]): IndiceProducto[] {
@@ -114,6 +116,7 @@ export function leerEstado(params: URLSearchParams, opciones: OpcionesFiltros): 
     precio: uno(params.get('precio'), TRAMOS),
     disponibles: params.get('disponibles') === '1',
     destacados: params.get('destacados') === '1',
+    favoritos: params.get('favoritos') === '1',
   };
 }
 
@@ -150,7 +153,11 @@ const comparadores: Record<Orden, (a: IndiceProducto, b: IndiceProducto) => numb
   marca: (a, b) => a.nombreMarca.localeCompare(b.nombreMarca, 'es'),
 };
 
-export function filtrar(indice: IndiceProducto[], e: EstadoFiltros): IndiceProducto[] {
+export function filtrar(
+  indice: IndiceProducto[],
+  e: EstadoFiltros,
+  favoritos?: ReadonlySet<string>,
+): IndiceProducto[] {
   const palabras = normalizar(e.q).split(' ');
   const comparar = comparadores[e.orden];
   return indice
@@ -163,12 +170,17 @@ export function filtrar(indice: IndiceProducto[], e: EstadoFiltros): IndiceProdu
         (e.categoria === null || p.categoria === e.categoria) &&
         (e.precio === null || enTramo(p.precios, e.precio)) &&
         (!e.disponibles || p.disponible) &&
-        (!e.destacados || p.destacado),
+        (!e.destacados || p.destacado) &&
+        (!e.favoritos || (favoritos?.has(p.slug) ?? false)),
     )
     .sort((a, b) => comparar(a, b) || a.orden - b.orden);
 }
 
-export function sinFamiliaOcultos(indice: IndiceProducto[], e: EstadoFiltros): number {
+export function sinFamiliaOcultos(
+  indice: IndiceProducto[],
+  e: EstadoFiltros,
+  favoritos?: ReadonlySet<string>,
+): number {
   if (e.familia === null || e.familia === SIN_CLASIFICAR) return 0;
-  return filtrar(indice, { ...e, familia: SIN_CLASIFICAR }).length;
+  return filtrar(indice, { ...e, familia: SIN_CLASIFICAR }, favoritos).length;
 }

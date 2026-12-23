@@ -105,6 +105,11 @@ a {
   transform: none;
 }
 
+/* Space stays reserved until the script that answers these buttons has run. */
+html:not(.interactivo) :is([data-agregar], [data-favorito], [data-abrir-bolsa]) {
+  visibility: hidden;
+}
+
 .boton {
   display: inline-flex;
   align-items: center;

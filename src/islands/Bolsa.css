@@ -1,0 +1,345 @@
+html:has(.Bolsa[open]) {
+  overflow: hidden;
+}
+
+.Bolsa {
+  width: min(28.75rem, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  overflow: hidden auto;
+  border: 0;
+  border-left: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.Bolsa[open] {
+  animation: Bolsa-entrar 0.25s ease-out;
+}
+
+@keyframes Bolsa-entrar {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+}
+
+.Bolsa::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+.Bolsa-caja {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.Bolsa button {
+  cursor: pointer;
+}
+
+.Bolsa button,
+.Bolsa input,
+.Bolsa-aviso button {
+  color: inherit;
+  font: inherit;
+}
+
+.Bolsa button.boton {
+  width: 100%;
+  font-weight: 600;
+}
+
+.Bolsa button.boton:not(.boton--borde) {
+  color: var(--color-fondo);
+}
+
+.Bolsa-cabecera {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--margen);
+  border-bottom: 1px solid var(--color-elevado);
+  background: var(--color-superficie);
+}
+
+.Bolsa-cabecera h2 {
+  font-size: var(--texto-grande);
+}
+
+.Bolsa-cuenta {
+  color: var(--color-secundario);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-etiqueta);
+}
+
+.Bolsa .Bolsa-cerrar {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.Bolsa-nota {
+  padding: var(--espacio-3) var(--margen);
+  border-bottom: 1px solid var(--color-elevado);
+  color: var(--color-acento);
+  font-size: var(--texto-pequeno);
+}
+
+.Bolsa-vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-7) var(--margen);
+  text-align: center;
+}
+
+.Bolsa-lineas {
+  padding-inline: var(--margen);
+}
+
+.Bolsa-linea {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  gap: var(--espacio-2) var(--espacio-3);
+  align-items: start;
+  padding-block: var(--espacio-4);
+  border-bottom: 1px solid var(--color-elevado);
+}
+
+.Bolsa-foto {
+  width: 4.75rem;
+  height: auto;
+  border-radius: var(--radio-control);
+}
+
+.Bolsa-linea .Bolsa-foto {
+  grid-row: span 2;
+}
+
+.Bolsa-datos {
+  overflow-wrap: anywhere;
+}
+
+.Bolsa-nombre {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-grande);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.Bolsa-detalle {
+  color: var(--color-secundario);
+  font-size: var(--texto-pequeno);
+}
+
+.Bolsa-importe {
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+}
+
+.Bolsa-controles {
+  display: flex;
+  grid-column: 2 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.Bolsa-cantidad {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+}
+
+.Bolsa-cantidad button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.Bolsa-cantidad span {
+  min-width: 2rem;
+  text-align: center;
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-pequeno);
+}
+
+.Bolsa .Bolsa-enlace,
+.Bolsa-aviso .Bolsa-enlace {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--espacio-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-secundario);
+  font-size: var(--texto-pequeno);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.Bolsa-pie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin-top: auto;
+  padding: var(--espacio-4) var(--margen) var(--espacio-4);
+  border-top: 1px solid var(--color-borde);
+}
+
+.Bolsa-cuentas > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.Bolsa-subtotal {
+  font-size: var(--texto-grande);
+  font-weight: 600;
+}
+
+.Bolsa-ciudad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.Bolsa-ciudad legend {
+  margin-bottom: var(--espacio-2);
+  padding: 0;
+}
+
+.Bolsa-chip {
+  position: relative;
+  display: inline-flex;
+}
+
+.Bolsa-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.Bolsa-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  font-size: var(--texto-pequeno);
+}
+
+.Bolsa-chip input:checked + span {
+  border-color: var(--color-acento);
+  background: var(--color-elevado);
+  color: var(--color-acento);
+}
+
+.Bolsa-chip input:focus-visible + span {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.Bolsa-campo {
+  width: 100%;
+}
+
+.Bolsa .Bolsa-campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--espacio-2);
+  border: 0;
+  border-bottom: 1px solid var(--color-borde);
+  background: transparent;
+  font-size: 1rem; /* smaller text makes iOS zoom on focus */
+}
+
+.Bolsa-campo input::placeholder {
+  color: var(--color-secundario);
+}
+
+.Bolsa-error {
+  color: var(--color-acento);
+  font-size: var(--texto-pequeno);
+}
+
+.Bolsa-vaciar {
+  align-self: flex-end;
+}
+
+/* The live region is always present, so that what appears in it is announced. */
+.Bolsa-region {
+  position: fixed;
+  z-index: 15;
+  top: 5.25rem;
+  right: var(--margen);
+  width: min(24rem, 100% - 2 * var(--margen));
+}
+
+.Bolsa-aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-control);
+  background: var(--color-elevado);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.5);
+}
+
+.Bolsa-aviso .Bolsa-foto {
+  width: 3rem;
+}
+
+.Bolsa-aviso > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.Bolsa-avisoTitulo {
+  color: var(--color-acento);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-etiqueta);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.Bolsa-avisoNombre {
+  font-size: var(--texto-pequeno);
+  overflow-wrap: anywhere;
+}
+
+.Bolsa-aviso .Bolsa-enlace {
+  color: var(--color-acento);
+}

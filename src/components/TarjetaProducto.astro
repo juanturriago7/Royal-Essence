@@ -1,8 +1,11 @@
 ---
 import { Image } from 'astro:assets';
+import { comprable } from '../lib/bolsa';
 import type { Producto } from '../lib/catalogo';
 import { textoPrecio } from '../lib/precios';
 import { altFoto, estadoVariante, textoTamanos } from '../lib/productos';
+import BotonAgregar from './BotonAgregar.astro';
+import BotonFavorito from './BotonFavorito.astro';
 
 interface Props {
   producto: Producto;
@@ -20,6 +23,8 @@ const aviso = estados.includes('Disponible')
     ? 'Agotado'
     : 'Disponibilidad por confirmar';
 
+const aLaVenta = producto.variantes.filter(comprable);
+
 const carga =
   prioridad === 'alta'
     ? { priority: true }
@@ -36,6 +41,9 @@ const carga =
       {...carga}
     />
     {aviso && <p class="aviso">{aviso}</p>}
+    <div class="corazon">
+      <BotonFavorito slug={producto.slug} nombre={producto.nombre} />
+    </div>
   </div>
   <div class="datos">
     <p class="etiqueta">{producto.marca}</p>
@@ -45,6 +53,17 @@ const carga =
     <p class="detalle">{[producto.concentracion, producto.familia].filter(Boolean).join(' · ')}</p>
     <p class="tamanos">{textoTamanos(producto.variantes)}</p>
     <p class="precio">{textoPrecio(producto.variantes)}</p>
+    {aLaVenta.length > 0 &&
+      (producto.variantes.length === 1 ? (
+        <div class="accion">
+          <BotonAgregar sku={aLaVenta[0]!.sku} nombre={producto.nombre} />
+        </div>
+      ) : (
+        // Not a control: the card link underneath takes the click.
+        <p class="accion elegir" aria-hidden="true">
+          Elegir tamaño
+        </p>
+      ))}
   </div>
 </article>
 
@@ -76,13 +95,37 @@ const carga =
     position: absolute;
     top: var(--espacio-2);
     left: var(--espacio-2);
-    max-width: calc(100% - var(--espacio-4));
+    max-width: calc(100% - 44px - var(--espacio-6));
     padding: var(--espacio-1) var(--espacio-2);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-control);
     background: var(--color-fondo);
     color: var(--color-marfil);
     font-size: 0.75rem;
+  }
+  .corazon {
+    position: absolute;
+    z-index: 1;
+    top: var(--espacio-1);
+    right: var(--espacio-1);
+  }
+  .accion {
+    margin-top: var(--espacio-3);
+  }
+  div.accion {
+    position: relative;
+    z-index: 1;
+  }
+  .elegir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-control);
+    color: var(--color-acento);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
   }
   .datos {
     display: flex;

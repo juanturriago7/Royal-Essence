@@ -1,3 +1,4 @@
+import { useStore } from '@nanostores/preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   escribirEstado,
@@ -12,6 +13,7 @@ import {
   type OpcionesFiltros,
 } from '../lib/filtros';
 import { enlaceWhatsapp } from '../lib/whatsapp';
+import { $favoritos } from '../stores/favoritos';
 import './Filtros.css';
 
 interface Props {
@@ -37,6 +39,8 @@ const PRECIOS: Opcion[] = [
   { valor: 'mas-230', nombre: 'Más de $230.000' },
   { valor: 'por-confirmar', nombre: 'Precio por confirmar' },
 ];
+const NINGUNO: string[] = [];
+const sinFavoritos = () => NINGUNO;
 const GENEROS = [null, 'Hombre', 'Mujer', 'Unisex'] as const;
 
 function Lista(props: {
@@ -60,6 +64,9 @@ function Lista(props: {
     </label>
   );
 }
+
+// For controls that disappear once used, so that focus is not lost.
+const enfocarTotal = () => document.getElementById('catalogo-total')?.focus();
 
 // The cards stay as server HTML: only hide and reorder them.
 function aplicarRejilla(visibles: IndiceProducto[]) {
@@ -95,9 +102,12 @@ export default function Filtros({ indice, opciones, numero, saludoBusqueda, tota
   const [abierto, setAbierto] = useState(false);
   const alternar = useRef<HTMLButtonElement>(null);
 
-  const visibles = filtrar(indice, estado);
+  const favoritos = useStore($favoritos, { ssr: sinFavoritos });
+  const guardados = new Set(favoritos);
+
+  const visibles = filtrar(indice, estado, guardados);
   const cuenta = listo ? visibles.length : total;
-  const ocultos = sinFamiliaOcultos(indice, estado);
+  const ocultos = sinFamiliaOcultos(indice, estado, guardados);
   const activos = [
     estado.genero,
     estado.marca,
@@ -105,6 +115,7 @@ export default function Filtros({ indice, opciones, numero, saludoBusqueda, tota
     estado.categoria,
     estado.precio,
     estado.disponibles,
+    estado.favoritos,
   ].filter(Boolean).length;
 
   useEffect(() => {
@@ -117,11 +128,13 @@ export default function Filtros({ indice, opciones, numero, saludoBusqueda, tota
 
   useEffect(() => {
     if (!listo) return;
-    const resultado = filtrar(indice, estado);
+    const resultado = filtrar(indice, estado, new Set(favoritos));
     aplicarRejilla(resultado);
     aplicarTotal(resultado.length);
     document.documentElement.classList.remove('filtrando');
-  }, [indice, estado, listo]);
+    // Removing a favorite from this view hides the card that had the focus.
+    if (document.activeElement?.closest('[data-item][hidden]')) enfocarTotal();
+  }, [indice, estado, listo, favoritos]);
 
   function cambiar(cambios: Partial<EstadoFiltros>, historial: 'push' | 'replace' = 'push') {
     const nuevo = { ...estado, ...cambios };
@@ -133,8 +146,6 @@ export default function Filtros({ indice, opciones, numero, saludoBusqueda, tota
     setEstado(nuevo);
   }
   const limpiar = () => cambiar({ ...ESTADO_INICIAL, orden: estado.orden });
-  // For buttons that disappear once pressed, so that focus is not lost.
-  const enfocarTotal = () => document.getElementById('catalogo-total')?.focus();
 
   return (
     <div class="Filtros">
@@ -238,6 +249,14 @@ export default function Filtros({ indice, opciones, numero, saludoBusqueda, tota
               />
               Solo disponibles
             </label>
+            <label class="Filtros-casilla">
+              <input
+                type="checkbox"
+                checked={estado.favoritos}
+                onChange={(e) => cambiar({ favoritos: e.currentTarget.checked })}
+              />
+              Solo favoritos
+            </label>
             <button type="button" class="Filtros-enlace" onClick={limpiar}>
               Limpiar filtros
             </button>
@@ -270,7 +289,22 @@ export default function Filtros({ indice, opciones, numero, saludoBusqueda, tota
           </button>
         </p>
       )}
-      {listo && visibles.length === 0 && (
+      {listo && estado.favoritos && favoritos.length === 0 && (
+        <div class="Filtros-vacio">
+          <p>Aún no tienes favoritos. Toca el corazón de un perfume para guardarlo aquí.</p>
+          <button
+            type="button"
+            class="boton boton--borde"
+            onClick={() => {
+              limpiar();
+              enfocarTotal();
+            }}
+          >
+            Ver todo el catálogo
+          </button>
+        </div>
+      )}
+      {listo && visibles.length === 0 && !(estado.favoritos && favoritos.length === 0) && (
         <div class="Filtros-vacio">
           <p>No encontramos perfumes con esa búsqueda.</p>
           <div>

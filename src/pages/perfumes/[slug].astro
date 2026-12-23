@@ -1,9 +1,12 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getImage, Image } from 'astro:assets';
+import BotonAgregar from '../../components/BotonAgregar.astro';
+import BotonFavorito from '../../components/BotonFavorito.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import Migas from '../../components/Migas.astro';
 import Base from '../../layouts/Base.astro';
+import { comprable } from '../../lib/bolsa';
 import { obtenerProductos, type Producto } from '../../lib/catalogo';
 import { marca as tiendaMarca, tienda } from '../../lib/config';
 import { formatearPrecio, textoPrecio } from '../../lib/precios';
@@ -36,6 +39,10 @@ const consulta = enlaceWhatsapp(
   numero,
   mensajeConsulta(agotado ? saludoAgotado : saludoConsulta, p),
 );
+const aLaVenta = p.variantes.filter(comprable);
+const elegida = aLaVenta[0];
+const elegible = p.variantes.length > 1 && elegida !== undefined;
+const etiquetaAgregar = (precio: number) => `Agregar a la bolsa · ${formatearPrecio(precio)}`;
 const notas = [
   { nombre: 'Salida', valores: p.notasSalida },
   { nombre: 'Corazón', valores: p.notasCorazon },
@@ -73,9 +80,12 @@ const compartida = p.fotoPendiente ? {} : { imagen };
       </div>
 
       <div>
-        <a class="etiqueta marca" href={rutaMarca}>
-          {p.marca}
-        </a>
+        <div class="titular">
+          <a class="etiqueta marca" href={rutaMarca}>
+            {p.marca}
+          </a>
+          <BotonFavorito slug={p.slug} nombre={p.nombre} />
+        </div>
         <h1>{p.nombre}</h1>
         <ul class="chips" role="list">
           {chips.map((chip) => (
@@ -89,23 +99,52 @@ const compartida = p.fotoPendiente ? {} : { imagen };
         <ul class="variantes" role="list">
           {p.variantes.map((v) => {
             const estado = estadoVariante(v);
+            const Fila = elegible ? 'label' : 'div';
             return (
               <li>
-                <span>{v.ml} ml</span>
-                <span class:list={['estado', 'etiqueta', { activo: estado === 'Disponible' }]}>
-                  {estado}
-                </span>
-                {p.variantes.length > 1 && (
-                  <span class="valor">
-                    {v.precio === null ? 'Precio por confirmar' : formatearPrecio(v.precio)}
+                <Fila class="fila">
+                  {elegible && (
+                    <input
+                      type="radio"
+                      name="talla"
+                      value={v.sku}
+                      data-js
+                      data-precio={comprable(v) ? formatearPrecio(v.precio) : undefined}
+                      checked={v === elegida}
+                      disabled={!comprable(v)}
+                      autocomplete="off"
+                    />
+                  )}
+                  <span>{v.ml} ml</span>
+                  <span class:list={['estado', 'etiqueta', { activo: estado === 'Disponible' }]}>
+                    {estado}
                   </span>
-                )}
+                  {p.variantes.length > 1 && (
+                    <span class="valor">
+                      {v.precio === null ? 'Precio por confirmar' : formatearPrecio(v.precio)}
+                    </span>
+                  )}
+                </Fila>
               </li>
             );
           })}
         </ul>
 
-        <a class="boton consultar" href={consulta} rel="noopener">
+        {elegida && (
+          <div class="barra-compra" data-js>
+            <BotonAgregar
+              sku={elegida.sku}
+              nombre={p.nombre}
+              etiqueta={etiquetaAgregar(elegida.precio)}
+            />
+          </div>
+        )}
+
+        <a
+          class:list={['boton', 'consultar', { 'boton--borde': elegida }]}
+          href={consulta}
+          rel="noopener"
+        >
           Preguntar por WhatsApp
         </a>
 
@@ -133,6 +172,30 @@ const compartida = p.fotoPendiente ? {} : { imagen };
   </div>
 </Base>
 
+<script>
+  const boton = document.querySelector<HTMLElement>('.barra-compra [data-agregar]');
+  const radios = document.querySelectorAll<HTMLInputElement>('input[name="talla"]');
+
+  function elegir(radio: HTMLInputElement) {
+    if (!boton) return;
+    boton.dataset['agregar'] = radio.value;
+    boton.querySelector('[data-etiqueta]')!.textContent =
+      `Agregar a la bolsa · ${radio.dataset['precio']}`;
+  }
+  for (const radio of radios) radio.addEventListener('change', () => elegir(radio));
+
+  // The browser leaves a focused element where it is if it is on screen, even under the bar.
+  const barra = document.querySelector<HTMLElement>('.barra-compra');
+  document.addEventListener('focusin', (e) => {
+    const el = e.target as HTMLElement;
+    if (!barra || barra.contains(el) || el.closest('dialog, header')) return;
+    if (getComputedStyle(barra).position !== 'fixed' || !el.matches(':focus-visible')) return;
+    if (el.getBoundingClientRect().bottom > barra.getBoundingClientRect().top) {
+      el.scrollIntoView({ block: 'center' });
+    }
+  });
+</script>
+
 <style>
   .ficha {
     max-width: 71rem;
@@ -155,6 +218,12 @@ const compartida = p.fotoPendiente ? {} : { imagen };
   }
   .foto :global(img) {
     width: 100%;
+  }
+  .titular {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
   }
   .marca {
     display: inline-flex;
@@ -197,12 +266,27 @@ const compartida = p.fotoPendiente ? {} : { imagen };
     font-family: var(--fuente-mono);
   }
   .variantes li {
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  .fila {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--espacio-2) var(--espacio-4);
+    min-height: 44px;
     padding-block: var(--espacio-3);
-    border-bottom: 1px solid var(--color-elevado);
+  }
+  label.fila {
+    cursor: pointer;
+  }
+  .fila input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--color-acento);
+  }
+  .fila input:disabled ~ * {
+    color: var(--color-secundario);
   }
   .estado {
     display: inline-flex;
@@ -229,9 +313,35 @@ const compartida = p.fotoPendiente ? {} : { imagen };
     font-weight: 600;
     text-align: right;
   }
+  .barra-compra {
+    margin-top: var(--espacio-5);
+  }
   .consultar {
     width: 100%;
     margin-top: var(--espacio-5);
+  }
+  .barra-compra + .consultar {
+    margin-top: var(--espacio-3);
+  }
+  /* The buy button stays at hand on small screens; --alto-barra lets others sit above it. */
+  @media (max-width: 899.98px) {
+    :global(html.interactivo:has(.barra-compra)) {
+      --alto-barra: calc(48px + 2 * var(--espacio-3) + 1px + env(safe-area-inset-bottom));
+      scroll-padding-bottom: var(--alto-barra);
+    }
+    :global(html.interactivo:has(.barra-compra) body) {
+      padding-bottom: var(--alto-barra);
+    }
+    .barra-compra {
+      position: fixed;
+      z-index: 9;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: var(--espacio-3) var(--margen) calc(var(--espacio-3) + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--color-borde);
+      background: var(--color-fondo);
+    }
   }
   section {
     margin-top: var(--espacio-7);
