@@ -115,6 +115,13 @@ describe('estado en la URL', () => {
       '?genero=Mujer&disponibles=1',
     );
   });
+  it('keeps the parameters that filters do not own', () => {
+    const actual = '?utm_source=ig&genero=Hombre&q=viejo&gclid=1&fbclid=2';
+    expect(escribirEstado(estado({ genero: 'Mujer' }), actual)).toBe(
+      '?utm_source=ig&gclid=1&fbclid=2&genero=Mujer',
+    );
+    expect(escribirEstado(ESTADO_INICIAL, actual)).toBe('?utm_source=ig&gclid=1&fbclid=2');
+  });
   it('ignores unknown values', () => {
     const params = new URLSearchParams(
       'genero=X&marca=no-existe&familia=x&categoria=x&precio=1&orden=z&disponibles=2&destacados=si',

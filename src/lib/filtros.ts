@@ -117,8 +117,10 @@ export function leerEstado(params: URLSearchParams, opciones: OpcionesFiltros): 
   };
 }
 
-export function escribirEstado(e: EstadoFiltros): string {
-  const params = new URLSearchParams();
+// `actual` is the current query string: parameters that filters do not own are kept.
+export function escribirEstado(e: EstadoFiltros, actual = ''): string {
+  const params = new URLSearchParams(actual);
+  for (const campo of Object.keys(ESTADO_INICIAL)) params.delete(campo);
   for (const [campo, valor] of Object.entries(e)) {
     if (valor === ESTADO_INICIAL[campo as keyof EstadoFiltros]) continue;
     params.set(campo, valor === true ? '1' : String(valor));

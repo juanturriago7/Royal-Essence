@@ -125,8 +125,9 @@ export default function Filtros({ indice, opciones, numero, saludoBusqueda, tota
 
   function cambiar(cambios: Partial<EstadoFiltros>, historial: 'push' | 'replace' = 'push') {
     const nuevo = { ...estado, ...cambios };
-    const consulta = escribirEstado(nuevo);
-    if (consulta !== location.search) {
+    const consulta = escribirEstado(nuevo, location.search);
+    // Compared in the same encoding, so that a no-op adds no history entry.
+    if (consulta !== escribirEstado(estado, location.search)) {
       history[`${historial}State`](null, '', location.pathname + consulta + location.hash);
     }
     setEstado(nuevo);

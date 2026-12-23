@@ -221,3 +221,40 @@ test('si el filtro no carga, la rejilla aparece igualmente', async ({ page }) =>
   await expect(page.locator('#catalogo-rejilla')).toBeVisible({ timeout: 10_000 });
   await expect(buscador(page)).toBeDisabled();
 });
+
+for (const [consultaInicial, cambios] of [
+  ['?orden=precio-desc', { orden: 'precio-desc' }],
+  ['?genero=Hombre', { genero: 'Hombre' }],
+] as const) {
+  test(`volver de una ficha conserva la posición (${consultaInicial})`, async ({ page }) => {
+    await ir(page, `/perfumes/${consultaInicial}`);
+    await verProductos(page, cambios);
+    const slug = esperados(cambios)[30]!;
+    const enlace = page.locator(`[data-producto="${slug}"] a`);
+    await enlace.scrollIntoViewIfNeeded();
+    const antes = await page.evaluate(() => scrollY);
+    await enlace.evaluate((a: HTMLElement) => a.click());
+    await expect(page).toHaveURL(`/perfumes/${slug}/`);
+    await page.goBack();
+    await expect(buscador(page)).toBeEnabled();
+    await verProductos(page, cambios);
+    // Scroll restoration and anchoring can settle a few frames after the grid.
+    await page.waitForTimeout(1000);
+    expect(Math.abs((await page.evaluate(() => scrollY)) - antes)).toBeLessThanOrEqual(2);
+  });
+}
+
+test('filtrar conserva los parámetros de campaña', async ({ page }) => {
+  await ir(page, '/perfumes/?utm_source=ig&gclid=1&fbclid=2');
+  await genero(page, 'Mujer').check();
+  await expect.poll(() => consulta(page)).toBe('?utm_source=ig&gclid=1&fbclid=2&genero=Mujer');
+  await genero(page, 'Todos').check();
+  await expect.poll(() => consulta(page)).toBe('?utm_source=ig&gclid=1&fbclid=2');
+});
+
+test('un parámetro ajeno no oculta la rejilla', async ({ page }) => {
+  await page.route(/\/_astro\/Filtros[^/]*\.js(\?.*)?$/, (ruta) => ruta.abort());
+  await page.goto('/perfumes/?utm_source=ig', { waitUntil: 'domcontentloaded' });
+  // Instant check: a retrying assertion would pass once the 3 s fallback fires.
+  expect(await page.locator('#catalogo-rejilla').isVisible()).toBe(true);
+});

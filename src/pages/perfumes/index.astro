@@ -7,7 +7,7 @@ import Filtros from '../../islands/Filtros';
 import Base from '../../layouts/Base.astro';
 import { obtenerProductos } from '../../lib/catalogo';
 import { contenido, marca, tienda } from '../../lib/config';
-import { crearIndice, opcionesDe } from '../../lib/filtros';
+import { crearIndice, ESTADO_INICIAL, opcionesDe } from '../../lib/filtros';
 import { marcasDe } from '../../lib/productos';
 import { jsonLdMigas } from '../../lib/seo';
 
@@ -45,8 +45,9 @@ const migas = [
       />
     </div>
     {/* Hides the unfiltered grid until the island applies the URL, for 3 s at most. */}
-    <script is:inline>
-      if (location.search) {
+    <script define:vars={{ campos: Object.keys(ESTADO_INICIAL) }}>
+      const parametros = new URLSearchParams(location.search);
+      if (campos.some((campo) => parametros.has(campo))) {
         document.documentElement.classList.add('filtrando');
         setTimeout(() => document.documentElement.classList.remove('filtrando'), 3000);
       }
@@ -78,6 +79,10 @@ const migas = [
     font-family: var(--fuente-titulo);
     font-size: var(--texto-titulo);
     line-height: 1;
+  }
+  /* The island reorders the cards; scroll anchoring would follow them after Back. */
+  :global(#catalogo-rejilla) {
+    overflow-anchor: none;
   }
   :global(html.filtrando #catalogo-rejilla) {
     visibility: hidden;
