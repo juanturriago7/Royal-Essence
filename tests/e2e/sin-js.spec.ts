@@ -41,3 +41,10 @@ test('cada marca lista solo sus productos', async ({ page }) => {
     await expect(page.locator('[data-producto]')).toHaveCount(m.total);
   }
 });
+
+test('el catálogo no muestra controles que necesitan JavaScript', async ({ page }) => {
+  await page.goto('/perfumes/?genero=Mujer');
+  await expect(page.locator('[data-js]')).not.toHaveCount(0);
+  for (const control of await page.locator('[data-js]').all()) await expect(control).toBeHidden();
+  await expect(page.locator('[data-producto]:visible')).toHaveCount(productos.length);
+});

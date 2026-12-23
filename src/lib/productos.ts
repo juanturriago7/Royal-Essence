@@ -1,5 +1,6 @@
 // Pure helpers: must not import astro:content (tests run them in plain Node).
 import type { ProductoFuente, Variante } from './esquemas';
+import { normalizar } from './normalizar';
 
 export type DatosProducto = Omit<ProductoFuente, 'imagenes'>;
 export type Estado = 'Disponible' | 'Agotado' | 'Disponibilidad por confirmar';
@@ -18,12 +19,7 @@ export interface Miga {
 const lista = new Intl.ListFormat('es-CO');
 
 export function slugMarca(nombre: string): string {
-  return nombre
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+  return normalizar(nombre).replaceAll(' ', '-');
 }
 
 export function textoTamanos(variantes: Variante[]): string {

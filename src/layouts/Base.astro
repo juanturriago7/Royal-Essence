@@ -64,6 +64,13 @@ const canonica = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
     />
     <Font cssVariable="--fuente-texto" />
     <Font cssVariable="--fuente-mono" />
+    <noscript>
+      <style is:inline>
+        [data-js] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
     <slot name="head" />
   </head>
   <body>

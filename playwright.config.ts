@@ -3,9 +3,14 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: !!process.env['CI'],
+  // A loaded machine needs more than 30 s for the first cold page loads.
+  timeout: 60_000,
+  workers: process.env['CI'] ? 2 : 4,
   use: {
     baseURL: 'http://localhost:4321',
     browserName: 'chromium',
+    // Motion tests opt out with test.use({ contextOptions: { reducedMotion: 'no-preference' } }).
+    contextOptions: { reducedMotion: 'reduce' },
     ...(process.env['CI'] ? {} : { channel: 'chrome' }),
   },
   webServer: {

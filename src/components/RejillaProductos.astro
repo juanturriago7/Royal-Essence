@@ -6,9 +6,10 @@ interface Props {
   productos: Producto[];
   nivel?: 2 | 3;
   primeraVisible?: boolean;
+  id?: string;
 }
 
-const { productos, nivel = 2, primeraVisible = false } = Astro.props;
+const { productos, nivel = 2, primeraVisible = false, id } = Astro.props;
 
 function prioridad(i: number) {
   if (!primeraVisible || i > 3) return 'diferida';
@@ -16,9 +17,9 @@ function prioridad(i: number) {
 }
 ---
 
-<ul role="list">
+<ul role="list" id={id}>
   {productos.map((producto, i) => (
-    <li>
+    <li data-item={producto.slug}>
       <TarjetaProducto producto={producto} nivel={nivel} prioridad={prioridad(i)} />
     </li>
   ))}

@@ -3,9 +3,11 @@ import JsonLd from '../../components/JsonLd.astro';
 import Migas from '../../components/Migas.astro';
 import RejillaProductos from '../../components/RejillaProductos.astro';
 import TextoConfig from '../../components/TextoConfig.astro';
+import Filtros from '../../islands/Filtros';
 import Base from '../../layouts/Base.astro';
 import { obtenerProductos } from '../../lib/catalogo';
-import { contenido, marca } from '../../lib/config';
+import { contenido, marca, tienda } from '../../lib/config';
+import { crearIndice, opcionesDe } from '../../lib/filtros';
 import { marcasDe } from '../../lib/productos';
 import { jsonLdMigas } from '../../lib/seo';
 
@@ -28,11 +30,28 @@ const migas = [
           <TextoConfig texto={contenido['catalogo.titulo']} />
         </h1>
       </div>
-      <p class="total">
-        <span>{productos.length}</span> perfumes
+      <p class="total" id="catalogo-total" tabindex="-1" aria-live="polite" aria-atomic="true">
+        <span data-cuenta>{productos.length}</span> <span data-unidad>perfumes</span>
       </p>
     </div>
-    <RejillaProductos productos={productos} primeraVisible />
+    <div data-js>
+      <Filtros
+        client:load
+        indice={crearIndice(productos)}
+        opciones={opcionesDe(productos)}
+        numero={tienda.whatsapp.numero}
+        saludoBusqueda={tienda.whatsapp.saludoBusqueda}
+        total={productos.length}
+      />
+    </div>
+    {/* Hides the unfiltered grid until the island applies the URL, for 3 s at most. */}
+    <script is:inline>
+      if (location.search) {
+        document.documentElement.classList.add('filtrando');
+        setTimeout(() => document.documentElement.classList.remove('filtrando'), 3000);
+      }
+    </script>
+    <RejillaProductos id="catalogo-rejilla" productos={productos} primeraVisible />
   </div>
 </Base>
 
@@ -54,10 +73,13 @@ const migas = [
     color: var(--color-secundario);
     font-size: var(--texto-pequeno);
   }
-  .total span {
+  .total [data-cuenta] {
     color: var(--color-acento);
     font-family: var(--fuente-titulo);
     font-size: var(--texto-titulo);
     line-height: 1;
+  }
+  :global(html.filtrando #catalogo-rejilla) {
+    visibility: hidden;
   }
 </style>
