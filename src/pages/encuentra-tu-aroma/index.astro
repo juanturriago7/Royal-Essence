@@ -1,0 +1,63 @@
+---
+import JsonLd from '../../components/JsonLd.astro';
+import Migas from '../../components/Migas.astro';
+import TextoConfig from '../../components/TextoConfig.astro';
+import Recomendador from '../../islands/Recomendador';
+import Base from '../../layouts/Base.astro';
+import { contenido, marca, tienda } from '../../lib/config';
+import { jsonLdMigas } from '../../lib/seo';
+import { textoPlano } from '../../lib/textos';
+
+const migas = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Encuentra tu aroma', ruta: '/encuentra-tu-aroma/' },
+];
+---
+
+<Base
+  titulo={`Encuentra tu aroma | ${marca.nombre}`}
+  descripcion={textoPlano(contenido['recomendador.subtitulo'])}
+>
+  <JsonLd slot="head" datos={jsonLdMigas(migas, Astro.site!)} />
+  <div class="contenedor">
+    <Migas migas={migas} />
+    <div class="encabezado">
+      <h1>
+        <TextoConfig texto={contenido['recomendador.titulo']} />
+      </h1>
+      <p>
+        <TextoConfig texto={contenido['recomendador.subtitulo']} />
+      </p>
+    </div>
+    <noscript>
+      <p>
+        El recomendador necesita JavaScript. Puedes ver todos los perfumes en el
+        <a href="/perfumes/">catálogo</a>.
+      </p>
+    </noscript>
+    <div data-js>
+      <Recomendador
+        client:load
+        numero={tienda.whatsapp.numero}
+        saludoAsesoria={tienda.whatsapp.saludoAsesoria}
+      />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espacio-4);
+    margin-block: var(--espacio-4) var(--espacio-6);
+  }
+  h1 {
+    font-size: var(--texto-titulo);
+  }
+  .encabezado p {
+    color: var(--color-secundario);
+  }
+</style>

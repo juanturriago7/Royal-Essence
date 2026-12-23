@@ -1,0 +1,213 @@
+.Recomendador {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-4);
+}
+
+.Recomendador-paso {
+  width: 100%;
+  padding-bottom: var(--espacio-3);
+  border-bottom: 1px solid var(--color-elevado);
+}
+
+.Recomendador h2 {
+  font-size: var(--texto-titulo);
+}
+
+.Recomendador-detalle {
+  color: var(--color-secundario);
+  font-size: var(--texto-pequeno);
+}
+
+.Recomendador-opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--espacio-2);
+  width: 100%;
+}
+
+.Recomendador-opcion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  min-height: 4.5rem;
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  background: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.Recomendador-opcion:hover,
+.Recomendador-opcion[aria-pressed='true'] {
+  border-color: var(--color-acento);
+  background: var(--color-elevado);
+}
+
+.Recomendador-nombre {
+  font-weight: 600;
+}
+
+.Recomendador-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--espacio-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: var(--texto-pequeno);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.Recomendador button.boton {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.Recomendador-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espacio-3);
+  color: var(--color-secundario);
+  font-size: var(--texto-pequeno);
+}
+
+.Recomendador-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.Recomendador-resultados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(0.65rem, 1.6vw, 1.4rem);
+  width: 100%;
+}
+
+@media (min-width: 701px) {
+  .Recomendador-resultados {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.Recomendador-resultado {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  background: linear-gradient(var(--color-profundo), var(--color-superficie));
+}
+
+.Recomendador-resultado:hover {
+  border-color: var(--color-acento);
+}
+
+.Recomendador-foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.Recomendador-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Recomendador-estado {
+  position: absolute;
+  top: var(--espacio-2);
+  left: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  background: var(--color-fondo);
+  font-size: 0.75rem;
+}
+
+.Recomendador-datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: clamp(0.65rem, 1.2vw, 1rem);
+}
+
+.Recomendador-resultado h3 {
+  font-size: var(--texto-grande);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.Recomendador-resultado h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+/* The whole card is the link. */
+.Recomendador-resultado h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radio-tarjeta);
+}
+
+.Recomendador-resultado h3 a:focus-visible {
+  outline: none;
+}
+
+.Recomendador-resultado h3 a:focus-visible::after {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -3px;
+}
+
+.Recomendador-ml {
+  padding-top: var(--espacio-3);
+  font-size: var(--texto-pequeno);
+}
+
+.Recomendador-precio {
+  padding-top: var(--espacio-3);
+  border-top: 1px solid var(--color-borde);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+  font-weight: 600;
+}
+
+.Recomendador .Recomendador-agregar {
+  position: relative;
+  z-index: 1;
+  gap: var(--espacio-2);
+  width: 100%;
+  min-height: 44px;
+  margin-block: var(--espacio-2);
+  border-color: var(--color-borde);
+  color: var(--color-acento);
+  font-size: var(--texto-pequeno);
+}
+
+.Recomendador .Recomendador-agregar:hover {
+  border-color: var(--color-acento);
+}
+
+.Recomendador-porque {
+  margin-top: auto;
+  padding-top: var(--espacio-3);
+  border-top: 1px solid var(--color-borde);
+}

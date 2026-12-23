@@ -10,7 +10,13 @@ const conListas = productos.find((p) => p.notasSalida.length > 1 && p.ocasiones.
 const fichas = [conPrecio, dosTamanos, sinPrecio].flatMap((p) =>
   p ? [`/perfumes/${p.slug}/`] : [],
 );
-const rutas = new Set(['/', '/perfumes/', ...fichas, `/marcas/${slugMarca(productos[0]!.marca)}/`]);
+const rutas = new Set([
+  '/',
+  '/perfumes/',
+  '/encuentra-tu-aroma/',
+  ...fichas,
+  `/marcas/${slugMarca(productos[0]!.marca)}/`,
+]);
 
 for (const ruta of rutas) {
   test(`${ruta} es accesible y no se desborda`, async ({ page }) => {

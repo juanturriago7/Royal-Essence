@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import monograma from '../assets/marca/monograma.webp';
 import { marca } from '../lib/config';
 
-const enCatalogo = Astro.url.pathname === '/perfumes/';
+const actual = (ruta: string) => (Astro.url.pathname === ruta ? 'page' : undefined);
 ---
 
 <header class="cabecera">
@@ -15,8 +15,14 @@ const enCatalogo = Astro.url.pathname === '/perfumes/';
     <nav aria-label="Principal">
       <ul id="menu-principal" popover>
         <li>
-          <a href="/perfumes/" aria-current={enCatalogo ? 'page' : undefined}>
-            Catálogo
+          <a href="/perfumes/" aria-current={actual('/perfumes/')}>
+            {' '}
+            Catálogo{' '}
+          </a>
+        </li>
+        <li>
+          <a href="/encuentra-tu-aroma/" aria-current={actual('/encuentra-tu-aroma/')}>
+            Encuentra tu aroma
           </a>
         </li>
         <li>

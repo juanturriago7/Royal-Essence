@@ -142,6 +142,8 @@ export const esquemaContenido = z
     'hero.lead': texto,
     'hero.cta1': texto,
     'catalogo.titulo': texto,
+    'recomendador.titulo': texto,
+    'recomendador.subtitulo': texto,
     'footer.titulo': texto,
   })
   .catchall(texto);

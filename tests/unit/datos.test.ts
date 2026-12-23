@@ -74,13 +74,17 @@ describe('configuración', () => {
   it('rejects a carousel slug that is not in the catalog', () => {
     expect(crearEsquemaCarrusel(new Set(['otro'])).safeParse(carrusel).success).toBe(false);
   });
-  it.each(['hero.lead', 'hero.cta1', 'catalogo.titulo', 'footer.titulo'])(
-    'rejects content without the text %s',
-    (clave) => {
-      const sin = Object.fromEntries(Object.entries(contenidoJson).filter(([k]) => k !== clave));
-      expect(esquemaContenido.safeParse(sin).error?.issues[0]?.path).toEqual([clave]);
-    },
-  );
+  it.each([
+    'hero.lead',
+    'hero.cta1',
+    'catalogo.titulo',
+    'recomendador.titulo',
+    'recomendador.subtitulo',
+    'footer.titulo',
+  ])('rejects content without the text %s', (clave) => {
+    const sin = Object.fromEntries(Object.entries(contenidoJson).filter(([k]) => k !== clave));
+    expect(esquemaContenido.safeParse(sin).error?.issues[0]?.path).toEqual([clave]);
+  });
   it('keeps unknown policies empty', () => {
     expect(tienda.whatsapp.numero).toMatch(/^57/);
     expect(Object.values(tienda.condiciones)).not.toContain('');

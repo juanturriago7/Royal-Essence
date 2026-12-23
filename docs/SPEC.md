@@ -86,11 +86,11 @@ No usar rutas con `#/` para contenido indexable.
 Aceptación: con JavaScript desactivado se ven nombre, precio, descripción e imagen de cualquier producto.
 
 ### Fase 2. Catálogo y compra
-- [ ] Buscador, orden y filtros con estado en la URL.
-- [ ] Si a un producto le falta familia olfativa, no desaparece sin aviso del recomendador ni de los filtros.
-- [ ] Bolsa persistente, promociones calculadas y mensaje de WhatsApp con referencia, cantidad y subtotal.
-- [ ] Datos de ciudad y costo de envío antes de abrir WhatsApp.
-- [ ] Botón "Agregar" fijo en la ficha móvil.
+- [x] Buscador, orden y filtros con estado en la URL.
+- [x] Si a un producto le falta familia olfativa, no desaparece sin aviso del recomendador ni de los filtros.
+- [x] Bolsa persistente, promociones calculadas y mensaje de WhatsApp con referencia, cantidad y subtotal.
+- [x] Datos de ciudad y costo de envío antes de abrir WhatsApp.
+- [x] Botón "Agregar" fijo en la ficha móvil.
 
 Aceptación: del catálogo al mensaje de WhatsApp en 3 toques o menos, a 390 px de ancho.
 

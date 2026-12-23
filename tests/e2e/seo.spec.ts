@@ -6,6 +6,7 @@ const sitio = 'http://localhost:4321';
 const rutas = [
   '/',
   '/perfumes/',
+  '/encuentra-tu-aroma/',
   ...productos.map((p) => `/perfumes/${p.slug}/`),
   ...marcasDe(productos).map((m) => `/marcas/${m.slug}/`),
 ];
@@ -52,6 +53,7 @@ async function jsonLd(page: Page) {
 const tipos: [string, string[]][] = [
   ['/', ['Store']],
   ['/perfumes/', ['BreadcrumbList']],
+  ['/encuentra-tu-aroma/', ['BreadcrumbList']],
   [`/marcas/${slugMarca(productos[0]!.marca)}/`, ['BreadcrumbList']],
 ];
 if (conPrecio) tipos.push([`/perfumes/${conPrecio.slug}/`, ['BreadcrumbList', 'Product']]);
