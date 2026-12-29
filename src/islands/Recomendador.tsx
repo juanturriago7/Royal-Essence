@@ -61,10 +61,6 @@ export default function Recomendador({ numero, saludoAsesoria }: Props) {
   const pregunta = PREGUNTAS[paso];
 
   useEffect(() => setListo(true), []);
-  // Only once the visitor starts answering.
-  useEffect(() => {
-    if (paso > 0) void cargarCatalogo();
-  }, [paso]);
   useEffect(() => {
     if (enfocar.current) titulo.current?.focus();
     enfocar.current = false;
@@ -79,6 +75,9 @@ export default function Recomendador({ numero, saludoAsesoria }: Props) {
     const nuevas = [...elegidas];
     nuevas[paso] = valor;
     setElegidas(nuevas);
+    // Requested in the click, not in an effect: the results never render a stale error
+    // that a late request then replaces.
+    void cargarCatalogo();
     ir(paso + 1);
   }
 
