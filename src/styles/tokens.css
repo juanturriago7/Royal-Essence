@@ -1,0 +1,33 @@
+:root {
+  --color-fondo: #080808;
+  --color-profundo: #151310;
+  --color-superficie: #1b1916;
+  --color-elevado: #27231e;
+  --color-texto: #f6f1e8;
+  --color-secundario: #c1b8aa;
+  --color-acento: #dfb771;
+  --color-ambar: #ba7937;
+  --color-marfil: #f5e8d0;
+  --color-borde: #433b30;
+
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2rem;
+  --espacio-7: 3rem;
+  --espacio-8: 4.5rem;
+
+  --radio-tarjeta: 8px;
+  --radio-control: 2px;
+  --ancho-maximo: 1330px;
+  --margen: clamp(1rem, 3.4vw, 3rem);
+
+  --texto-etiqueta: 0.72rem;
+  --texto-pequeno: 0.85rem;
+  --texto-base: clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+  --texto-grande: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --texto-titulo: clamp(2.1rem, 1.5rem + 2.6vw, 3.75rem);
+  --texto-display: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+}

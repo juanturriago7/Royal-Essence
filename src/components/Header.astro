@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets';
+import monograma from '../assets/marca/monograma.webp';
+import { marca } from '../lib/config';
+
+const actual = (ruta: string) => (Astro.url.pathname === ruta ? 'page' : undefined);
+---
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="logo" href="/" aria-label={`${marca.nombre}, inicio`}>
+      <Image src={monograma} alt="" width={40} densities={[1, 2]} loading="eager" />
+      <span>{marca.nombre}</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul id="menu-principal" popover>
+        <li>
+          <a href="/perfumes/" aria-current={actual('/perfumes/')}>
+            {' '}
+            Catálogo{' '}
+          </a>
+        </li>
+        <li>
+          <a href="/encuentra-tu-aroma/" aria-current={actual('/encuentra-tu-aroma/')}>
+            Encuentra tu aroma
+          </a>
+        </li>
+        <li>
+          <a href="#visitanos">Visítanos</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="iconos">
+      <a class="icono" href="/perfumes/?favoritos=1" aria-label="Favoritos" data-js>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20Z"></path>
+        </svg>
+      </a>
+      <button type="button" class="icono" data-js data-abrir-bolsa aria-label="Bolsa, 0 productos">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5.500 8h13l-1 12h-11ZM9 10V7a3 3 0 0 1 6 0v3"></path>
+        </svg>
+        <span class="contador" data-contador-bolsa hidden>
+          0
+        </span>
+      </button>
+      <button type="button" class="icono menu" popovertarget="menu-principal" aria-label="Menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h16M4 15h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid var(--color-elevado);
+    background: rgb(8 8 8 / 0.94);
+    backdrop-filter: blur(10px);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-2);
+    min-height: 4.75rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .logo {
+    gap: var(--espacio-3);
+    color: var(--color-acento);
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.15rem, 0.8rem + 1.4vw, 1.65rem);
+    font-variant: small-caps;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .logo :global(img) {
+    width: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  }
+  .iconos {
+    display: flex;
+  }
+  .icono {
+    position: relative;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    cursor: pointer;
+  }
+  .icono:hover {
+    color: var(--color-acento);
+  }
+  button.icono {
+    display: inline-flex;
+    align-items: center;
+  }
+  svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+  }
+  .contador {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.1rem;
+    min-width: 1.15rem;
+    padding-inline: 0.2rem;
+    border-radius: 1rem;
+    background: var(--color-acento);
+    color: var(--color-fondo);
+    font-family: var(--fuente-mono);
+    font-size: 0.7rem;
+    line-height: 1.15rem;
+    text-align: center;
+  }
+  .contador[hidden] {
+    display: none;
+  }
+  @media (max-width: 900.98px) {
+    ul[popover] {
+      position: fixed;
+      inset: 4.75rem 0 auto;
+      width: 100%;
+      margin: 0;
+      padding: var(--espacio-2) var(--margen) var(--espacio-4);
+      border: 0;
+      border-bottom: 1px solid var(--color-borde);
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+    nav a {
+      width: 100%;
+    }
+  }
+  @media (min-width: 901px) {
+    ul[popover] {
+      position: static;
+      display: flex;
+      gap: clamp(0.75rem, 3vw, 2.5rem);
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      color: inherit;
+    }
+    .menu,
+    button.menu {
+      display: none;
+    }
+  }
+  @media (max-width: 420px) {
+    .logo {
+      gap: var(--espacio-2);
+      white-space: normal;
+    }
+    .logo span {
+      width: min-content;
+    }
+  }
+  nav a {
+    font-size: var(--texto-pequeno);
+    font-weight: 500;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--color-acento);
+  }
+</style>

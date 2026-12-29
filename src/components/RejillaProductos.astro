@@ -1,0 +1,44 @@
+---
+import type { Producto } from '../lib/catalogo';
+import TarjetaProducto from './TarjetaProducto.astro';
+
+interface Props {
+  productos: Producto[];
+  nivel?: 2 | 3;
+  primeraVisible?: boolean;
+  id?: string;
+}
+
+const { productos, nivel = 2, primeraVisible = false, id } = Astro.props;
+
+function prioridad(i: number) {
+  if (!primeraVisible || i > 3) return 'diferida';
+  return i === 0 ? 'alta' : 'normal';
+}
+---
+
+<ul role="list" id={id}>
+  {productos.map((producto, i) => (
+    <li data-item={producto.slug}>
+      <TarjetaProducto producto={producto} nivel={nivel} prioridad={prioridad(i)} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.65rem, 1.6vw, 1.4rem);
+  }
+  @media (min-width: 701px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1101px) {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

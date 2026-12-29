@@ -1,0 +1,91 @@
+{
+  "portada": "afnan-supremacy-collector-s-edition-pour-homme",
+  "productos": {
+    "afnan-supremacy-collector-s-edition-pour-homme": {
+      "tono": "#8A6A3C",
+      "recorte": "afnan-supremacy-collector-s-edition-pour-homme.webp",
+      "ancho": 441,
+      "alto": 799
+    },
+    "lattafa-khamrah": {
+      "tono": "#995F31",
+      "recorte": "lattafa-khamrah.webp",
+      "ancho": 602,
+      "alto": 791
+    },
+    "lattafa-yara": {
+      "tono": "#8A6A3C",
+      "recorte": "lattafa-yara.webp",
+      "ancho": 346,
+      "alto": 788
+    },
+    "rasasi-hawas-ice": {
+      "tono": "#486F99",
+      "recorte": "rasasi-hawas-ice.webp",
+      "ancho": 452,
+      "alto": 788
+    },
+    "orientica-amber-rouge": {
+      "tono": "#995031",
+      "recorte": "orientica-amber-rouge.webp",
+      "ancho": 379,
+      "alto": 788
+    },
+    "afnan-9pm": {
+      "tono": "#8A6A3C",
+      "recorte": "afnan-9pm.webp",
+      "ancho": 325,
+      "alto": 780
+    },
+    "maison-alhambra-delilah": {
+      "tono": "#995862",
+      "recorte": "maison-alhambra-delilah.webp",
+      "ancho": 510,
+      "alto": 788
+    },
+    "armaf-odyssey-mandarin-sky": {
+      "tono": "#529499",
+      "recorte": "armaf-odyssey-mandarin-sky.webp",
+      "ancho": 569,
+      "alto": 800
+    },
+    "al-haramain-amber-oud": {
+      "tono": "#996E40",
+      "recorte": "al-haramain-amber-oud.webp",
+      "ancho": 461,
+      "alto": 800
+    },
+    "lattafa-asad": {
+      "tono": "#998654",
+      "recorte": "lattafa-asad.webp",
+      "ancho": 351,
+      "alto": 806
+    },
+    "lattafa-eclaire": {
+      "tono": "#997A5E",
+      "recorte": "lattafa-eclaire.webp",
+      "ancho": 284,
+      "alto": 789
+    }
+  },
+  "ofertas": {
+    "lattafa-khamrah-qahwa": {
+      "tono": "#997031",
+      "recorte": "lattafa-khamrah-qahwa.webp",
+      "ancho": 603,
+      "alto": 804
+    },
+    "afnan-9am-dive": {
+      "tono": "#5B7699",
+      "recorte": "afnan-9am-dive.webp",
+      "ancho": 322,
+      "alto": 786
+    },
+    "afnan-9pm-rebel": {
+      "tono": "#993A3B",
+      "recorte": "afnan-9pm-rebel.webp",
+      "ancho": 958,
+      "alto": 1000
+    }
+  }
+}

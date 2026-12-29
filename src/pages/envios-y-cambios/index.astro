@@ -1,0 +1,40 @@
+---
+import DocumentoLegal from '../../components/DocumentoLegal.astro';
+import { marca, tienda } from '../../lib/config';
+import { formatearPrecio } from '../../lib/precios';
+
+const { envios, cambios, garantia } = tienda.condiciones;
+const { tarifas } = tienda.envios;
+---
+
+<DocumentoLegal
+  titulo="Envíos y cambios"
+  descripcion={`Envíos, cambios y garantía de los pedidos de ${marca.nombre}.`}
+  ruta="/envios-y-cambios/"
+>
+  {envios ? (
+    <>
+      <h2>Envíos</h2>
+      <p data-campo="envios">{envios}</p>
+    </>
+  ) : (
+    <>
+      <h2>Costo</h2>
+      <p data-campo="costo">
+        {tarifas.length > 0
+          ? tarifas.map((t) => `${t.ciudad}: ${formatearPrecio(t.costo)}`).join('\n')
+          : 'Por confirmar'}
+      </p>
+      <h2>Cobertura</h2>
+      <p data-campo="cobertura">Por confirmar</p>
+      <h2>Tiempos</h2>
+      <p data-campo="tiempos">Por confirmar</p>
+    </>
+  )}
+
+  <h2>Cambios</h2>
+  <p data-campo="cambios">{cambios ?? 'Por confirmar'}</p>
+
+  <h2>Garantía</h2>
+  <p data-campo="garantia">{garantia ?? 'Por confirmar'}</p>
+</DocumentoLegal>

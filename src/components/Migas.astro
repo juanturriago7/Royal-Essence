@@ -1,0 +1,56 @@
+---
+import type { Miga } from '../lib/productos';
+
+interface Props {
+  migas: Miga[];
+}
+
+const { migas } = Astro.props;
+---
+
+<nav aria-label="Ruta de navegación">
+  <ol>
+    {migas.map((miga, i) => (
+      <li>
+        {i < migas.length - 1 ? (
+          <a href={miga.ruta}>{miga.nombre}</a>
+        ) : (
+          <span aria-current="page">{miga.nombre}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+  li + li::before {
+    content: '/';
+    content: '/' / '';
+    margin-inline: var(--espacio-3);
+    color: var(--color-borde);
+  }
+  a,
+  span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  a {
+    justify-content: center;
+    min-width: 2.75rem;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-acento);
+  }
+  span {
+    color: var(--color-texto);
+  }
+</style>

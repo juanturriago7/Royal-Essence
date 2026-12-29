@@ -1,0 +1,89 @@
+---
+import { contenido, tienda } from '../lib/config';
+import TextoConfig from './TextoConfig.astro';
+
+const { calle, ciudad, pais } = tienda.direccion;
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${calle}, ${ciudad}, ${pais}`)}`;
+---
+
+<section id="confianza" class="seccion contenedor" aria-labelledby="confianza-titulo">
+  <div class="bloque">
+    <div>
+      <p class="etiqueta">Nosotros</p>
+      <h2 id="confianza-titulo" class="titulo-seccion">
+        <TextoConfig texto={contenido['nosotros.titulo']} />
+      </h2>
+    </div>
+    <p class="texto">{contenido['nosotros.texto']}</p>
+  </div>
+
+  <div class="bloque">
+    <div>
+      <p class="etiqueta">Tienda física</p>
+      <h2 class="titulo-seccion">
+        <TextoConfig texto={contenido['visita.titulo']} />
+      </h2>
+      <p class="texto">{contenido['visita.texto']}</p>
+    </div>
+    <div class="tarjeta">
+      <address>
+        <span class="calle">{calle}</span>
+        {ciudad}, {pais}
+      </address>
+      <p class="texto">{tienda.contacto.horario ?? 'Escríbenos para confirmar el horario'}</p>
+      <a class="boton" href={mapa} rel="noopener">
+        Cómo llegar
+      </a>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <h2 class="titulo-seccion">Envíos</h2>
+    <p class="texto">
+      {tienda.condiciones.envios ??
+        'Nos dices tu ciudad al pedir y un asesor te confirma el costo y el tiempo'}
+    </p>
+  </div>
+</section>
+
+<style>
+  .bloque {
+    display: grid;
+    gap: var(--espacio-4);
+    padding-block: var(--espacio-7);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  .bloque:first-child {
+    padding-top: 0;
+  }
+  @media (min-width: 900px) {
+    .bloque {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--espacio-8);
+      align-items: center;
+    }
+  }
+  .texto {
+    margin-top: var(--espacio-3);
+    color: var(--color-secundario);
+  }
+  .tarjeta {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-3);
+    padding: var(--espacio-6) var(--espacio-4);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--color-superficie);
+    text-align: center;
+  }
+  address {
+    font-style: normal;
+  }
+  .calle {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-size: var(--texto-titulo);
+    line-height: 1.1;
+  }
+</style>

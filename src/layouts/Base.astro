@@ -1,0 +1,103 @@
+---
+import { Font } from 'astro:assets';
+import og from '../assets/marca/og.jpg';
+import Consentimiento from '../components/Consentimiento.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Bolsa from '../islands/Bolsa';
+import { marca, tienda } from '../lib/config';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  noindex?: boolean;
+  imagen?: { url: string; ancho: number; alto: number; alt: string };
+  tipo?: 'website' | 'product';
+}
+
+const {
+  titulo,
+  descripcion,
+  noindex = false,
+  imagen = {
+    url: new URL(og.src, Astro.site).href,
+    ancho: og.width,
+    alto: og.height,
+    alt: `${marca.nombre}, ${marca.descriptor}`,
+  },
+  tipo = 'website',
+} = Astro.props;
+const canonica = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {canonica && <meta property="og:url" content={canonica} />}
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={marca.nombre} />
+    <meta property="og:image" content={imagen.url} />
+    <meta property="og:image:width" content={String(imagen.ancho)} />
+    <meta property="og:image:height" content={String(imagen.alto)} />
+    <meta property="og:image:alt" content={imagen.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {(noindex || !__INDEXABLE__) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font
+      cssVariable="--fuente-titulo"
+      preload={[
+        { weight: '500', style: 'normal' },
+        { weight: '500', style: 'italic' },
+        { weight: '600', style: 'normal' },
+      ]}
+    />
+    <Font cssVariable="--fuente-texto" />
+    <Font cssVariable="--fuente-mono" />
+    <noscript>
+      <style is:inline>
+        [data-js] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">
+      Saltar al contenido
+    </a>
+    <Consentimiento />
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <div data-js>
+      <Bolsa
+        client:idle
+        numero={tienda.whatsapp.numero}
+        saludo={tienda.whatsapp.saludo}
+        cierre={tienda.whatsapp.cierre}
+        marca={marca.nombre}
+        ciudadPrincipal={tienda.direccion.ciudad}
+        tarifas={tienda.envios.tarifas}
+      />
+    </div>
+    <script>
+      import '../scripts/tienda';
+    </script>
+  </body>
+</html>

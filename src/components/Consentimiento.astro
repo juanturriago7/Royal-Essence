@@ -1,0 +1,140 @@
+---
+import { medicion } from '../lib/config';
+---
+
+<section
+  class="consentimiento"
+  aria-label="Cookies"
+  tabindex="-1"
+  data-consentimiento
+  data-gtm={medicion.gtmId ?? 'ninguno'}
+  hidden
+>
+  <div class="contenedor">
+    <p>
+      Usamos cookies de medición y publicidad solo si las aceptas.
+      <a href="/privacidad/">Privacidad</a>
+    </p>
+    <div class="acciones">
+      <button type="button" class="boton boton--borde" data-decidir="aceptado">
+        Aceptar
+      </button>
+      <button type="button" class="boton boton--borde" data-decidir="rechazado">
+        Rechazar
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { activarMedicion, ID_GTM, medicionActiva, retirarMedicion } from '../lib/medicion';
+  import { $consentimiento } from '../stores/consentimiento';
+
+  const aviso = document.querySelector<HTMLElement>('[data-consentimiento]')!;
+  const id = aviso.dataset['gtm']!;
+  const preferencias = document.querySelector<HTMLElement>('[data-preferencias]');
+  let abiertoDesde: HTMLElement | null = null;
+
+  // Keeps the end of the page, and whatever gets the focus, clear of the banner.
+  function reservar() {
+    const alto = aviso.offsetHeight;
+    const total = alto ? `calc(var(--alto-barra, 0px) + ${alto}px)` : '';
+    document.body.style.paddingBottom = total;
+    document.documentElement.style.scrollPaddingBottom = total;
+  }
+
+  function mostrar(visible: boolean) {
+    aviso.hidden = !visible;
+  }
+
+  function iniciar() {
+    if (preferencias) preferencias.hidden = false;
+    $consentimiento.subscribe((decision) => {
+      if (decision === 'aceptado') activarMedicion(id);
+      // A loaded tag cannot be unloaded: start over without it.
+      else if (medicionActiva()) {
+        retirarMedicion();
+        location.reload();
+      }
+      mostrar(decision === '');
+    });
+    new ResizeObserver(reservar).observe(aviso);
+
+    preferencias?.addEventListener('click', () => {
+      abiertoDesde = preferencias;
+      mostrar(true);
+      aviso.focus();
+    });
+    for (const boton of aviso.querySelectorAll<HTMLElement>('[data-decidir]')) {
+      boton.addEventListener('click', () => {
+        mostrar(false);
+        // The button that had the focus is gone: do not drop it on the body.
+        (abiertoDesde ?? document.getElementById('contenido'))?.focus({ preventScroll: true });
+        abiertoDesde = null;
+        $consentimiento.set(boton.dataset['decidir'] as 'aceptado' | 'rechazado');
+      });
+    }
+    document.addEventListener('focusin', (e) => {
+      const el = e.target as HTMLElement;
+      if (aviso.hidden || aviso.contains(el) || el.closest('dialog, header, .barra-compra')) return;
+      if (!el.matches(':focus-visible')) return;
+      if (el.getBoundingClientRect().bottom > aviso.getBoundingClientRect().top) {
+        el.scrollIntoView({ block: 'center' });
+      }
+    });
+  }
+
+  // Without a container ID there is nothing to consent to.
+  if (ID_GTM.test(id)) iniciar();
+</script>
+
+<style>
+  .consentimiento {
+    position: fixed;
+    z-index: 10;
+    right: 0;
+    bottom: var(--alto-barra, 0px);
+    left: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-block: var(--espacio-3);
+    border-top: 1px solid var(--color-acento);
+    background: var(--color-superficie);
+    font-size: var(--texto-pequeno);
+  }
+  /* Never decided on unseen: it waits while the home entrance covers it. */
+  :global(html.entrada) .consentimiento {
+    animation: espera 1.8s;
+  }
+  @keyframes espera {
+    from,
+    to {
+      visibility: hidden;
+    }
+  }
+  .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-2) var(--espacio-5);
+  }
+  p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: var(--espacio-2);
+    color: var(--color-acento);
+  }
+  .acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espacio-3);
+    width: min(100%, 20rem);
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

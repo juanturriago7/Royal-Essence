@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import monograma from '../assets/marca/monograma.webp';
+
+interface Props {
+  // The script has to run from the head, before anything is painted.
+  parte: 'guion' | 'capa';
+}
+
+const { parte } = Astro.props;
+---
+
+{parte === 'guion' ? (
+  <script is:inline>
+    (() => {
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          if (localStorage.getItem('re:entrada') !== null) return;
+          localStorage.setItem('re:entrada', '1');
+        } catch {
+          // Blocked storage: the entrance may show again.
+        }
+        const clases = document.documentElement.classList;
+        clases.add('entrada');
+        const enCapa = (e) => e.target instanceof Element && e.target.closest('[data-entrada]');
+        const oyentes = {
+          keydown: () => quitar(),
+          wheel: () => quitar(),
+          scroll: () => quitar(),
+          // A press on the veil waits for its click: hiding the veil now would hand
+          // that click to whatever is underneath.
+          pointerdown: (e) => enCapa(e) || quitar(),
+          click: () => quitar(),
+          pointercancel: () => quitar(),
+          animationend: (e) => e.target.matches('[data-entrada]') && quitar(),
+        };
+        function quitar() {
+          clases.remove('entrada');
+          for (const tipo in oyentes) removeEventListener(tipo, oyentes[tipo]);
+        }
+        // No capture: the carousel's own scroll must not count.
+        for (const tipo in oyentes) addEventListener(tipo, oyentes[tipo], { passive: true });
+      } catch {
+        // The page works without the entrance.
+      }
+    })();
+  </script>
+) : (
+  <div class="capa" data-entrada aria-hidden="true">
+    <span class="arco" />
+    <Image src={monograma} alt="" width={120} densities={[1, 2]} loading="eager" />
+  </div>
+)}
+
+<style>
+  .capa {
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--color-fondo);
+    /* It takes taps only while its animation shows it: a hidden box gets none,
+       so the page is never blocked, with or without the script. */
+    cursor: pointer;
+    visibility: hidden;
+  }
+  .capa > :global(*) {
+    grid-area: 1 / 1;
+  }
+  .arco {
+    width: min(72vw, 20rem);
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-top-color: var(--color-acento);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 8px var(--color-ambar));
+  }
+  :global(html.entrada) .capa {
+    animation: velo 1.8s ease-in forwards;
+  }
+  :global(html.entrada) .arco {
+    animation: giro 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  :global(html.entrada) .capa > :global(img) {
+    animation: aparece 0.9s ease-out both;
+  }
+  @keyframes velo {
+    0% {
+      visibility: visible;
+      opacity: 1;
+    }
+    75% {
+      visibility: visible;
+      opacity: 1;
+    }
+    100% {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+  @keyframes giro {
+    from {
+      opacity: 0;
+      transform: rotate(-140deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+</style>

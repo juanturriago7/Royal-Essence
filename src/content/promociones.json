@@ -1,0 +1,79 @@
+[
+  {
+    "id": "dia-noche",
+    "muestra": true,
+    "aprobada": false,
+    "titulo": "Día y noche",
+    "texto": "9AM Dive para empezar el día. 9PM para cuando cambian los planes.",
+    "accion": "Agregar el dúo",
+    "referencias": [
+      {
+        "ref": "RE-078",
+        "perfume": "9AM Dive"
+      },
+      {
+        "ref": "RE-077",
+        "perfume": "9PM"
+      }
+    ],
+    "desde": null,
+    "hasta": null,
+    "cupos": null,
+    "limitePorBolsa": 1,
+    "condiciones": null,
+    "tipo": "comboFijo",
+    "total": 339000
+  },
+  {
+    "id": "arma-duo",
+    "muestra": true,
+    "aprobada": false,
+    "titulo": "Arma tu dúo",
+    "texto": "Elige dos fragancias distintas y recibe un {porcentaje} % en la de menor precio.",
+    "accion": "Elegir mis dos perfumes",
+    "referencias": [
+      {
+        "ref": "RE-019",
+        "perfume": "Khamrah"
+      },
+      {
+        "ref": "RE-081",
+        "perfume": "9PM Rebel"
+      },
+      {
+        "ref": "RE-084",
+        "perfume": "Supremacy Collector's Edition"
+      }
+    ],
+    "desde": null,
+    "hasta": null,
+    "cupos": null,
+    "limitePorBolsa": 1,
+    "condiciones": null,
+    "tipo": "porcentajeMenor",
+    "cantidad": 2,
+    "distintas": true,
+    "porcentaje": 15
+  },
+  {
+    "id": "seleccion",
+    "muestra": true,
+    "aprobada": false,
+    "titulo": "Selección de la casa",
+    "texto": "Khamrah Qahwa, de Lattafa. Descubre la selección de esta edición.",
+    "accion": "Descubrir Khamrah Qahwa",
+    "referencias": [
+      {
+        "ref": "RE-020",
+        "perfume": "Khamrah Qahwa"
+      }
+    ],
+    "desde": null,
+    "hasta": null,
+    "cupos": null,
+    "limitePorBolsa": 1,
+    "condiciones": null,
+    "tipo": "porcentajeUnidad",
+    "porcentaje": 10
+  }
+]

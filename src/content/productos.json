@@ -1,0 +1,5296 @@
+[
+  {
+    "id": "afnan-supremacy-collector-s-edition-pour-homme",
+    "slug": "afnan-supremacy-collector-s-edition-pour-homme",
+    "marca": "Afnan",
+    "nombre": "Supremacy Collector's Edition",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Frutal y amaderado, con mucha proyección.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Noche"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-supremacy-collector-s-edition-pour-homme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-SUPREMACY-COLLECTOR-S-EDITION-POUR-HOMME-100",
+        "ref": "RE-084",
+        "ml": 100,
+        "precio": 300000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 1,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-khamrah",
+    "slug": "lattafa-khamrah",
+    "marca": "Lattafa",
+    "nombre": "Khamrah",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Canela y dátil sobre un fondo de vainilla y benjuí. Dulce, especiado y envolvente, pensado para la noche.",
+    "notasSalida": [
+      "Canela",
+      "Nuez moscada",
+      "Bergamota"
+    ],
+    "notasCorazon": [
+      "Dátil",
+      "Praliné",
+      "Nardo"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Haba tonka",
+      "Benjuí"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-khamrah.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-KHAMRAH-100",
+        "ref": "RE-019",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 2,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-yara",
+    "slug": "lattafa-yara",
+    "marca": "Lattafa",
+    "nombre": "Yara",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Orquídea y frutas tropicales con un fondo cremoso de vainilla. Suave, dulce y muy fácil de llevar.",
+    "notasSalida": [
+      "Orquídea",
+      "Heliotropo",
+      "Mandarina"
+    ],
+    "notasCorazon": [
+      "Frutas tropicales",
+      "Acorde gourmand"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Almizcle",
+      "Sándalo"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-yara.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-YARA-100",
+        "ref": "RE-028",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 3,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-ice",
+    "slug": "rasasi-hawas-ice",
+    "marca": "Rasasi",
+    "nombre": "Hawas Ice",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Acuática",
+    "descripcion": "Manzana helada y cítricos con anís estrellado sobre musgo y ámbar. Frío, frutal y veraniego.",
+    "notasSalida": [
+      "Manzana",
+      "Bergamota",
+      "Limón",
+      "Anís estrellado"
+    ],
+    "notasCorazon": [
+      "Ciruela",
+      "Flor de azahar",
+      "Cardamomo"
+    ],
+    "notasFondo": [
+      "Musgo",
+      "Madera de deriva",
+      "Ámbar",
+      "Almizcle"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Oficina"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-ice.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-ICE-100",
+        "ref": "RE-114",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 4,
+    "fotoPendiente": false
+  },
+  {
+    "id": "orientica-amber-rouge",
+    "slug": "orientica-amber-rouge",
+    "marca": "Orientica",
+    "nombre": "Amber Rouge",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Azafrán y jazmín sobre maderas ambaradas y resinas. Dulce, aireado y con mucha estela.",
+    "notasSalida": [
+      "Azafrán",
+      "Jazmín"
+    ],
+    "notasCorazon": [
+      "Madera ambarada",
+      "Ámbar gris"
+    ],
+    "notasFondo": [
+      "Resina de abeto",
+      "Cedro"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/orientica-amber-rouge.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ORIENTICA-AMBER-ROUGE-80",
+        "ref": "RE-141",
+        "ml": 80,
+        "precio": 290000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 5,
+    "fotoPendiente": false
+  },
+  {
+    "id": "afnan-9pm",
+    "slug": "afnan-9pm",
+    "marca": "Afnan",
+    "nombre": "9PM",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Manzana y canela con lavanda sobre vainilla y haba tonka. Dulce, cálido y hecho para salir.",
+    "notasSalida": [
+      "Manzana",
+      "Canela",
+      "Lavanda",
+      "Bergamota"
+    ],
+    "notasCorazon": [
+      "Flor de azahar",
+      "Lirio de los valles"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Haba tonka",
+      "Ámbar",
+      "Pachulí"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-9pm.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-9PM-100",
+        "ref": "RE-077",
+        "ml": 100,
+        "precio": 184000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 6,
+    "fotoPendiente": false
+  },
+  {
+    "id": "maison-alhambra-delilah",
+    "slug": "maison-alhambra-delilah",
+    "marca": "Maison Alhambra",
+    "nombre": "Delilah",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Floral",
+    "descripcion": "Lichi y ruibarbo sobre rosa turca y peonía, con un fondo de almizcle y cachemira. Floral, frutal y romántico.",
+    "notasSalida": [
+      "Lichi",
+      "Ruibarbo",
+      "Bergamota",
+      "Nuez moscada"
+    ],
+    "notasCorazon": [
+      "Rosa turca",
+      "Peonía",
+      "Vainilla"
+    ],
+    "notasFondo": [
+      "Cachemira",
+      "Almizcle",
+      "Incienso",
+      "Vetiver"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/maison-alhambra-delilah.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MAISON-ALHAMBRA-DELILAH-100",
+        "ref": "RE-129",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 7,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-mandarin-sky",
+    "slug": "armaf-odyssey-mandarin-sky",
+    "marca": "Armaf",
+    "nombre": "Odyssey Mandarin Sky Limited Edition",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Cítrica",
+    "descripcion": "Mandarina y naranja con un corazón de caramelo y haba tonka. Cítrico, dulce y alegre.",
+    "notasSalida": [
+      "Mandarina",
+      "Naranja",
+      "Azafrán",
+      "Salvia"
+    ],
+    "notasCorazon": [
+      "Caramelo",
+      "Haba tonka",
+      "Tagete"
+    ],
+    "notasFondo": [
+      "Ambroxan",
+      "Cedro",
+      "Vetiver"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-mandarin-sky.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-MANDARIN-SKY-100",
+        "ref": "RE-001",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 8,
+    "fotoPendiente": false
+  },
+  {
+    "id": "al-haramain-amber-oud",
+    "slug": "al-haramain-amber-oud",
+    "marca": "Al Haramain",
+    "nombre": "Amber Oud",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Melón y piña sobre vainilla y almizcle. Afrutado, dulce y de estela amplia.",
+    "notasSalida": [
+      "Bergamota",
+      "Notas verdes"
+    ],
+    "notasCorazon": [
+      "Melón",
+      "Piña",
+      "Ámbar"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Almizcle",
+      "Maderas"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita",
+      "Evento especial"
+    ],
+    "alias": [
+      "al-haramain-amber-oud-gold-edition"
+    ],
+    "busqueda": "gold edition",
+    "imagenes": [
+      "../assets/productos/al-haramain-amber-oud.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AL-HARAMAIN-AMBER-OUD-60",
+        "ref": "RE-145",
+        "ml": 60,
+        "precio": 195000,
+        "disponible": true
+      },
+      {
+        "sku": "AL-HARAMAIN-AMBER-OUD-100",
+        "ref": "RE-146",
+        "ml": 100,
+        "precio": 254000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 9,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-asad",
+    "slug": "lattafa-asad",
+    "marca": "Lattafa",
+    "nombre": "Asad",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Pimienta negra, piña y tabaco sobre café y ámbar. Cálido, especiado y de carácter firme.",
+    "notasSalida": [
+      "Pimienta negra",
+      "Piña",
+      "Tabaco"
+    ],
+    "notasCorazon": [
+      "Café",
+      "Pachulí",
+      "Iris"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Ámbar",
+      "Benjuí"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-asad.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ASAD-100",
+        "ref": "RE-025",
+        "ml": 100,
+        "precio": 160000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 10,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-eclaire",
+    "slug": "lattafa-eclaire",
+    "marca": "Lattafa",
+    "nombre": "Eclaire",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Caramelo, leche y azúcar con miel y flores blancas. Un postre cremoso y suave.",
+    "notasSalida": [
+      "Caramelo",
+      "Leche",
+      "Azúcar"
+    ],
+    "notasCorazon": [
+      "Miel",
+      "Flores blancas"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Praliné",
+      "Almizcle"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-eclaire.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ECLAIRE-100",
+        "ref": "RE-062",
+        "ml": 100,
+        "precio": 190000,
+        "disponible": true
+      }
+    ],
+    "destacado": true,
+    "ordenEditorial": 11,
+    "fotoPendiente": false
+  },
+  {
+    "id": "bharara-king",
+    "slug": "bharara-king",
+    "marca": "Bharara",
+    "nombre": "King",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Cítrica",
+    "descripcion": "Naranja, bergamota y limón con un corazón frutal sobre vainilla y ámbar. Cítrico, dulce y potente.",
+    "notasSalida": [
+      "Naranja",
+      "Bergamota",
+      "Limón"
+    ],
+    "notasCorazon": [
+      "Notas frutales"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Almizcle blanco",
+      "Ámbar"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/bharara-king.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "BHARARA-KING-100",
+        "ref": "RE-131",
+        "ml": 100,
+        "precio": 250000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 12,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-khamrah-qahwa",
+    "slug": "lattafa-khamrah-qahwa",
+    "marca": "Lattafa",
+    "nombre": "Khamrah Qahwa",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "La versión con café: canela y cardamomo sobre praliné, vainilla y café tostado. Cálido y goloso.",
+    "notasSalida": [
+      "Canela",
+      "Cardamomo",
+      "Jengibre"
+    ],
+    "notasCorazon": [
+      "Praliné",
+      "Frutas confitadas",
+      "Flores blancas"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Café",
+      "Haba tonka",
+      "Benjuí"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-khamrah-qahwa.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-KHAMRAH-QAHWA-100",
+        "ref": "RE-020",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 13,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-yum-yum",
+    "slug": "armaf-yum-yum",
+    "marca": "Armaf",
+    "nombre": "Yum Yum",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Cereza y frutos silvestres con vainilla y flores blancas. Dulce, juguetón y cremoso.",
+    "notasSalida": [
+      "Cereza",
+      "Frutos silvestres",
+      "Bergamota",
+      "Naranja"
+    ],
+    "notasCorazon": [
+      "Vainilla",
+      "Flores blancas",
+      "Rosa"
+    ],
+    "notasFondo": [
+      "Notas empolvadas",
+      "Ámbar",
+      "Almizcle"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-yum-yum.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-YUM-YUM-100",
+        "ref": "RE-090",
+        "ml": 100,
+        "precio": 200000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 13,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-mandarin-sky-elixir",
+    "slug": "armaf-odyssey-mandarin-sky-elixir",
+    "marca": "Armaf",
+    "nombre": "Odyssey Mandarin Sky Elixir Limited Edition",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Cítrica",
+    "descripcion": "La versión Elixir de Mandarin Sky: más intensa.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-mandarin-sky-elixir.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-MANDARIN-SKY-ELIXIR-100",
+        "ref": "RE-002",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 14,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-yara-candy",
+    "slug": "lattafa-yara-candy",
+    "marca": "Lattafa",
+    "nombre": "Yara Candy",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Mandarina verde y fresa efervescente con gardenia y vainilla. Dulce, frutal y chispeante.",
+    "notasSalida": [
+      "Mandarina verde",
+      "Grosella negra"
+    ],
+    "notasCorazon": [
+      "Caramelo de fresa",
+      "Gardenia"
+    ],
+    "notasFondo": [
+      "Sándalo",
+      "Vainilla",
+      "Almizcle",
+      "Ámbar"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-yara-candy.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-YARA-CANDY-100",
+        "ref": "RE-030",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 15,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-yara-tous",
+    "slug": "lattafa-yara-tous",
+    "marca": "Lattafa",
+    "nombre": "Yara Tous",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Mango, coco y maracuyá con jazmín y flor de azahar sobre vainilla y almizcle. Tropical, dulce y veraniego.",
+    "notasSalida": [
+      "Mango",
+      "Coco",
+      "Maracuyá"
+    ],
+    "notasCorazon": [
+      "Jazmín",
+      "Flor de azahar",
+      "Heliotropo"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Almizcle"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-yara-tous.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-YARA-TOUS-100",
+        "ref": "RE-031",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 16,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-for-him",
+    "slug": "rasasi-hawas-for-him",
+    "marca": "Rasasi",
+    "nombre": "Hawas for Him",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Acuática",
+    "descripcion": "Manzana, canela y notas acuáticas con un fondo de ámbar gris. Fresco, dulce y muy versátil.",
+    "notasSalida": [
+      "Manzana",
+      "Bergamota",
+      "Limón",
+      "Canela"
+    ],
+    "notasCorazon": [
+      "Notas acuáticas",
+      "Ciruela",
+      "Flor de azahar",
+      "Cardamomo"
+    ],
+    "notasFondo": [
+      "Ámbar gris",
+      "Almizcle",
+      "Pachulí"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-for-him.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-FOR-HIM-100",
+        "ref": "RE-113",
+        "ml": 100,
+        "precio": 190000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 17,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-badee-al-oud-sublime",
+    "slug": "lattafa-badee-al-oud-sublime",
+    "marca": "Lattafa",
+    "nombre": "Badee Al Oud Sublime",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Manzana, lichi y rosa con un corazón de ciruela y un fondo avainillado. Jugoso y elegante.",
+    "notasSalida": [
+      "Manzana",
+      "Lichi",
+      "Rosa"
+    ],
+    "notasCorazon": [
+      "Ciruela",
+      "Jazmín"
+    ],
+    "notasFondo": [
+      "Musgo",
+      "Vainilla",
+      "Pachulí"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita",
+      "Noche"
+    ],
+    "alias": [],
+    "busqueda": "bade e bade'e badee",
+    "imagenes": [
+      "../assets/productos/lattafa-badee-al-oud-sublime.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-BADEE-AL-OUD-SUBLIME-100",
+        "ref": "RE-033",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 18,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-liquid-brun",
+    "slug": "french-avenue-liquid-brun",
+    "marca": "French Avenue",
+    "nombre": "Liquid Brun",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Canela, cardamomo y flor de azahar sobre vainilla bourbon y praliné. Especiado, dulce y elegante.",
+    "notasSalida": [
+      "Canela",
+      "Flor de azahar",
+      "Cardamomo",
+      "Bergamota"
+    ],
+    "notasCorazon": [
+      "Vainilla bourbon",
+      "Elemí"
+    ],
+    "notasFondo": [
+      "Praliné",
+      "Almizcle",
+      "Ambroxan",
+      "Madera de guayaco"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-liquid-brun.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-LIQUID-BRUN-100",
+        "ref": "RE-096",
+        "ml": 100,
+        "precio": 220000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 19,
+    "fotoPendiente": false
+  },
+  {
+    "id": "afnan-9am-dive",
+    "slug": "afnan-9am-dive",
+    "marca": "Afnan",
+    "nombre": "9AM Dive",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Acuática",
+    "descripcion": "Limón, menta y grosella negra con manzana e incienso. Fresco, limpio y para todos los días.",
+    "notasSalida": [
+      "Limón",
+      "Menta",
+      "Grosella negra",
+      "Pimienta rosa"
+    ],
+    "notasCorazon": [
+      "Manzana",
+      "Cedro",
+      "Incienso"
+    ],
+    "notasFondo": [
+      "Jengibre",
+      "Sándalo",
+      "Pachulí"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Oficina"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-9am-dive.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-9AM-DIVE-100",
+        "ref": "RE-078",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 20,
+    "fotoPendiente": false
+  },
+  {
+    "id": "mp-rome-pour-homme",
+    "slug": "mp-rome-pour-homme",
+    "marca": "MP",
+    "nombre": "Rome Pour Homme",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de MP. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "bharara-rome-pour-homme"
+    ],
+    "busqueda": "roma milestone",
+    "imagenes": [
+      "../assets/productos/mp-rome-pour-homme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MP-ROME-POUR-HOMME-100",
+        "ref": "RE-134",
+        "ml": 100,
+        "precio": 186000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 21,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-homme",
+    "slug": "armaf-odyssey-homme",
+    "marca": "Armaf",
+    "nombre": "Odyssey Homme",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Cálido y elegante, con un fondo suave y avainillado.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-homme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-HOMME-100",
+        "ref": "RE-004",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 22,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-bade-e-al-oud-honor-y-glory",
+    "slug": "lattafa-bade-e-al-oud-honor-y-glory",
+    "marca": "Lattafa",
+    "nombre": "Badee Al Oud Honor & Glory",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Piña y cúrcuma con crème brûlée y pimienta sobre vainilla y benjuí. Goloso, cálido y muy llamativo.",
+    "notasSalida": [
+      "Piña",
+      "Cúrcuma"
+    ],
+    "notasCorazon": [
+      "Crème brûlée",
+      "Pimienta negra"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Benjuí",
+      "Sándalo"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": "bade e bade'e badee",
+    "imagenes": [
+      "../assets/productos/lattafa-bade-e-al-oud-honor-y-glory.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-BADE-E-AL-OUD-HONOR-Y-GLORY-100",
+        "ref": "RE-035",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 23,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rayhaan-tropical-vibe",
+    "slug": "rayhaan-tropical-vibe",
+    "marca": "Rayhaan",
+    "nombre": "Tropical Vibe",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Mango y piña con coco y flores blancas. Tropical, solar y de vacaciones.",
+    "notasSalida": [
+      "Mango",
+      "Piña",
+      "Bergamota"
+    ],
+    "notasCorazon": [
+      "Coco",
+      "Flores blancas",
+      "Notas marinas"
+    ],
+    "notasFondo": [
+      "Almizcle",
+      "Ámbar",
+      "Sándalo",
+      "Vetiver"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rayhaan-tropical-vibe.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RAYHAAN-TROPICAL-VIBE-100",
+        "ref": "RE-108",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 24,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-badee-al-oud-oud-for-glory",
+    "slug": "lattafa-badee-al-oud-oud-for-glory",
+    "marca": "Lattafa",
+    "nombre": "Badee Al Oud Oud For Glory",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Amaderada",
+    "descripcion": "Azafrán y nuez moscada sobre un oud oscuro con pachulí. Profundo, especiado y elegante.",
+    "notasSalida": [
+      "Azafrán",
+      "Nuez moscada",
+      "Lavanda"
+    ],
+    "notasCorazon": [
+      "Oud",
+      "Pachulí"
+    ],
+    "notasFondo": [
+      "Oud",
+      "Pachulí",
+      "Almizcle"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": "bade e bade'e badee",
+    "imagenes": [
+      "../assets/productos/lattafa-badee-al-oud-oud-for-glory.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-BADEE-AL-OUD-OUD-FOR-GLORY-100",
+        "ref": "RE-037",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 25,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-nebras",
+    "slug": "lattafa-nebras",
+    "marca": "Lattafa Pride",
+    "nombre": "Nebras",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Frutos rojos y mandarina sobre vainilla, cacao y haba tonka. Dulce, cálido y redondo.",
+    "notasSalida": [
+      "Frutos rojos",
+      "Mandarina"
+    ],
+    "notasCorazon": [
+      "Vainilla",
+      "Cacao",
+      "Rosa"
+    ],
+    "notasFondo": [
+      "Haba tonka",
+      "Ámbar",
+      "Almizcle"
+    ],
+    "ocasiones": [
+      "Cita",
+      "Noche"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-nebras.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-NEBRAS-100",
+        "ref": "RE-059",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 26,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-go-mango",
+    "slug": "armaf-odyssey-go-mango",
+    "marca": "Armaf",
+    "nombre": "Odyssey Go Mango",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Mango jugoso en primer plano: tropical, dulce y alegre.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-go-mango.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-GO-MANGO-100",
+        "ref": "RE-008",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 27,
+    "fotoPendiente": false
+  },
+  {
+    "id": "dumont-nitro-red",
+    "slug": "dumont-nitro-red",
+    "marca": "Dumont Paris",
+    "nombre": "Nitro Red",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Dumont Paris. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/dumont-nitro-red.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "DUMONT-NITRO-RED-100",
+        "ref": "RE-103",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 28,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-khamrah-dukhan",
+    "slug": "lattafa-khamrah-dukhan",
+    "marca": "Lattafa",
+    "nombre": "Khamrah Dukhan",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "La versión ahumada de Khamrah: incienso, especias y dulzor.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-khamrah-dukhan.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-KHAMRAH-DUKHAN-100",
+        "ref": "RE-021",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 29,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-asad-bourbon",
+    "slug": "lattafa-asad-bourbon",
+    "marca": "Lattafa",
+    "nombre": "Asad Bourbon",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Asad en clave de vainilla bourbon: cálido, dulce y especiado.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-asad-bourbon.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ASAD-BOURBON-100",
+        "ref": "RE-026",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 30,
+    "fotoPendiente": false
+  },
+  {
+    "id": "arabiyat-prestige-marwa",
+    "slug": "arabiyat-prestige-marwa",
+    "marca": "Arabiyat Prestige",
+    "nombre": "Marwa",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Arabiyat Prestige. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/arabiyat-prestige-marwa.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARABIYAT-PRESTIGE-MARWA-100",
+        "ref": "RE-123",
+        "ml": 100,
+        "precio": 228000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 31,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-asad-elixir",
+    "slug": "lattafa-asad-elixir",
+    "marca": "Lattafa",
+    "nombre": "Asad Elixir",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "La versión Elixir de Asad: más densa y especiada.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-asad-elixir.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ASAD-ELIXIR-100",
+        "ref": "RE-027",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 32,
+    "fotoPendiente": false
+  },
+  {
+    "id": "maison-alhambra-salvo-intense",
+    "slug": "maison-alhambra-salvo-intense",
+    "marca": "Maison Alhambra",
+    "nombre": "Salvo Intense",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Aromática",
+    "descripcion": "Fresco, especiado y amaderado, con mucha presencia.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Noche"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/maison-alhambra-salvo-intense.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MAISON-ALHAMBRA-SALVO-INTENSE-100",
+        "ref": "RE-127",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 33,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-tropical",
+    "slug": "rasasi-hawas-tropical",
+    "marca": "Rasasi",
+    "nombre": "Hawas Tropical",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Hawas en versión tropical: fresco y frutal.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-tropical.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-TROPICAL-100",
+        "ref": "RE-120",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 34,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-lemon",
+    "slug": "armaf-odyssey-lemon",
+    "marca": "Armaf",
+    "nombre": "Odyssey Lemon",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Cítrica",
+    "descripcion": "Limón fresco en primer plano: chispeante, limpio y veraniego.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Oficina"
+    ],
+    "alias": [
+      "armaf-odyssey-limoni-fresh"
+    ],
+    "busqueda": "limoni fresh limon",
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-lemon.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-LEMON-100",
+        "ref": "RE-009",
+        "ml": 100,
+        "precio": 150000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 35,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-yara-elixir",
+    "slug": "lattafa-yara-elixir",
+    "marca": "Lattafa",
+    "nombre": "Yara Elixir",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "La versión Elixir de Yara: más intensa.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-yara-elixir.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-YARA-ELIXIR-100",
+        "ref": "RE-029",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 36,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-vulcan-feu",
+    "slug": "french-avenue-vulcan-feu",
+    "marca": "French Avenue",
+    "nombre": "Vulcan Feu",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Frutal, intenso y especiado.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-vulcan-feu.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-VULCAN-FEU-100",
+        "ref": "RE-095",
+        "ml": 100,
+        "precio": 220000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 37,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-yara-moi",
+    "slug": "lattafa-yara-moi",
+    "marca": "Lattafa",
+    "nombre": "Yara Moi",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Floral",
+    "descripcion": "Durazno y jazmín con caramelo y ámbar sobre pachulí y sándalo. Suave, dulce y cremoso.",
+    "notasSalida": [
+      "Durazno",
+      "Jazmín"
+    ],
+    "notasCorazon": [
+      "Caramelo",
+      "Ámbar"
+    ],
+    "notasFondo": [
+      "Pachulí",
+      "Sándalo"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-yara-moi.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-YARA-MOI-100",
+        "ref": "RE-032",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 38,
+    "fotoPendiente": false
+  },
+  {
+    "id": "afnan-9pm-night-out",
+    "slug": "afnan-9pm-night-out",
+    "marca": "Afnan",
+    "nombre": "9PM Night Out",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Extrait de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Pitahaya y coñac con lavanda, suavizados por gamuza y caramelo. Afrutado, denso y nocturno.",
+    "notasSalida": [
+      "Pitahaya",
+      "Coñac",
+      "Lavanda",
+      "Manzana"
+    ],
+    "notasCorazon": [
+      "Cardamomo",
+      "Gamuza",
+      "Toffee",
+      "Cedro"
+    ],
+    "notasFondo": [
+      "Haba tonka",
+      "Pachulí",
+      "Akigalawood"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-9pm-night-out.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-9PM-NIGHT-OUT-100",
+        "ref": "RE-083",
+        "ml": 100,
+        "precio": 305000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 39,
+    "fotoPendiente": false
+  },
+  {
+    "id": "mp-rome-extradose-pour-homme",
+    "slug": "mp-rome-extradose-pour-homme",
+    "marca": "MP",
+    "nombre": "Rame Extradose Pour Homme",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de MP. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "bharara-rome-extradose-pour-homme"
+    ],
+    "busqueda": "rome roma milestone",
+    "imagenes": [
+      "../assets/productos/mp-rome-extradose-pour-homme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MP-ROME-EXTRADOSE-POUR-HOMME-100",
+        "ref": "RE-135",
+        "ml": 100,
+        "precio": 195000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 40,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-bade-e-al-oud-amethyst",
+    "slug": "lattafa-bade-e-al-oud-amethyst",
+    "marca": "Lattafa",
+    "nombre": "Badee Al Oud Amethyst",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Floral",
+    "descripcion": "Bergamota y pimienta rosa con rosa turca y jazmín sobre ámbar, vainilla y oud. Floral, dulce y envolvente.",
+    "notasSalida": [
+      "Bergamota",
+      "Pimienta rosa"
+    ],
+    "notasCorazon": [
+      "Rosa turca",
+      "Jazmín"
+    ],
+    "notasFondo": [
+      "Ámbar",
+      "Vainilla",
+      "Oud"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": "bade e bade'e badee",
+    "imagenes": [
+      "../assets/productos/lattafa-bade-e-al-oud-amethyst.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-BADE-E-AL-OUD-AMETHYST-100",
+        "ref": "RE-036",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 41,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-marshmallow",
+    "slug": "armaf-odyssey-marshmallow",
+    "marca": "Armaf",
+    "nombre": "Odyssey Marshmallow",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Dulce y esponjoso, a malvavisco.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-marshmallow.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-MARSHMALLOW-100",
+        "ref": "RE-013",
+        "ml": 100,
+        "precio": 180000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 42,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-fakhar-black",
+    "slug": "lattafa-fakhar-black",
+    "marca": "Lattafa",
+    "nombre": "Fakhar Lattafa",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Aromática",
+    "descripcion": "Manzana, jengibre y bergamota con salvia y geranio sobre haba tonka y cedro. Fresco, limpio y moderno.",
+    "notasSalida": [
+      "Manzana",
+      "Jengibre",
+      "Bergamota"
+    ],
+    "notasCorazon": [
+      "Salvia",
+      "Enebro",
+      "Geranio"
+    ],
+    "notasFondo": [
+      "Haba tonka",
+      "Cedro",
+      "Vetiver",
+      "Madera ambarada"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Oficina",
+      "Noche"
+    ],
+    "alias": [],
+    "busqueda": "black negro",
+    "imagenes": [
+      "../assets/productos/lattafa-fakhar-black.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-FAKHAR-BLACK-100",
+        "ref": "RE-040",
+        "ml": 100,
+        "precio": 160000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 43,
+    "fotoPendiente": false
+  },
+  {
+    "id": "al-haramain-amber-oud-aqua-dubai",
+    "slug": "al-haramain-amber-oud-aqua-dubai",
+    "marca": "Al Haramain",
+    "nombre": "Amber Oud Aqua Dubai",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Acuática",
+    "descripcion": "Fresco, cítrico y marino, pensado para clima cálido.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Oficina"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/al-haramain-amber-oud-aqua-dubai.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AL-HARAMAIN-AMBER-OUD-AQUA-DUBAI-100",
+        "ref": "RE-148",
+        "ml": 100,
+        "precio": 265000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 44,
+    "fotoPendiente": false
+  },
+  {
+    "id": "bharara-rey-de-reyes",
+    "slug": "bharara-rey-de-reyes",
+    "marca": "Bharara",
+    "nombre": "Rey de Reyes",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Bharara. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/bharara-rey-de-reyes.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "BHARARA-REY-DE-REYES-100",
+        "ref": "RE-132",
+        "ml": 100,
+        "precio": 255000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 45,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rayhaan-aquatica",
+    "slug": "rayhaan-aquatica",
+    "marca": "Rayhaan",
+    "nombre": "Aquatica",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Acuática",
+    "descripcion": "Fresco, limpio y marino.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Oficina"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rayhaan-aquatica.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RAYHAAN-AQUATICA-100",
+        "ref": "RE-107",
+        "ml": 100,
+        "precio": 220000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 46,
+    "fotoPendiente": false
+  },
+  {
+    "id": "riffs-freeze",
+    "slug": "riffs-freeze",
+    "marca": "Riffs",
+    "nombre": "Freeze",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Riffs. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "riiffs",
+    "imagenes": [
+      "../assets/productos/riffs-freeze.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RIFFS-FREEZE-100",
+        "ref": "RE-143",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 47,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-fakhar-rose",
+    "slug": "lattafa-fakhar-rose",
+    "marca": "Lattafa",
+    "nombre": "Fakhar Rose Lattafa",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Floral",
+    "descripcion": "Floral frutal, suave y femenino.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-fakhar-rose.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-FAKHAR-ROSE-100",
+        "ref": "RE-041",
+        "ml": 100,
+        "precio": 160000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 48,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-qaed-al-fursan",
+    "slug": "lattafa-qaed-al-fursan",
+    "marca": "Lattafa",
+    "nombre": "Qaed Al Fursan",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Piña y azafrán con jazmín sobre maderas, ámbar y musgo. Frutal, dulce y con mucha proyección.",
+    "notasSalida": [
+      "Piña",
+      "Azafrán"
+    ],
+    "notasCorazon": [
+      "Jazmín"
+    ],
+    "notasFondo": [
+      "Notas amaderadas",
+      "Ámbar",
+      "Musgo"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Noche"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-qaed-al-fursan.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-QAED-AL-FURSAN-90",
+        "ref": "RE-050",
+        "ml": 90,
+        "precio": 145000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 49,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-candee",
+    "slug": "armaf-odyssey-candee",
+    "marca": "Armaf",
+    "nombre": "Odyssey Candee",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Dulce y goloso, como un caramelo.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-candee.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-CANDEE-100",
+        "ref": "RE-014",
+        "ml": 100,
+        "precio": 160000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 50,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-malibu",
+    "slug": "rasasi-hawas-malibu",
+    "marca": "Rasasi",
+    "nombre": "Hawas Malibu",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Rasasi. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-malibu.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-MALIBU-100",
+        "ref": "RE-115",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 51,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-her-confession",
+    "slug": "lattafa-her-confession",
+    "marca": "Lattafa",
+    "nombre": "Her Confession",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Floral",
+    "descripcion": "Canela con nardo e incienso sobre vainilla, haba tonka y almizcle. Floral, cálido y misterioso.",
+    "notasSalida": [
+      "Canela"
+    ],
+    "notasCorazon": [
+      "Nardo",
+      "Jazmín",
+      "Incienso"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Haba tonka",
+      "Almizcle"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-her-confession.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-HER-CONFESSION-100",
+        "ref": "RE-067",
+        "ml": 100,
+        "precio": 190000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 52,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-his-confession",
+    "slug": "lattafa-his-confession",
+    "marca": "Lattafa",
+    "nombre": "His Confession",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Lavanda, canela y mandarina con iris y benjuí sobre vainilla y haba tonka. Dulce, cálido y elegante.",
+    "notasSalida": [
+      "Lavanda",
+      "Canela",
+      "Mandarina"
+    ],
+    "notasCorazon": [
+      "Iris",
+      "Benjuí"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Haba tonka",
+      "Ámbar",
+      "Cedro"
+    ],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-his-confession.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-HIS-CONFESSION-100",
+        "ref": "RE-068",
+        "ml": 100,
+        "precio": 200000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 53,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-atlantis-extrait",
+    "slug": "french-avenue-atlantis-extrait",
+    "marca": "French Avenue",
+    "nombre": "Atlantis Extrait",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Extrait de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de French Avenue. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-atlantis-extrait.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-ATLANTIS-EXTRAIT-100",
+        "ref": "RE-087",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 54,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-cookie-crave",
+    "slug": "lattafa-cookie-crave",
+    "marca": "Lattafa",
+    "nombre": "Cookie Crave",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Goloso, a galleta recién horneada.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-cookie-crave.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-COOKIE-CRAVE-75",
+        "ref": "RE-070",
+        "ml": 75,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 55,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-island-bliss",
+    "slug": "armaf-island-bliss",
+    "marca": "Armaf",
+    "nombre": "Island Bliss",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Tropical, frutal y alegre.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-island-bliss.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ISLAND-BLISS-100",
+        "ref": "RE-088",
+        "ml": 100,
+        "precio": 195000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 56,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-whipped-pleasure",
+    "slug": "lattafa-whipped-pleasure",
+    "marca": "Lattafa",
+    "nombre": "Whipped Pleasure",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Goloso y cremoso, de la línea de postres de Lattafa.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-whipped-pleasure.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-WHIPPED-PLEASURE-75",
+        "ref": "RE-071",
+        "ml": 75,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 57,
+    "fotoPendiente": false
+  },
+  {
+    "id": "afnan-9-am-pour-femme",
+    "slug": "afnan-9-am-pour-femme",
+    "marca": "Afnan",
+    "nombre": "9AM Pour Femme",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Floral",
+    "descripcion": "Floral frutal, dulce y luminoso.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-9-am-pour-femme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-9-AM-POUR-FEMME-100",
+        "ref": "RE-079",
+        "ml": 100,
+        "precio": 178000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 58,
+    "fotoPendiente": false
+  },
+  {
+    "id": "mp-rome-melancolia-men",
+    "slug": "mp-rome-melancolia-men",
+    "marca": "MP",
+    "nombre": "Rame Melancholia Pour Homme",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de MP. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "bharara-rome-melancolia-men"
+    ],
+    "busqueda": "rome roma melancolia milestone",
+    "imagenes": [
+      "../assets/productos/mp-rome-melancolia-men.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MP-ROME-MELANCOLIA-MEN-100",
+        "ref": "RE-136",
+        "ml": 100,
+        "precio": 196000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 59,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-vanilla-freak",
+    "slug": "lattafa-vanilla-freak",
+    "marca": "Lattafa",
+    "nombre": "Vanilla Freak",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Vainilla en primer plano: dulce, cremosa y golosa.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-vanilla-freak.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-VANILLA-FREAK-75",
+        "ref": "RE-072",
+        "ml": 75,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 60,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-homme-white-edition",
+    "slug": "armaf-odyssey-homme-white-edition",
+    "marca": "Armaf",
+    "nombre": "Odyssey Homme White Edition",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-homme-white-edition.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-HOMME-WHITE-EDITION-100",
+        "ref": "RE-005",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 61,
+    "fotoPendiente": false
+  },
+  {
+    "id": "dumont-nitro-red-intensely",
+    "slug": "dumont-nitro-red-intensely",
+    "marca": "Dumont Paris",
+    "nombre": "Nitro Red Intensely",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Extrait de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Dumont Paris. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/dumont-nitro-red-intensely.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "DUMONT-NITRO-RED-INTENSELY-100",
+        "ref": "RE-104",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 62,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-mallow-madness",
+    "slug": "lattafa-mallow-madness",
+    "marca": "Lattafa",
+    "nombre": "Mallow Madness",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Dulce y esponjoso, a malvavisco.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-mallow-madness.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-MALLOW-MADNESS-75",
+        "ref": "RE-073",
+        "ml": 75,
+        "precio": 220000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 63,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-fire",
+    "slug": "rasasi-hawas-fire",
+    "marca": "Rasasi",
+    "nombre": "Hawas Fire",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Rasasi. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-fire.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-FIRE-100",
+        "ref": "RE-116",
+        "ml": 100,
+        "precio": 240000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 64,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-berry-on-top",
+    "slug": "lattafa-berry-on-top",
+    "marca": "Lattafa",
+    "nombre": "Berry on Top",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "Frutal y goloso, de la línea de postres de Lattafa.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-berry-on-top.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-BERRY-ON-TOP-75",
+        "ref": "RE-074",
+        "ml": 75,
+        "precio": 230000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 65,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-the-kingdom",
+    "slug": "lattafa-the-kingdom",
+    "marca": "Lattafa",
+    "nombre": "The Kingdom",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Dulce, especiado y nocturno.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-the-kingdom.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-THE-KINGDOM-100",
+        "ref": "RE-075",
+        "ml": 100,
+        "precio": 178000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 66,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rayhaan-wolf",
+    "slug": "rayhaan-wolf",
+    "marca": "Rayhaan",
+    "nombre": "Wolf",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Rayhaan. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rayhaan-wolf.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RAYHAAN-WOLF-100",
+        "ref": "RE-109",
+        "ml": 100,
+        "precio": 240000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 67,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-mega",
+    "slug": "armaf-odyssey-mega",
+    "marca": "Armaf",
+    "nombre": "Odyssey Mega Limited Edition",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "armaf-odyssey-mega-man"
+    ],
+    "busqueda": "mega man",
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-mega.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-MEGA-100",
+        "ref": "RE-006",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 68,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-mayar",
+    "slug": "lattafa-mayar",
+    "marca": "Lattafa",
+    "nombre": "Mayar",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Floral",
+    "descripcion": "Lichi y frambuesa con rosa blanca y peonía sobre almizcle y vainilla. Floral, frutal y delicado.",
+    "notasSalida": [
+      "Lichi",
+      "Frambuesa",
+      "Hoja de violeta"
+    ],
+    "notasCorazon": [
+      "Rosa blanca",
+      "Peonía",
+      "Jazmín"
+    ],
+    "notasFondo": [
+      "Almizcle",
+      "Vainilla"
+    ],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-mayar.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-MAYAR-100",
+        "ref": "RE-091",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 69,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-liquid-brun-limited-edition",
+    "slug": "french-avenue-liquid-brun-limited-edition",
+    "marca": "French Avenue",
+    "nombre": "Liquid Brun Limited Edition",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de French Avenue. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-liquid-brun-limited-edition.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-LIQUID-BRUN-LIMITED-EDITION-150",
+        "ref": "RE-097",
+        "ml": 150,
+        "precio": 315000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 70,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-mayar-cherry-intense",
+    "slug": "lattafa-mayar-cherry-intense",
+    "marca": "Lattafa",
+    "nombre": "Mayar Cherry Intense",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Frutal",
+    "descripcion": "La cereza al frente: frutal, dulce e intenso.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-mayar-cherry-intense.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-MAYAR-CHERRY-INTENSE-100",
+        "ref": "RE-093",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 71,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-khamrah-waha",
+    "slug": "lattafa-khamrah-waha",
+    "marca": "Lattafa",
+    "nombre": "Khamrah Waha",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-khamrah-waha.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-KHAMRAH-WAHA-100",
+        "ref": "RE-022",
+        "ml": 100,
+        "precio": 220000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 72,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-spectra",
+    "slug": "armaf-odyssey-spectra",
+    "marca": "Armaf",
+    "nombre": "Odyssey Spectra",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-spectra.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-SPECTRA-100",
+        "ref": "RE-007",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 73,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-emeer",
+    "slug": "lattafa-emeer",
+    "marca": "Lattafa",
+    "nombre": "Emeer",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-emeer.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-EMEER-100",
+        "ref": "RE-023",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 74,
+    "fotoPendiente": false
+  },
+  {
+    "id": "afnan-9pm-elixir",
+    "slug": "afnan-9pm-elixir",
+    "marca": "Afnan",
+    "nombre": "9PM Elixir",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "La versión Elixir de 9PM: más densa y nocturna.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-9pm-elixir.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-9PM-ELIXIR-100",
+        "ref": "RE-082",
+        "ml": 100,
+        "precio": 205000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 75,
+    "fotoPendiente": false
+  },
+  {
+    "id": "arabiyat-prestige-mahd-al-dhahab",
+    "slug": "arabiyat-prestige-mahd-al-dhahab",
+    "marca": "Arabiyat Prestige",
+    "nombre": "Mahd Al Dhahab",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Arabiyat Prestige. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/arabiyat-prestige-mahd-al-dhahab.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARABIYAT-PRESTIGE-MAHD-AL-DHAHAB-100",
+        "ref": "RE-124",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 76,
+    "fotoPendiente": true
+  },
+  {
+    "id": "lattafa-noble-blush",
+    "slug": "lattafa-noble-blush",
+    "marca": "Lattafa",
+    "nombre": "Badee Al Oud Noble Blush",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "bade e bade'e badee",
+    "imagenes": [
+      "../assets/productos/lattafa-noble-blush.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-NOBLE-BLUSH-100",
+        "ref": "RE-034",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 77,
+    "fotoPendiente": false
+  },
+  {
+    "id": "mp-rome-pour-femme",
+    "slug": "mp-rome-pour-femme",
+    "marca": "MP",
+    "nombre": "Rame Pour Femme",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de MP. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "bharara-rome-pour-femme"
+    ],
+    "busqueda": "rome roma milestone",
+    "imagenes": [
+      "../assets/productos/mp-rome-pour-femme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MP-ROME-POUR-FEMME-100",
+        "ref": "RE-137",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 78,
+    "fotoPendiente": false
+  },
+  {
+    "id": "maison-alhambra-salvo",
+    "slug": "maison-alhambra-salvo",
+    "marca": "Maison Alhambra",
+    "nombre": "Salvo",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Maison Alhambra. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/maison-alhambra-salvo.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MAISON-ALHAMBRA-SALVO-100",
+        "ref": "RE-126",
+        "ml": 100,
+        "precio": 160000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 79,
+    "fotoPendiente": false
+  },
+  {
+    "id": "orientica-royal-amber",
+    "slug": "orientica-royal-amber",
+    "marca": "Orientica",
+    "nombre": "Royal Amber",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": "Ambarada",
+    "descripcion": "Bergamota y melón con un corazón ambarado y un fondo de vainilla. Dulce y luminoso.",
+    "notasSalida": [
+      "Bergamota",
+      "Notas verdes"
+    ],
+    "notasCorazon": [
+      "Melón",
+      "Piña",
+      "Ámbar"
+    ],
+    "notasFondo": [
+      "Vainilla",
+      "Almizcle",
+      "Maderas"
+    ],
+    "ocasiones": [
+      "Cita",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/orientica-royal-amber.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ORIENTICA-ROYAL-AMBER-80",
+        "ref": "RE-142",
+        "ml": 80,
+        "precio": 295900,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 80,
+    "fotoPendiente": false
+  },
+  {
+    "id": "paris-corner-marshmallow-blush",
+    "slug": "paris-corner-marshmallow-blush",
+    "marca": "Paris Corner",
+    "nombre": "Marshmallow Blush",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": "Gourmand",
+    "descripcion": "Dulce y esponjoso, a malvavisco.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Diario",
+      "Cita"
+    ],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/paris-corner-marshmallow-blush.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "PARIS-CORNER-MARSHMALLOW-BLUSH-100",
+        "ref": "RE-089",
+        "ml": 100,
+        "precio": 190000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 81,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-kobra",
+    "slug": "rasasi-hawas-kobra",
+    "marca": "Rasasi",
+    "nombre": "Hawas Kobra",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Rasasi. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-kobra.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-KOBRA-100",
+        "ref": "RE-117",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 82,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rave-now-women",
+    "slug": "rave-now-women",
+    "marca": "Rave",
+    "nombre": "Now Women",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Rave. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rave-now-women.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RAVE-NOW-WOMEN-100",
+        "ref": "RE-056",
+        "ml": 100,
+        "precio": 165000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 83,
+    "fotoPendiente": false
+  },
+  {
+    "id": "stallion-53",
+    "slug": "stallion-53",
+    "marca": "Stallion",
+    "nombre": "Stallion 53",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Stallion. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "emper-stallion-53"
+    ],
+    "busqueda": "emper",
+    "imagenes": [
+      "../assets/productos/stallion-53.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "STALLION-53-100",
+        "ref": "RE-130",
+        "ml": 100,
+        "precio": 145000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 84,
+    "fotoPendiente": false
+  },
+  {
+    "id": "valhalla-azzure-aoud",
+    "slug": "valhalla-azzure-aoud",
+    "marca": "Valhalla",
+    "nombre": "Azzure Aoud",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Valhalla. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "valmara french avenue azure oud",
+    "imagenes": [
+      "../assets/productos/valhalla-azzure-aoud.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "VALHALLA-AZZURE-AOUD-100",
+        "ref": "RE-099",
+        "ml": 100,
+        "precio": 210000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 85,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-fakhar-gold",
+    "slug": "lattafa-fakhar-gold",
+    "marca": "Lattafa",
+    "nombre": "Fakhar Gold Lattafa",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-fakhar-gold.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-FAKHAR-GOLD-100",
+        "ref": "RE-042",
+        "ml": 100,
+        "precio": 160000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 86,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-artisto",
+    "slug": "armaf-odyssey-artisto",
+    "marca": "Armaf",
+    "nombre": "Odyssey Artisto",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-artisto.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-ARTISTO-100",
+        "ref": "RE-010",
+        "ml": 100,
+        "precio": 180000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 87,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-fakhar-silver",
+    "slug": "lattafa-fakhar-silver",
+    "marca": "Lattafa",
+    "nombre": "Fakhar Silver Lattafa",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "lattafa-fakhar-platin"
+    ],
+    "busqueda": "platin plateado",
+    "imagenes": [
+      "../assets/productos/lattafa-fakhar-silver.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-FAKHAR-SILVER-100",
+        "ref": "RE-043",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 88,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-shaheen-gold",
+    "slug": "lattafa-shaheen-gold",
+    "marca": "Lattafa",
+    "nombre": "Shaheen Gold Lattafa",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-shaheen-gold.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-SHAHEEN-GOLD-100",
+        "ref": "RE-044",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 89,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-cocoa-morado",
+    "slug": "french-avenue-cocoa-morado",
+    "marca": "French Avenue",
+    "nombre": "Cocoa Morado",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de French Avenue. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-cocoa-morado.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-COCOA-MORADO-100",
+        "ref": "RE-098",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 90,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-shaheen-silver",
+    "slug": "lattafa-shaheen-silver",
+    "marca": "Lattafa",
+    "nombre": "Shaheen Silver Lattafa",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-shaheen-silver.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-SHAHEEN-SILVER-100",
+        "ref": "RE-045",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 91,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-ba-ha-mas",
+    "slug": "armaf-odyssey-ba-ha-mas",
+    "marca": "Armaf",
+    "nombre": "Odyssey Bahamas",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "ba ha mas",
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-ba-ha-mas.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-BA-HA-MAS-100",
+        "ref": "RE-012",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 92,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rayhaan-divine",
+    "slug": "rayhaan-divine",
+    "marca": "Rayhaan",
+    "nombre": "Divine",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Rayhaan. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rayhaan-divine.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RAYHAAN-DIVINE-100",
+        "ref": "RE-110",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 93,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-al-qiam-gold",
+    "slug": "lattafa-al-qiam-gold",
+    "marca": "Lattafa Pride",
+    "nombre": "Al Qiam Gold",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Lattafa Pride. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-al-qiam-gold.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-AL-QIAM-GOLD-100",
+        "ref": "RE-046",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 94,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-al-qiam-silver",
+    "slug": "lattafa-al-qiam-silver",
+    "marca": "Lattafa Pride",
+    "nombre": "Al Qiam Silver",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa Pride. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-al-qiam-silver.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-AL-QIAM-SILVER-100",
+        "ref": "RE-047",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 95,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-highness",
+    "slug": "rasasi-hawas-highness",
+    "marca": "Rasasi",
+    "nombre": "Hawas Highness",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Rasasi. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-highness.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-HIGHNESS-100",
+        "ref": "RE-118",
+        "ml": 100,
+        "precio": 239000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 96,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-hayaati",
+    "slug": "lattafa-hayaati",
+    "marca": "Lattafa",
+    "nombre": "Hayaati",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-hayaati.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-HAYAATI-100",
+        "ref": "RE-048",
+        "ml": 100,
+        "precio": 150000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 97,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-pink-pop",
+    "slug": "armaf-odyssey-pink-pop",
+    "marca": "Armaf",
+    "nombre": "Odyssey Pink Pop",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-pink-pop.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-PINK-POP-100",
+        "ref": "RE-016",
+        "ml": 100,
+        "precio": 208000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 98,
+    "fotoPendiente": false
+  },
+  {
+    "id": "dumont-nitro-elixir",
+    "slug": "dumont-nitro-elixir",
+    "marca": "Dumont Paris",
+    "nombre": "Nitro Pour Homme Elixir",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Extrait de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Dumont Paris. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/dumont-nitro-elixir.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "DUMONT-NITRO-ELIXIR-100",
+        "ref": "RE-105",
+        "ml": 100,
+        "precio": 240000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 99,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-qaed-al-fursan-unlimited",
+    "slug": "lattafa-qaed-al-fursan-unlimited",
+    "marca": "Lattafa",
+    "nombre": "Qaed Al Fursan Unlimited",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-qaed-al-fursan-unlimited.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-QAED-AL-FURSAN-UNLIMITED-90",
+        "ref": "RE-051",
+        "ml": 90,
+        "precio": 145000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 100,
+    "fotoPendiente": false
+  },
+  {
+    "id": "mp-rome-paradoxe",
+    "slug": "mp-rome-paradoxe",
+    "marca": "MP",
+    "nombre": "Rame Paradox",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de MP. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "bharara-rome-paradoxe"
+    ],
+    "busqueda": "rome roma paradoxe milestone",
+    "imagenes": [
+      "../assets/productos/mp-rome-paradoxe.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MP-ROME-PARADOXE-100",
+        "ref": "RE-138",
+        "ml": 100,
+        "precio": 210000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 102,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-ishq-al-shuyukh-silver",
+    "slug": "lattafa-ishq-al-shuyukh-silver",
+    "marca": "Lattafa Pride",
+    "nombre": "Ishq Al Shuyukh Silver",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa Pride. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-ishq-al-shuyukh-silver.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ISHQ-AL-SHUYUKH-SILVER-100",
+        "ref": "RE-052",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 103,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-dunescape",
+    "slug": "armaf-dunescape",
+    "marca": "Armaf",
+    "nombre": "Dunescape",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-dunescape.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-DUNESCAPE-100",
+        "ref": "RE-085",
+        "ml": 100,
+        "precio": 245000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 104,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-al-noble-ameer",
+    "slug": "lattafa-al-noble-ameer",
+    "marca": "Lattafa",
+    "nombre": "Al Noble Ameer",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-al-noble-ameer.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-AL-NOBLE-AMEER-100",
+        "ref": "RE-054",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 105,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-veneno",
+    "slug": "french-avenue-veneno",
+    "marca": "French Avenue",
+    "nombre": "Veneno",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de French Avenue. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-veneno.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-VENENO-100",
+        "ref": "RE-100",
+        "ml": 100,
+        "precio": 245000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 106,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-al-noble-safeer",
+    "slug": "lattafa-al-noble-safeer",
+    "marca": "Lattafa",
+    "nombre": "Al Noble Safeer",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-al-noble-safeer.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-AL-NOBLE-SAFEER-100",
+        "ref": "RE-055",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 107,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-musamam-black-intense",
+    "slug": "lattafa-musamam-black-intense",
+    "marca": "Lattafa",
+    "nombre": "Musamam Black Intense",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-musamam-black-intense.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-MUSAMAM-BLACK-INTENSE-100",
+        "ref": "RE-057",
+        "ml": 100,
+        "precio": 255000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 108,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-for-her-eclat",
+    "slug": "rasasi-hawas-for-her-eclat",
+    "marca": "Rasasi",
+    "nombre": "Hawas Éclat",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Rasasi. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-for-her-eclat.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-FOR-HER-ECLAT-100",
+        "ref": "RE-122",
+        "ml": 100,
+        "precio": 230000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 109,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-arabian-sky",
+    "slug": "armaf-arabian-sky",
+    "marca": "Armaf",
+    "nombre": "Éter Arabian Sky",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "eter",
+    "imagenes": [
+      "../assets/productos/armaf-arabian-sky.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ARABIAN-SKY-100",
+        "ref": "RE-086",
+        "ml": 100,
+        "precio": 285000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 110,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-musamam-white-intense",
+    "slug": "lattafa-musamam-white-intense",
+    "marca": "Lattafa",
+    "nombre": "Musamam White Intense",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-musamam-white-intense.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-MUSAMAM-WHITE-INTENSE-100",
+        "ref": "RE-058",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 111,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-angham",
+    "slug": "lattafa-angham",
+    "marca": "Lattafa",
+    "nombre": "Angham",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-angham.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ANGHAM-100",
+        "ref": "RE-060",
+        "ml": 100,
+        "precio": 195000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 112,
+    "fotoPendiente": false
+  },
+  {
+    "id": "al-haramain-amber-oud-dubai-night",
+    "slug": "al-haramain-amber-oud-dubai-night",
+    "marca": "Al Haramain",
+    "nombre": "Amber Oud Dubai Night",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Al Haramain. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/al-haramain-amber-oud-dubai-night.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AL-HARAMAIN-AMBER-OUD-DUBAI-NIGHT-100",
+        "ref": "RE-147",
+        "ml": 100,
+        "precio": 267000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 113,
+    "fotoPendiente": false
+  },
+  {
+    "id": "bharara-rey-de-reyes-orange",
+    "slug": "bharara-rey-de-reyes-orange",
+    "marca": "Bharara",
+    "nombre": "Rey de Reyes Orange",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Bharara. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/bharara-rey-de-reyes-orange.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "BHARARA-REY-DE-REYES-ORANGE-100",
+        "ref": "RE-133",
+        "ml": 100,
+        "precio": 265000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 114,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rayhaan-kiss",
+    "slug": "rayhaan-kiss",
+    "marca": "Rayhaan",
+    "nombre": "Kiss",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Rayhaan. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rayhaan-kiss.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RAYHAAN-KISS-100",
+        "ref": "RE-111",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 115,
+    "fotoPendiente": false
+  },
+  {
+    "id": "riffs-freeze-in-flames",
+    "slug": "riffs-freeze-in-flames",
+    "marca": "Riffs",
+    "nombre": "Freeze In Flames",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Riffs. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "riiffs",
+    "imagenes": [
+      "../assets/productos/riffs-freeze-in-flames.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RIFFS-FREEZE-IN-FLAMES-100",
+        "ref": "RE-144",
+        "ml": 100,
+        "precio": 240000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 116,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-victoria",
+    "slug": "lattafa-victoria",
+    "marca": "Lattafa",
+    "nombre": "Victoria",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-victoria.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-VICTORIA-100",
+        "ref": "RE-066",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 117,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-aoud",
+    "slug": "armaf-odyssey-aoud",
+    "marca": "Armaf",
+    "nombre": "Odyssey Aoud",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": "Amaderada",
+    "descripcion": "Amaderado y oscuro, con el oud como protagonista.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [
+      "Noche",
+      "Evento especial"
+    ],
+    "alias": [],
+    "busqueda": "oud",
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-aoud.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-AOUD-100",
+        "ref": "RE-003",
+        "ml": 100,
+        "precio": 195000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 118,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-art-of-universe",
+    "slug": "lattafa-art-of-universe",
+    "marca": "Lattafa Pride",
+    "nombre": "Art of Universe",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa Pride. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-art-of-universe.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ART-OF-UNIVERSE-100",
+        "ref": "RE-069",
+        "ml": 100,
+        "precio": 240000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 119,
+    "fotoPendiente": false
+  },
+  {
+    "id": "afnan-9pm-pour-femme",
+    "slug": "afnan-9pm-pour-femme",
+    "marca": "Afnan",
+    "nombre": "9PM Pour Femme",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Afnan. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-9pm-pour-femme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-9PM-POUR-FEMME-100",
+        "ref": "RE-080",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 120,
+    "fotoPendiente": false
+  },
+  {
+    "id": "mp-rome-extradose-pour-femme",
+    "slug": "mp-rome-extradose-pour-femme",
+    "marca": "MP",
+    "nombre": "Rame Extradose Pour Femme",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de MP. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "bharara-rome-extradose-pour-femme"
+    ],
+    "busqueda": "rome roma milestone",
+    "imagenes": [
+      "../assets/productos/mp-rome-extradose-pour-femme.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MP-ROME-EXTRADOSE-POUR-FEMME-100",
+        "ref": "RE-139",
+        "ml": 100,
+        "precio": 200000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 121,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-atheeri",
+    "slug": "lattafa-atheeri",
+    "marca": "Lattafa",
+    "nombre": "Atheeri",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-atheeri.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ATHEERI-100",
+        "ref": "RE-076",
+        "ml": 100,
+        "precio": 230000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 122,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-veneno-blanco",
+    "slug": "french-avenue-veneno-blanco",
+    "marca": "French Avenue",
+    "nombre": "Veneno Blanco",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de French Avenue. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-veneno-blanco.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-VENENO-BLANCO-100",
+        "ref": "RE-101",
+        "ml": 100,
+        "precio": 215000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 123,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-mayar-natural-intense",
+    "slug": "lattafa-mayar-natural-intense",
+    "marca": "Lattafa",
+    "nombre": "Mayar Natural Intense",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-mayar-natural-intense.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-MAYAR-NATURAL-INTENSE-100",
+        "ref": "RE-092",
+        "ml": 100,
+        "precio": 175000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 124,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-nexus",
+    "slug": "armaf-odyssey-nexus",
+    "marca": "Armaf",
+    "nombre": "Odyssey Nexus",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-nexus.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-NEXUS-100",
+        "ref": "RE-011",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 125,
+    "fotoPendiente": false
+  },
+  {
+    "id": "arabiyat-prestige-uhud",
+    "slug": "arabiyat-prestige-uhud",
+    "marca": "Arabiyat Prestige",
+    "nombre": "Uhud",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Arabiyat Prestige. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/arabiyat-prestige-uhud.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARABIYAT-PRESTIGE-UHUD-100",
+        "ref": "RE-125",
+        "ml": 100,
+        "precio": 225000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 126,
+    "fotoPendiente": true
+  },
+  {
+    "id": "lattafa-haya",
+    "slug": "lattafa-haya",
+    "marca": "Lattafa",
+    "nombre": "Haya",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-haya.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-HAYA-100",
+        "ref": "RE-094",
+        "ml": 100,
+        "precio": 175900,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 127,
+    "fotoPendiente": false
+  },
+  {
+    "id": "maison-alhambra-jean-lowe-vibe",
+    "slug": "maison-alhambra-jean-lowe-vibe",
+    "marca": "Maison Alhambra",
+    "nombre": "Jean Lowe Vibe",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Maison Alhambra. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/maison-alhambra-jean-lowe-vibe.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MAISON-ALHAMBRA-JEAN-LOWE-VIBE-100",
+        "ref": "RE-128",
+        "ml": 100,
+        "precio": 188000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 128,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-verde",
+    "slug": "rasasi-hawas-verde",
+    "marca": "Rasasi",
+    "nombre": "Hawas Verde",
+    "categoria": "Árabes",
+    "genero": "Hombre",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de hombre de Rasasi. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-verde.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-VERDE-100",
+        "ref": "RE-119",
+        "ml": 100,
+        "precio": 300000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 129,
+    "fotoPendiente": true
+  },
+  {
+    "id": "lattafa-badee-al-oud-amethyst-fusion",
+    "slug": "lattafa-badee-al-oud-amethyst-fusion",
+    "marca": "Lattafa",
+    "nombre": "Badee Al Oud Amethyst Fusion",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "bade e bade'e badee",
+    "imagenes": [
+      "../assets/productos/lattafa-badee-al-oud-amethyst-fusion.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-BADEE-AL-OUD-AMETHYST-FUSION-100",
+        "ref": "RE-038",
+        "ml": 100,
+        "precio": 245000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 130,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-badee-al-oud-black-exposed",
+    "slug": "lattafa-badee-al-oud-black-exposed",
+    "marca": "Lattafa",
+    "nombre": "Badee Al Oud Black Exposed",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "bade e bade'e badee",
+    "imagenes": [
+      "../assets/productos/lattafa-badee-al-oud-black-exposed.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-BADEE-AL-OUD-BLACK-EXPOSED-100",
+        "ref": "RE-039",
+        "ml": 100,
+        "precio": 245000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 131,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-lichi-lush",
+    "slug": "armaf-odyssey-lichi-lush",
+    "marca": "Armaf",
+    "nombre": "Odyssey Li'Chi Lush",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": "lychee lichi",
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-lichi-lush.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-LICHI-LUSH-100",
+        "ref": "RE-015",
+        "ml": 100,
+        "precio": 208000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 132,
+    "fotoPendiente": false
+  },
+  {
+    "id": "dumont-nitro-gold",
+    "slug": "dumont-nitro-gold",
+    "marca": "Dumont Paris",
+    "nombre": "Nitro Pour Homme Gold",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Extrait de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Dumont Paris. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/dumont-nitro-gold.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "DUMONT-NITRO-GOLD-100",
+        "ref": "RE-106",
+        "ml": 100,
+        "precio": 245000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 133,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-hayaati-florence",
+    "slug": "lattafa-hayaati-florence",
+    "marca": "Lattafa",
+    "nombre": "Hayaati Florence",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-hayaati-florence.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-HAYAATI-FLORENCE-100",
+        "ref": "RE-049",
+        "ml": 100,
+        "precio": 150000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 134,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-ishq-al-shuyukh-gold",
+    "slug": "lattafa-ishq-al-shuyukh-gold",
+    "marca": "Lattafa Pride",
+    "nombre": "Ishq Al Shuyukh Gold",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa Pride. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-ishq-al-shuyukh-gold.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ISHQ-AL-SHUYUKH-GOLD-100",
+        "ref": "RE-053",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 135,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rayhaan-elixir",
+    "slug": "rayhaan-elixir",
+    "marca": "Rayhaan",
+    "nombre": "Elixir",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Rayhaan. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rayhaan-elixir.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RAYHAAN-ELIXIR-100",
+        "ref": "RE-112",
+        "ml": 100,
+        "precio": null,
+        "disponible": false
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 136,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-angham-second-song",
+    "slug": "lattafa-angham-second-song",
+    "marca": "Lattafa",
+    "nombre": "Angham Second Song",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-angham-second-song.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ANGHAM-SECOND-SONG-100",
+        "ref": "RE-061",
+        "ml": 100,
+        "precio": 238000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 137,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-french-kiss",
+    "slug": "armaf-odyssey-french-kiss",
+    "marca": "Armaf",
+    "nombre": "Odyssey French Kiss",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-french-kiss.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-FRENCH-KISS-100",
+        "ref": "RE-017",
+        "ml": 100,
+        "precio": 210000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 138,
+    "fotoPendiente": false
+  },
+  {
+    "id": "afnan-9pm-rebel",
+    "slug": "afnan-9pm-rebel",
+    "marca": "Afnan",
+    "nombre": "9PM Rebel",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Afnan. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/afnan-9pm-rebel.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "AFNAN-9PM-REBEL-100",
+        "ref": "RE-081",
+        "ml": 100,
+        "precio": 230000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 139,
+    "fotoPendiente": false
+  },
+  {
+    "id": "mp-rome-fantasmagory",
+    "slug": "mp-rome-fantasmagory",
+    "marca": "MP",
+    "nombre": "Rame Fantasmagory",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de MP. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [
+      "bharara-rome-fantasmagory"
+    ],
+    "busqueda": "rome roma milestone",
+    "imagenes": [
+      "../assets/productos/mp-rome-fantasmagory.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "MP-ROME-FANTASMAGORY-100",
+        "ref": "RE-140",
+        "ml": 100,
+        "precio": 195900,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 140,
+    "fotoPendiente": false
+  },
+  {
+    "id": "french-avenue-veneno-scarlet",
+    "slug": "french-avenue-veneno-scarlet",
+    "marca": "French Avenue",
+    "nombre": "Veneno Scarlet",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de French Avenue. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/french-avenue-veneno-scarlet.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "FRENCH-AVENUE-VENENO-SCARLET-100",
+        "ref": "RE-102",
+        "ml": 100,
+        "precio": 220000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 141,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-eclaire-banoffi",
+    "slug": "lattafa-eclaire-banoffi",
+    "marca": "Lattafa",
+    "nombre": "Eclaire Banoffi",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-eclaire-banoffi.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ECLAIRE-BANOFFI-100",
+        "ref": "RE-063",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 142,
+    "fotoPendiente": false
+  },
+  {
+    "id": "rasasi-hawas-pink",
+    "slug": "rasasi-hawas-pink",
+    "marca": "Rasasi",
+    "nombre": "Hawas Pink",
+    "categoria": "Árabes",
+    "genero": "Mujer",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia de mujer de Rasasi. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/rasasi-hawas-pink.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "RASASI-HAWAS-PINK-100",
+        "ref": "RE-121",
+        "ml": 100,
+        "precio": 234000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 143,
+    "fotoPendiente": true
+  },
+  {
+    "id": "lattafa-eclaire-pistache",
+    "slug": "lattafa-eclaire-pistache",
+    "marca": "Lattafa",
+    "nombre": "Eclaire Pistache",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-eclaire-pistache.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-ECLAIRE-PISTACHE-100",
+        "ref": "RE-064",
+        "ml": 100,
+        "precio": 170000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 144,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-dynasty",
+    "slug": "lattafa-dynasty",
+    "marca": "Lattafa",
+    "nombre": "Dynasty",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-dynasty.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-DYNASTY-100",
+        "ref": "RE-065",
+        "ml": 100,
+        "precio": 185000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 145,
+    "fotoPendiente": false
+  },
+  {
+    "id": "armaf-odyssey-black-forest",
+    "slug": "armaf-odyssey-black-forest",
+    "marca": "Armaf",
+    "nombre": "Odyssey Black Forest",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Armaf. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/armaf-odyssey-black-forest.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "ARMAF-ODYSSEY-BLACK-FOREST-100",
+        "ref": "RE-018",
+        "ml": 100,
+        "precio": 190000,
+        "disponible": true
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 146,
+    "fotoPendiente": false
+  },
+  {
+    "id": "lattafa-afeef",
+    "slug": "lattafa-afeef",
+    "marca": "Lattafa Pride",
+    "nombre": "Afeef",
+    "categoria": "Árabes",
+    "genero": "Unisex",
+    "concentracion": "Eau de Parfum",
+    "familia": null,
+    "descripcion": "Fragancia unisex de Lattafa Pride. Escríbenos y te contamos sus notas.",
+    "notasSalida": [],
+    "notasCorazon": [],
+    "notasFondo": [],
+    "ocasiones": [],
+    "alias": [],
+    "busqueda": null,
+    "imagenes": [
+      "../assets/productos/lattafa-afeef.webp"
+    ],
+    "variantes": [
+      {
+        "sku": "LATTAFA-AFEEF-100",
+        "ref": "RE-024",
+        "ml": 100,
+        "precio": null,
+        "disponible": false
+      }
+    ],
+    "destacado": false,
+    "ordenEditorial": 147,
+    "fotoPendiente": false
+  }
+]

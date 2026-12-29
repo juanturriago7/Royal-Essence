@@ -1,0 +1,176 @@
+---
+import { Image } from 'astro:assets';
+import { comprable } from '../lib/bolsa';
+import type { Producto } from '../lib/catalogo';
+import { textoPrecio } from '../lib/precios';
+import { altFoto, estadoVariante, textoTamanos } from '../lib/productos';
+import BotonAgregar from './BotonAgregar.astro';
+import BotonFavorito from './BotonFavorito.astro';
+
+interface Props {
+  producto: Producto;
+  prioridad?: 'alta' | 'normal' | 'diferida';
+  nivel?: 2 | 3;
+}
+
+const { producto, prioridad = 'diferida', nivel = 2 } = Astro.props;
+const Titulo = `h${nivel}` as 'h2' | 'h3';
+
+const estados = producto.variantes.map(estadoVariante);
+const aviso = estados.includes('Disponible')
+  ? null
+  : estados.every((e) => e === 'Agotado')
+    ? 'Agotado'
+    : 'Disponibilidad por confirmar';
+
+const aLaVenta = producto.variantes.filter(comprable);
+
+const carga =
+  prioridad === 'alta'
+    ? { priority: true }
+    : { loading: prioridad === 'normal' ? ('eager' as const) : ('lazy' as const) };
+---
+
+<article data-producto={producto.slug}>
+  <div class="foto">
+    <Image
+      src={producto.imagenes[0]!}
+      widths={[240, 400, 600, 800]}
+      sizes="(max-width: 700px) 46vw, (max-width: 1100px) 31vw, 23vw"
+      alt={altFoto(producto)}
+      {...carga}
+    />
+    {aviso && <p class="aviso">{aviso}</p>}
+    <div class="corazon">
+      <BotonFavorito slug={producto.slug} nombre={producto.nombre} />
+    </div>
+  </div>
+  <div class="datos">
+    <p class="etiqueta">{producto.marca}</p>
+    <Titulo>
+      <a href={`/perfumes/${producto.slug}/`}>{producto.nombre}</a>
+    </Titulo>
+    <p class="detalle">{[producto.concentracion, producto.familia].filter(Boolean).join(' · ')}</p>
+    <p class="tamanos">{textoTamanos(producto.variantes)}</p>
+    <p class="precio">{textoPrecio(producto.variantes)}</p>
+    {aLaVenta.length > 0 &&
+      (producto.variantes.length === 1 ? (
+        <div class="accion">
+          <BotonAgregar sku={aLaVenta[0]!.sku} nombre={producto.nombre} />
+        </div>
+      ) : (
+        // Not a control: the card link underneath takes the click.
+        <p class="accion elegir" aria-hidden="true">
+          Elegir tamaño
+        </p>
+      ))}
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+    background: linear-gradient(var(--color-profundo), var(--color-superficie));
+    transition: border-color 0.2s;
+  }
+  article:hover {
+    border-color: var(--color-acento);
+  }
+  .foto {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .aviso {
+    position: absolute;
+    top: var(--espacio-2);
+    left: var(--espacio-2);
+    max-width: calc(100% - 44px - var(--espacio-6));
+    padding: var(--espacio-1) var(--espacio-2);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-control);
+    background: var(--color-fondo);
+    color: var(--color-marfil);
+    font-size: 0.75rem;
+  }
+  .corazon {
+    position: absolute;
+    z-index: 1;
+    top: var(--espacio-1);
+    right: var(--espacio-1);
+  }
+  .accion {
+    margin-top: var(--espacio-3);
+  }
+  div.accion {
+    position: relative;
+    z-index: 1;
+  }
+  .elegir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-control);
+    color: var(--color-acento);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+  }
+  .datos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--espacio-1);
+    padding: clamp(0.65rem, 1.2vw, 1rem);
+  }
+  h2,
+  h3 {
+    font-size: var(--texto-grande);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  a {
+    text-decoration: none;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radio-tarjeta);
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible::after {
+    outline: 2px solid var(--color-acento);
+    outline-offset: -3px;
+  }
+  .detalle,
+  .tamanos {
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+  .tamanos {
+    margin-top: auto;
+    padding-top: var(--espacio-3);
+    color: var(--color-texto);
+  }
+  .precio {
+    margin-top: var(--espacio-3);
+    padding-top: var(--espacio-3);
+    border-top: 1px solid var(--color-borde);
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+    font-weight: 600;
+  }
+</style>

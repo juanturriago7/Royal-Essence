@@ -1,0 +1,40 @@
+---
+interface Props {
+  sku: string;
+  nombre: string;
+  etiqueta?: string; // main action: the visible text is also its name (WCAG 2.5.3)
+}
+
+const { sku, nombre, etiqueta } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['boton', 'agregar', { 'boton--borde': !etiqueta }]}
+  data-js
+  data-agregar={sku}
+  aria-label={etiqueta ? undefined : `Agregar ${nombre} a la bolsa`}
+>
+  <span data-etiqueta>{etiqueta ?? 'Agregar'}</span>
+  {!etiqueta && <span aria-hidden="true">+</span>}
+</button>
+
+<style>
+  .agregar {
+    gap: var(--espacio-2);
+    width: 100%;
+    padding-inline: var(--espacio-2);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .boton--borde {
+    min-height: 44px;
+    border-color: var(--color-borde);
+    color: var(--color-acento);
+    font-size: var(--texto-pequeno);
+  }
+  .boton--borde:hover {
+    border-color: var(--color-acento);
+  }
+</style>

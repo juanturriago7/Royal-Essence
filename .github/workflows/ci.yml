@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Build de producción (noindex solo en 404 y, sin aprobar, en los legales)
+        env:
+          SITE_URL: https://ejemplo.test
+          PERMITIR_INDEXACION: 'true'
+        run: |
+          pnpm build --outDir dist-prod
+          echo dist-prod/404.html > esperados.txt
+          if [ "$(node -p "require('./src/config/legal.json').aprobado")" != true ]; then
+            printf '%s\n' dist-prod/envios-y-cambios/index.html \
+              dist-prod/privacidad/index.html dist-prod/terminos/index.html >> esperados.txt
+          fi
+          grep -rl --include='*.html' noindex dist-prod | LC_ALL=C sort | diff esperados.txt -
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e

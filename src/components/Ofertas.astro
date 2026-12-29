@@ -1,0 +1,111 @@
+---
+import { obtenerProductos } from '../lib/catalogo';
+import { contenido } from '../lib/config';
+import type { Promocion } from '../lib/esquemas';
+import { beneficio } from '../lib/promociones';
+import TextoConfig from './TextoConfig.astro';
+
+interface Props {
+  promociones: Promocion[]; // approved ones only
+}
+
+const { promociones } = Astro.props;
+const porRef = new Map(
+  (await obtenerProductos()).flatMap((p) => p.variantes.map((v) => [v.ref, p] as const)),
+);
+const enPalabras = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' });
+const fecha = (iso: string) => enPalabras.format(new Date(iso));
+---
+
+{promociones.length > 0 && (
+  <section id="ofertas" class="seccion contenedor" aria-labelledby="ofertas-titulo" hidden>
+    <h2 id="ofertas-titulo" class="titulo-seccion">
+      <TextoConfig texto={contenido['ofertas.titulo']} />
+    </h2>
+    <p class="subtitulo">
+      <TextoConfig texto={contenido['ofertas.subtitulo']} />
+    </p>
+    <ul class="lista" role="list">
+      {promociones.map((p) => (
+        <li data-promo={JSON.stringify(p)} hidden>
+          <h3>{p.titulo}</h3>
+          <p>
+            {'porcentaje' in p ? p.texto.replace('{porcentaje}', String(p.porcentaje)) : p.texto}
+          </p>
+          <p class="beneficio">{beneficio(p)}</p>
+          <ul role="list">
+            {p.referencias.map(({ ref }) => {
+              const producto = porRef.get(ref)!;
+              return (
+                <li>
+                  <a href={`/perfumes/${producto.slug}/`}>
+                    {producto.marca} {producto.nombre}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          {p.condiciones && <p class="letra">{p.condiciones}</p>}
+          {p.desde && <p class="letra">Desde el {fecha(p.desde)}</p>}
+          {p.hasta && <p class="letra">Hasta el {fecha(p.hasta)}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<script>
+  // The page is built once and the dates pass later: what is current is decided here.
+  import { fechaBogota, vigentes } from '../lib/promociones';
+  import type { Promocion } from '../lib/esquemas';
+
+  const seccion = document.querySelector<HTMLElement>('#ofertas');
+  if (seccion) {
+    const tarjetas = [...seccion.querySelectorAll<HTMLElement>('[data-promo]')];
+    const promos = tarjetas.map((t) => JSON.parse(t.dataset['promo']!) as Promocion);
+    const actuales = new Set(vigentes(promos, fechaBogota(new Date())).map((p) => p.id));
+    tarjetas.forEach((t, i) => (t.hidden = !actuales.has(promos[i]!.id)));
+    seccion.hidden = actuales.size === 0;
+  }
+</script>
+
+<style>
+  .subtitulo {
+    margin-top: var(--espacio-3);
+    color: var(--color-secundario);
+  }
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--espacio-4);
+    margin-top: var(--espacio-5);
+  }
+  .lista > li {
+    display: grid;
+    align-content: start;
+    gap: var(--espacio-3);
+    padding: var(--espacio-5);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--color-superficie);
+  }
+  /* display: grid would otherwise win over the hidden attribute. */
+  .lista > li[hidden] {
+    display: none;
+  }
+  h3 {
+    font-size: var(--texto-grande);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .beneficio {
+    color: var(--color-acento);
+  }
+  .letra {
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+</style>

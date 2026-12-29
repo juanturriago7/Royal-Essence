@@ -1,0 +1,112 @@
+---
+import { obtenerProductos } from '../lib/catalogo';
+import { contenido } from '../lib/config';
+import { conNota } from '../lib/productos';
+import TextoConfig from './TextoConfig.astro';
+
+const productos = await obtenerProductos();
+const momentos = (
+  [
+    ['salida', 'Salida', 'notasSalida'],
+    ['corazon', 'Corazón', 'notasCorazon'],
+    ['fondo', 'Fondo', 'notasFondo'],
+  ] as const
+).map(([id, momento, campo]) => {
+  const nota = contenido[`notas.${id}.nombre`];
+  return {
+    id,
+    momento,
+    nota,
+    texto: contenido[`notas.${id}.texto`],
+    perfumes: conNota(productos, campo, nota).slice(0, 3),
+  };
+});
+---
+
+<section id="notas" class="seccion" aria-labelledby="notas-titulo">
+  <h2 id="notas-titulo" class="titulo-seccion">
+    <TextoConfig texto={contenido['notas.titulo']} />
+  </h2>
+  <p class="intro">Un ejemplo de cada momento</p>
+  <div class="momentos">
+    {momentos.map((m) => (
+      <div class="momento" data-momento={m.id}>
+        <p class="etiqueta">{m.momento}</p>
+        <h3>{m.nota}</h3>
+        <p class="texto">{m.texto}</p>
+        {m.perfumes.length > 0 && (
+          <>
+            <p class="etiqueta">Perfumes con esta nota</p>
+            <ul role="list">
+              {m.perfumes.map((p) => (
+                <li>
+                  <a href={`/perfumes/${p.slug}/`}>
+                    <span>{p.marca}</span>
+                    {p.nombre}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .intro,
+  .texto {
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+  .intro {
+    margin-top: var(--espacio-2);
+  }
+  .momentos {
+    display: grid;
+    margin-top: var(--espacio-4);
+  }
+  @media (min-width: 900px) {
+    .momentos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--espacio-6);
+    }
+  }
+  .momento {
+    display: grid;
+    align-content: start;
+    gap: var(--espacio-1);
+    padding-block: var(--espacio-3);
+    border-top: 1px solid var(--color-borde);
+  }
+  h3 {
+    color: var(--color-acento);
+    font-size: var(--texto-grande);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espacio-2);
+  }
+  a {
+    display: block;
+    height: 100%;
+    min-height: 44px;
+    padding: var(--espacio-1) var(--espacio-2);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-control);
+    font-size: var(--texto-pequeno);
+    line-height: 1.25;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a:hover {
+    border-color: var(--color-acento);
+  }
+  a span {
+    display: block;
+    color: var(--color-secundario);
+    font-size: var(--texto-etiqueta);
+  }
+</style>

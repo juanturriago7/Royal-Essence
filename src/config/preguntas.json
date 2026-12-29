@@ -1,0 +1,22 @@
+[
+  {
+    "pregunta": "¿Cómo hago un pedido?",
+    "respuesta": "Agrega los perfumes a tu bolsa, elige tu ciudad, pulsa «Finalizar por WhatsApp» y envía el mensaje. Un asesor verifica la disponibilidad antes de cerrar la compra."
+  },
+  {
+    "pregunta": "¿Qué pasa si un perfume está agotado?",
+    "respuesta": "Lo marcamos como agotado y no se puede agregar a la bolsa. Desde su ficha puedes preguntarnos por WhatsApp si vuelve o qué perfume se le parece."
+  },
+  {
+    "pregunta": "¿Qué diferencia hay entre Eau de Toilette, Eau de Parfum y Extrait?",
+    "respuesta": "Es la concentración de esencia. En general, un Eau de Toilette es más ligero, un Eau de Parfum tiene más presencia y un Extrait es el más concentrado. La duración real cambia con cada piel y cada fragancia."
+  },
+  {
+    "pregunta": "¿Tienen tienda física?",
+    "respuesta": "Sí, en {direccion}. Escríbenos por WhatsApp antes de venir y te confirmamos el horario."
+  },
+  {
+    "pregunta": "¿Cómo elijo un perfume sin probarlo?",
+    "respuesta": "Empieza por la familia olfativa que más te gusta y por la ocasión de uso. El recomendador te sugiere hasta tres opciones y, si te queda alguna duda, un asesor te orienta por WhatsApp."
+  }
+]

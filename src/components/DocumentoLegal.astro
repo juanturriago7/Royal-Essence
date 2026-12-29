@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { legal, marca } from '../lib/config';
+import Migas from './Migas.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  ruta: string;
+}
+
+const { titulo, descripcion, ruta } = Astro.props;
+const migas = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: titulo, ruta },
+];
+---
+
+<Base titulo={`${titulo} | ${marca.nombre}`} descripcion={descripcion} noindex={!legal.aprobado}>
+  <article class="contenedor documento">
+    <Migas migas={migas} />
+    <h1>{titulo}</h1>
+    {!legal.aprobado && <p class="borrador">Borrador pendiente de revisión</p>}
+    <p class="actualizado">Última actualización: {legal.actualizado ?? 'Por confirmar'}</p>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .documento {
+    max-width: 46rem;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    margin-top: var(--espacio-4);
+    font-size: var(--texto-titulo);
+  }
+  .borrador {
+    margin-top: var(--espacio-4);
+    padding: var(--espacio-3) var(--espacio-4);
+    border: 1px solid var(--color-acento);
+    border-radius: var(--radio-control);
+    color: var(--color-acento);
+  }
+  .actualizado {
+    margin-top: var(--espacio-3);
+    color: var(--color-secundario);
+    font-size: var(--texto-pequeno);
+  }
+  .documento :global(h2) {
+    margin-block: var(--espacio-7) var(--espacio-3);
+    font-size: var(--texto-grande);
+  }
+  .documento :global(p + p) {
+    margin-top: var(--espacio-3);
+  }
+  .documento :global(dl div) {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--espacio-3);
+    padding-block: var(--espacio-2);
+    border-bottom: 1px solid var(--color-elevado);
+  }
+  .documento :global(dd),
+  .documento :global(p[data-campo]) {
+    white-space: pre-line;
+  }
+</style>

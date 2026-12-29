@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { marca } from '../lib/config';
+---
+
+<Base
+  titulo={`Página no encontrada | ${marca.nombre}`}
+  descripcion="La página que buscas no existe."
+  noindex
+>
+  <div class="contenedor aviso">
+    <h1>Página no encontrada</h1>
+    <p>La página que buscas no existe o cambió de dirección.</p>
+    <a class="boton" href="/perfumes/">
+      Ver el catálogo
+    </a>
+  </div>
+</Base>
+
+<style>
+  .aviso {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-5);
+    padding-block: var(--espacio-8);
+    text-align: center;
+  }
+  h1 {
+    font-size: var(--texto-titulo);
+  }
+</style>
